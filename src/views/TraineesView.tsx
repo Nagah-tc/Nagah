@@ -483,6 +483,21 @@ export const TraineesView: React.FC = () => {
 
   const handleOpenEditModal = (t: Trainee) => {
     setActiveTrainee(t);
+    // Smartly resolve courseId from t.courseId, t.courseIds[0], or from group's courseId, or grade
+    let resolvedCourseId = t.courseId || (t.courseIds && t.courseIds[0]) || '';
+    if (!resolvedCourseId && t.groupId) {
+      const g = groups.find(grp => grp.id === t.groupId);
+      if (g && g.courseId) resolvedCourseId = g.courseId;
+    }
+    if (resolvedCourseId && !courses.some(c => c.id === resolvedCourseId)) {
+      const foundByName = courses.find(c => c.name === resolvedCourseId || (t.grade && c.name.includes(t.grade)));
+      if (foundByName) resolvedCourseId = foundByName.id;
+    }
+    if (!resolvedCourseId && t.grade) {
+      const foundByGrade = courses.find(c => c.name.includes(t.grade) || t.grade.includes(c.name));
+      if (foundByGrade) resolvedCourseId = foundByGrade.id;
+    }
+
     setFormData({
       fullName: t.fullName,
       code: t.code,
@@ -493,8 +508,9 @@ export const TraineesView: React.FC = () => {
       birthDate: t.birthDate || '',
       gender: t.gender || 'male',
       address: t.address || '',
-      branchId: t.branchId,
-      courseId: t.courseId || '',
+      grade: t.grade || '',
+      branchId: t.branchId || (branches[0]?.id || 'branch-1'),
+      courseId: resolvedCourseId,
       groupId: t.groupId || '',
       trainerId: t.trainerId || '',
       feeAmount: t.feeAmount,
@@ -1092,7 +1108,7 @@ export const TraineesView: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Top Header & Adaptive Action Toolbar */}
-      <div className="flex flex-col gap-3 bg-slate-800/60 border border-slate-700/70 p-3 sm:p-4 rounded-2xl backdrop-blur-md">
+      <div className="flex flex-col gap-3 bg-slate-800/60 border border-slate-700/70 p-3 sm:p-4 rounded-2xl backdrop-blur-md relative z-30">
         
         {/* Title row with stats & refresh */}
         <div className="flex items-center justify-between gap-2">
@@ -1227,7 +1243,7 @@ export const TraineesView: React.FC = () => {
                   <span>ملفات Excel 📊</span>
                 </button>
                 {excelDropdownOpen && (
-                  <div className="absolute left-0 sm:right-0 mt-2 w-52 rounded-xl bg-slate-900 border border-slate-700 p-1.5 shadow-2xl z-30 space-y-1 text-right">
+                  <div className="absolute left-0 sm:right-0 mt-2 w-52 rounded-xl bg-slate-900 border border-slate-700 p-1.5 shadow-2xl z-[999] space-y-1 text-right max-h-[80vh] overflow-y-auto backdrop-blur-xl">
                     <button
                       onClick={() => {
                         handleDownloadTemplate('full');
@@ -1287,7 +1303,7 @@ export const TraineesView: React.FC = () => {
                   <span>بوابات وروابط 📱</span>
                 </button>
                 {portalsDropdownOpen && (
-                  <div className="absolute left-0 sm:right-0 mt-2 w-64 rounded-xl bg-slate-900 border border-slate-700 p-2 shadow-2xl z-30 space-y-2 text-right">
+                  <div className="absolute left-0 sm:right-0 mt-2 w-64 rounded-xl bg-slate-900 border border-slate-700 p-2 shadow-2xl z-[999] space-y-2 text-right max-h-[80vh] overflow-y-auto backdrop-blur-xl">
                     {/* Student Portal */}
                     <div className="p-1 space-y-1 bg-slate-950/40 rounded-lg border border-slate-800">
                       <div className="flex items-center justify-between px-2 py-0.5">
@@ -1367,7 +1383,7 @@ export const TraineesView: React.FC = () => {
                   <span>أدوات متقدمة ⚡</span>
                 </button>
                 {toolsDropdownOpen && (
-                  <div className="absolute left-0 sm:right-0 mt-2 w-64 rounded-xl bg-slate-900 border border-slate-700 p-1.5 shadow-2xl z-30 space-y-1 text-right">
+                  <div className="absolute left-0 sm:right-0 mt-2 w-64 rounded-xl bg-slate-900 border border-slate-700 p-1.5 shadow-2xl z-[999] space-y-1 text-right max-h-[80vh] overflow-y-auto backdrop-blur-xl">
                     <button
                       onClick={() => {
                         setIsPromotionModalOpen(true);
@@ -2020,10 +2036,10 @@ export const TraineesView: React.FC = () => {
         /* ------------------ TABLE VIEW ------------------ */
         <div className="bg-slate-800/80 border border-slate-700/80 rounded-2xl shadow-xl overflow-hidden backdrop-blur-md">
           <div className="overflow-x-auto custom-scrollbar relative">
-            <table className="w-full text-right text-xs min-w-[1100px]">
+            <table className="w-full text-right text-xs">
               <thead className="bg-slate-900/90 text-slate-300 font-bold border-b border-slate-700 select-none">
                 <tr>
-                  <th className="p-3.5 w-8">
+                  <th className="p-3 w-8">
                     <button
                       onClick={() => {
                         if (selectedTraineeIds.length === filteredTrainees.length) {
@@ -2041,17 +2057,17 @@ export const TraineesView: React.FC = () => {
                       )}
                     </button>
                   </th>
-                  <th className="p-3.5">الكود</th>
-                  <th className="p-3.5">اسم المتدرب</th>
-                  <th className="p-3.5">الفرع</th>
-                  <th className="p-3.5">الدورة / المجموعة</th>
-                  <th className="p-3.5">الهاتف</th>
-                  <th className="p-3.5">الرسوم (ج.م)</th>
-                  <th className="p-3.5">المدفوع</th>
-                  <th className="p-3.5">المتبقي / الاشتراك</th>
-                  <th className="p-3.5 text-center">النقاط والنجوم</th>
-                  <th className="p-3.5 text-center">الحالة</th>
-                  <th className="p-3.5 text-center sticky left-0 bg-slate-900/95 z-20 shadow-[-4px_0_12px_rgba(0,0,0,0.5)] border-l border-slate-700 min-w-[280px]">الإجراءات</th>
+                  <th className="p-3">الكود</th>
+                  <th className="p-3">اسم المتدرب</th>
+                  <th className="p-3">الفرع</th>
+                  <th className="p-3">الدورة / المجموعة</th>
+                  <th className="p-3">الهاتف</th>
+                  <th className="p-3">الرسوم</th>
+                  <th className="p-3">المدفوع</th>
+                  <th className="p-3">المتبقي</th>
+                  <th className="p-3 text-center">النقاط</th>
+                  <th className="p-3 text-center">الحالة</th>
+                  <th className="p-3 text-center sticky left-0 bg-slate-900/95 z-20 shadow-[-4px_0_12px_rgba(0,0,0,0.5)] border-l border-slate-700 min-w-[170px]">الإجراءات</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-700/60 text-slate-200">
@@ -2238,15 +2254,15 @@ export const TraineesView: React.FC = () => {
                         </td>
 
                         {/* Actions */}
-                        <td className="p-3.5 text-center sticky left-0 bg-slate-900/95 z-10 shadow-[-4px_0_12px_rgba(0,0,0,0.5)] border-l border-slate-700/60 min-w-[280px]">
-                          <div className="flex items-center justify-center gap-1.5">
+                        <td className="p-3 text-center sticky left-0 bg-slate-900/95 z-10 shadow-[-4px_0_12px_rgba(0,0,0,0.5)] border-l border-slate-700/60 min-w-[170px]">
+                          <div className="grid grid-cols-4 gap-1">
                             {/* AI Homework Scanner Button */}
                             <button
                               onClick={() => {
                                 setScannerTraineeId(t.id);
                                 setIsAiScannerModalOpen(true);
                               }}
-                              className="p-1.5 bg-indigo-950/60 hover:bg-indigo-800 text-indigo-300 rounded-lg border border-indigo-700/60 transition-colors"
+                              className="p-1.5 bg-indigo-950/60 hover:bg-indigo-800 text-indigo-300 rounded-lg border border-indigo-700/60 transition-colors flex items-center justify-center"
                               title="تصحيح واجب/اختبار الطالب بالكاميرا والذكاء الاصطناعي"
                             >
                               <Camera className="w-3.5 h-3.5 text-amber-300" />
@@ -2255,7 +2271,7 @@ export const TraineesView: React.FC = () => {
                             {/* Star Reward Button */}
                             <button
                               onClick={() => handleOpenStarModal(t)}
-                              className="p-1.5 bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 rounded-lg border border-amber-500/50 transition-colors"
+                              className="p-1.5 bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 rounded-lg border border-amber-500/50 transition-colors flex items-center justify-center"
                               title="منح نجوم وتكريم المتدرب"
                             >
                               <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
@@ -2264,7 +2280,7 @@ export const TraineesView: React.FC = () => {
                             {/* Payment Button */}
                             <button
                               onClick={() => handleOpenPaymentModal(t)}
-                              className="p-1.5 bg-emerald-950/60 hover:bg-emerald-800 text-emerald-300 rounded-lg border border-emerald-700/60 transition-colors"
+                              className="p-1.5 bg-emerald-950/60 hover:bg-emerald-800 text-emerald-300 rounded-lg border border-emerald-700/60 transition-colors flex items-center justify-center"
                               title="تسجيل دفعة وسند قبض"
                             >
                               <CreditCard className="w-3.5 h-3.5" />
@@ -2273,7 +2289,7 @@ export const TraineesView: React.FC = () => {
                             {/* Print Badge */}
                             <button
                               onClick={() => handlePrintBadge(t)}
-                              className="p-1.5 bg-slate-700/60 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg border border-slate-600 transition-colors"
+                              className="p-1.5 bg-slate-700/60 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg border border-slate-600 transition-colors flex items-center justify-center"
                               title="طباعة بطاقة المتدرب الورقية"
                             >
                               <Printer className="w-3.5 h-3.5 text-slate-400" />
@@ -2282,7 +2298,7 @@ export const TraineesView: React.FC = () => {
                             {/* Digital ID Card */}
                             <button
                               onClick={() => setSelectedDigitalCardTrainee(t)}
-                              className="p-1.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 rounded-lg border border-amber-500/40 transition-colors"
+                              className="p-1.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 rounded-lg border border-amber-500/40 transition-colors flex items-center justify-center"
                               title="كارت المتدرب الرقمي الرسمي مع اللوجو وتحميل الصورة"
                             >
                               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
@@ -2291,7 +2307,7 @@ export const TraineesView: React.FC = () => {
                             {/* WhatsApp / Student Card Broadcast */}
                             <button
                               onClick={() => handleOpenBroadcastModal(t)}
-                              className="p-1.5 bg-emerald-950/60 hover:bg-emerald-800 text-emerald-400 rounded-lg border border-emerald-700/60 transition-colors"
+                              className="p-1.5 bg-emerald-950/60 hover:bg-emerald-800 text-emerald-400 rounded-lg border border-emerald-700/60 transition-colors flex items-center justify-center"
                               title="إرسال عبر WhatsApp"
                             >
                               <MessageSquare className="w-3.5 h-3.5" />
@@ -2300,7 +2316,7 @@ export const TraineesView: React.FC = () => {
                             {/* Profile */}
                             <button
                               onClick={() => handleOpenProfile(t)}
-                              className="p-1.5 bg-slate-700/60 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg border border-slate-600 transition-colors"
+                              className="p-1.5 bg-slate-700/60 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg border border-slate-600 transition-colors flex items-center justify-center"
                               title="الملف الشامل"
                             >
                               <Eye className="w-3.5 h-3.5" />
@@ -2309,7 +2325,7 @@ export const TraineesView: React.FC = () => {
                             {/* Edit */}
                             <button
                               onClick={() => handleOpenEditModal(t)}
-                              className="p-1.5 bg-blue-950/60 hover:bg-blue-800 text-blue-300 rounded-lg border border-blue-700/60 transition-colors"
+                              className="p-1.5 bg-blue-950/60 hover:bg-blue-800 text-blue-300 rounded-lg border border-blue-700/60 transition-colors flex items-center justify-center"
                               title="تعديل"
                             >
                               <Edit className="w-3.5 h-3.5" />
@@ -3053,13 +3069,52 @@ export const TraineesView: React.FC = () => {
                 </div>
               )}
 
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-3 bg-slate-950/40 p-3 rounded-xl border border-slate-800">
+              <div className="grid grid-cols-1 md:grid-cols-5 gap-3 bg-slate-950/40 p-3 rounded-xl border border-slate-800">
+                <div>
+                  <label className="block text-slate-300 font-bold mb-1">الصف الدراسي</label>
+                  <select
+                    value={formData.grade ?? ''}
+                    onChange={(e) => {
+                      const selGrade = e.target.value;
+                      // Auto suggest matching course
+                      let matchedCourse = courses.find(c => c.name.includes(selGrade) || selGrade.includes(c.name));
+                      if (selGrade.includes('رابع')) matchedCourse = courses.find(c => c.name.includes('ICT4') || c.code?.includes('ICT4'));
+                      if (selGrade.includes('خامس')) matchedCourse = courses.find(c => c.name.includes('ICT5') || c.code?.includes('ICT5'));
+                      if (selGrade.includes('سادس')) matchedCourse = courses.find(c => c.name.includes('ICT6') || c.code?.includes('ICT6'));
+                      if (selGrade.includes('أول إعدادي') || selGrade.includes('الأول الإعدادي')) matchedCourse = courses.find(c => c.name.includes('ICT-P1') || c.code?.includes('ICT-P1'));
+                      if (selGrade.includes('ثاني إعدادي') || selGrade.includes('الثاني الإعدادي')) matchedCourse = courses.find(c => c.name.includes('ICT-P2') || c.code?.includes('ICT-P2'));
+                      if (selGrade.includes('ثالث إعدادي') || selGrade.includes('الثالث الإعدادي')) matchedCourse = courses.find(c => c.name.includes('ICT-P3') || c.code?.includes('ICT-P3'));
+                      if (selGrade.includes('أول ثانوي') || selGrade.includes('الأول الثانوي')) matchedCourse = courses.find(c => c.name.includes('ICT-S1') || c.code?.includes('ICT-S1'));
+                      if (selGrade.includes('ثاني ثانوي') || selGrade.includes('الثاني الثانوي')) matchedCourse = courses.find(c => c.name.includes('ICT-S2') || c.code?.includes('ICT-S2'));
+                      if (selGrade.includes('ثالث ثانوي') || selGrade.includes('الثالث الثانوي')) matchedCourse = courses.find(c => c.name.includes('ICT-S3') || c.code?.includes('ICT-S3'));
+
+                      setFormData({
+                        ...formData,
+                        grade: selGrade,
+                        courseId: matchedCourse ? matchedCourse.id : formData.courseId,
+                        feeAmount: matchedCourse ? matchedCourse.feeAmount : formData.feeAmount
+                      });
+                    }}
+                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 text-xs"
+                  >
+                    <option value="">-- اختر الصف --</option>
+                    <option value="الصف الرابع الابتدائي">الصف الرابع الابتدائي</option>
+                    <option value="الصف الخامس الابتدائي">الصف الخامس الابتدائي</option>
+                    <option value="الصف السادس الابتدائي">الصف السادس الابتدائي</option>
+                    <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+                    <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+                    <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
+                    <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                    <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                    <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+                  </select>
+                </div>
                 <div>
                   <label className="block text-slate-300 font-bold mb-1">الفرع</label>
                   <select
                     value={formData.branchId ?? ''}
                     onChange={(e) => setFormData({ ...formData, branchId: e.target.value })}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100"
+                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 text-xs"
                   >
                     {branches.map((b) => (
                       <option key={b.id} value={b.id}>
@@ -3072,8 +3127,16 @@ export const TraineesView: React.FC = () => {
                   <label className="block text-slate-300 font-bold mb-1">الدورة التدريبية</label>
                   <select
                     value={formData.courseId ?? ''}
-                    onChange={(e) => setFormData({ ...formData, courseId: e.target.value })}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100"
+                    onChange={(e) => {
+                      const cid = e.target.value;
+                      const selCourse = courses.find(c => c.id === cid);
+                      setFormData({
+                        ...formData,
+                        courseId: cid,
+                        feeAmount: selCourse ? selCourse.feeAmount : formData.feeAmount
+                      });
+                    }}
+                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 text-xs"
                   >
                     <option value="">-- اختر دورة --</option>
                     {courses.map((c) => (
@@ -3099,14 +3162,27 @@ export const TraineesView: React.FC = () => {
                       }
                       setFormData({ ...formData, groupId: gid, feeAmount: newFee });
                     }}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100"
+                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 text-xs"
                   >
                     <option value="">-- اختر مجموعة --</option>
-                    {groups.map((g) => (
-                      <option key={g.id} value={g.id}>
-                        {g.name}
-                      </option>
-                    ))}
+                    {groups
+                      .filter((g) => (!formData.courseId || g.courseId === formData.courseId) && (!formData.branchId || g.branchId === formData.branchId))
+                      .map((g) => (
+                        <option key={g.id} value={g.id}>
+                          {g.name}
+                        </option>
+                      ))}
+                    {groups.filter((g) => !((!formData.courseId || g.courseId === formData.courseId) && (!formData.branchId || g.branchId === formData.branchId))).length > 0 && (
+                      <optgroup label="مجموعات أخرى">
+                        {groups
+                          .filter((g) => !((!formData.courseId || g.courseId === formData.courseId) && (!formData.branchId || g.branchId === formData.branchId)))
+                          .map((g) => (
+                            <option key={g.id} value={g.id}>
+                              {g.name}
+                            </option>
+                          ))}
+                      </optgroup>
+                    )}
                   </select>
                 </div>
                 <div>
@@ -3114,7 +3190,7 @@ export const TraineesView: React.FC = () => {
                   <select
                     value={formData.trainerId ?? ''}
                     onChange={(e) => setFormData({ ...formData, trainerId: e.target.value })}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100"
+                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 text-xs"
                   >
                     <option value="">-- اختر مدرب --</option>
                     {trainers.map((tr) => (

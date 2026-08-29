@@ -87,7 +87,21 @@ export const CenterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         setBranches(branchesRes);
       }
       if (settingsRes) {
-        setSettings(settingsRes);
+        const s = settingsRes as any;
+        if (!s.logoUrl) {
+          const cachedLogo = localStorage.getItem('nagah_center_logo');
+          if (cachedLogo) {
+            s.logoUrl = cachedLogo;
+          }
+        } else {
+          localStorage.setItem('nagah_center_logo', s.logoUrl);
+        }
+        setSettings(s);
+      } else {
+        const cachedLogo = localStorage.getItem('nagah_center_logo');
+        if (cachedLogo) {
+          setSettings({ logoUrl: cachedLogo } as any);
+        }
       }
       if (notifsRes && Array.isArray(notifsRes.notifications)) {
         setNotifications(notifsRes.notifications);

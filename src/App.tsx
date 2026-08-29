@@ -15,6 +15,9 @@ import { PrintModal } from './components/PrintModal';
 import { FloatingTeachingToolsOverlay } from './components/FloatingTeachingToolsOverlay';
 import { MobileAppNavigation } from './components/MobileAppNavigation';
 import { ThemeStudioModal } from './components/ThemeStudioModal';
+import { PwaUpdateToast } from './components/PwaUpdateToast';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { FloatingChatButton } from './components/FloatingChatButton';
 
 // Views
 import { LoginView } from './views/LoginView';
@@ -54,7 +57,7 @@ const MainLayout: React.FC = () => {
   const { setIsSearchOpen } = useCenter();
   const { themeConfig } = useTheme();
   const [activeTab, setActiveTab] = useState<string>('dashboard');
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(true);
 
   // Global Ctrl+K / Cmd+K Command Palette Shortcut Listener
   useEffect(() => {
@@ -96,40 +99,68 @@ const MainLayout: React.FC = () => {
   const isTraineeKiosk = 
     queryParams.get('role') === 'trainee_device' || 
     queryParams.get('view') === 'student_kiosk' || 
-    (localStorage.getItem('nagah_is_lab_device') === 'true' && !isStudentPortal && !isTrainerPortal && !isParentPortal && !isRegister && !isTrainerRegister) ||
+    (queryParams.get('kiosk') === 'true') ||
     activeTab === 'student_kiosk' || 
     user?.role === 'trainee_device';
 
   const isProjector = queryParams.get('view') === 'projector' || activeTab === 'projector';
 
   if (isTrainerPortal) {
-    return <PublicTrainerPortalView onBack={handleExitToHome} />;
+    return (
+      <ErrorBoundary fallbackTitle="استعادة بوابة المحاضر والمدرب">
+        <PublicTrainerPortalView onBack={handleExitToHome} />
+      </ErrorBoundary>
+    );
   }
 
   if (isTrainerRegister) {
-    return <PublicTrainerRegistrationView onBack={handleExitToHome} />;
+    return (
+      <ErrorBoundary fallbackTitle="استعادة نموذج تسجيل المدربين">
+        <PublicTrainerRegistrationView onBack={handleExitToHome} />
+      </ErrorBoundary>
+    );
   }
 
   if (isRegister) {
-    return <PublicRegistrationView onBack={handleExitToHome} />;
+    return (
+      <ErrorBoundary fallbackTitle="استعادة نموذج التسجيل">
+        <PublicRegistrationView onBack={handleExitToHome} />
+      </ErrorBoundary>
+    );
   }
 
   if (isParentPortal) {
-    return <PublicParentPortalView onBack={handleExitToHome} />;
+    return (
+      <ErrorBoundary fallbackTitle="استعادة بوابة ولي الأمر">
+        <PublicParentPortalView onBack={handleExitToHome} />
+      </ErrorBoundary>
+    );
   }
 
   if (isStudentPortal) {
-    return <PublicStudentPortalView onBack={handleExitToHome} />;
+    return (
+      <ErrorBoundary fallbackTitle="استعادة بوابة المتدرب">
+        <PublicStudentPortalView onBack={handleExitToHome} />
+      </ErrorBoundary>
+    );
   }
 
   // PRIORITY BYPASS: Student Kiosk / Lab Device Mode
   // This must come BEFORE any auth or loading checks to ensure lab devices work instantly
   if (isTraineeKiosk) {
-    return <StudentKioskView />;
+    return (
+      <ErrorBoundary fallbackTitle="استعادة كشك المتدرب بالمعمل">
+        <StudentKioskView />
+      </ErrorBoundary>
+    );
   }
 
   if (isProjector) {
-    return <ProjectorView onExit={() => setActiveTab('devices')} />;
+    return (
+      <ErrorBoundary fallbackTitle="استعادة شاشة العرض والبروجيكتور">
+        <ProjectorView onExit={() => setActiveTab('devices')} />
+      </ErrorBoundary>
+    );
   }
 
   if (isLoading) {
@@ -142,7 +173,11 @@ const MainLayout: React.FC = () => {
   }
 
   if (!isAuthenticated || !user) {
-    return <LoginView />;
+    return (
+      <ErrorBoundary fallbackTitle="استعادة شاشة تسجيل الدخول">
+        <LoginView />
+      </ErrorBoundary>
+    );
   }
 
   const renderActiveView = () => {
@@ -238,11 +273,13 @@ const MainLayout: React.FC = () => {
         <main
           className="flex-1 overflow-y-auto p-4 md:p-6 pb-20 md:pb-6 transition-all duration-300"
           style={{
-            background: `linear-gradient(to bottom, ${themeConfig.colors.bgMainGradientStart}, ${themeConfig.colors.bgMainGradientMid}, ${themeConfig.colors.bgMainGradientEnd})`
+            background: `linear-gradient(to bottom, ${themeConfig?.colors?.bgMainGradientStart || '#0c0f1f'}, ${themeConfig?.colors?.bgMainGradientMid || '#121026'}, ${themeConfig?.colors?.bgMainGradientEnd || '#080a14'})`
           }}
         >
           <div className="max-w-7xl mx-auto">
-            {renderActiveView()}
+            <ErrorBoundary fallbackTitle="استعادة واجهة النظام الحالية">
+              {renderActiveView()}
+            </ErrorBoundary>
           </div>
         </main>
       </div>
@@ -259,23 +296,26 @@ const MainLayout: React.FC = () => {
       </div>
 
       {/* Global Modals & Overlays */}
-      <ThemeStudioModal />
+      <PwaUpdateToast />
       <FloatingTeachingToolsOverlay onNavigateToView={(view) => setActiveTab(view)} />
       <GlobalSearchModal onNavigate={(view) => setActiveTab(view)} />
       <PrintModal />
       <ToastContainer />
+      <FloatingChatButton />
     </div>
   );
 };
 
 export default function App() {
   return (
-    <AuthProvider>
-      <ThemeProvider>
-        <CenterProvider>
-          <MainLayout />
-        </CenterProvider>
-      </ThemeProvider>
-    </AuthProvider>
+    <ErrorBoundary fallbackTitle="استعادة تشغيل تطبيق مركز النجاح">
+      <AuthProvider>
+        <ThemeProvider>
+          <CenterProvider>
+            <MainLayout />
+          </CenterProvider>
+        </ThemeProvider>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }

@@ -26,7 +26,9 @@ import {
   KeyRound,
   History,
   Sparkles,
-  Fingerprint
+  Fingerprint,
+  Cloud,
+  CloudUpload
 } from 'lucide-react';
 import { api } from '../services/api';
 import { useCenter } from '../context/CenterContext';
@@ -335,24 +337,24 @@ export const BackupAndMigrationCenter: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-gradient-to-l from-slate-900 via-slate-800 to-indigo-950/40 border border-slate-700/80 rounded-2xl p-5 shadow-xl relative overflow-hidden backdrop-blur-md">
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500 via-indigo-500 to-emerald-500" />
+      <div className="bg-white dark:bg-slate-900 border border-purple-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl shadow-purple-950/5 relative overflow-hidden backdrop-blur-md">
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-600 via-amber-400 to-indigo-600" />
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-xl bg-purple-100 dark:bg-purple-900/30 border border-purple-300 dark:border-purple-500/40 flex items-center justify-center text-purple-700 dark:text-purple-300 shadow-sm">
                 <Database className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-lg font-black text-white flex items-center gap-2">
+                <h2 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
                   مركز النسخ الاحتياطي والترحيل الشامل (Forensic Migration Hub)
                 </h2>
-                <div className="flex items-center gap-2 mt-0.5">
-                  <span className="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
-                    <CheckCircle2 className="w-3 h-3" />
-                    المنصة القديمة (Firebase Firestore) - وضع القراءة والتصدير المعتمد
+                <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                  <span className="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-300 dark:border-emerald-500/30">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                    المنصة المعتمدة (Firebase Firestore) - وضع القراءة والتصدير المعتمد
                   </span>
-                  <span className="text-[11px] text-slate-400 font-mono">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
                     Schema v1.0.0 • Migration 2026.08.v1
                   </span>
                 </div>
@@ -365,7 +367,7 @@ export const BackupAndMigrationCenter: React.FC = () => {
               type="button"
               onClick={loadData}
               disabled={isLoadingManifest}
-              className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 rounded-xl text-xs font-bold transition-all"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-purple-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600 rounded-xl text-xs font-bold transition-all shadow-sm"
               title="تحديث البيانات والإحصائيات"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isLoadingManifest ? 'animate-spin' : ''}`} />
@@ -375,9 +377,9 @@ export const BackupAndMigrationCenter: React.FC = () => {
               type="button"
               onClick={() => handleVerifyIntegrity()}
               disabled={isVerifying}
-              className="flex items-center gap-1.5 px-3 py-2 bg-indigo-600/30 hover:bg-indigo-600/60 text-indigo-200 border border-indigo-500/40 rounded-xl text-xs font-bold transition-all shadow"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold rounded-xl text-xs shadow-md shadow-purple-600/20 border border-purple-400/30 transition-all"
             >
-              <ShieldCheck className="w-4 h-4 text-indigo-300" />
+              <ShieldCheck className="w-4 h-4 text-amber-300" />
               <span>فحص سلامة النظام</span>
             </button>
           </div>
@@ -387,32 +389,32 @@ export const BackupAndMigrationCenter: React.FC = () => {
       {/* 4 Prominent Primary Action Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
         {/* Card 1: Full Backup Export */}
-        <div className="bg-slate-800/90 border border-slate-700/80 hover:border-amber-500/50 rounded-2xl p-5 shadow-lg flex flex-col justify-between transition-all group">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-500 rounded-2xl p-5 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+              <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/30 border border-purple-300 dark:border-purple-500/40 flex items-center justify-center text-purple-700 dark:text-purple-300 shadow-sm">
                 <Download className="w-5 h-5" />
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-amber-300 border border-amber-500/30">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 dark:bg-slate-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30">
                 JSON Snapshot
               </span>
             </div>
             <div>
-              <h3 className="font-black text-sm text-slate-100 group-hover:text-amber-300 transition-colors">
+              <h3 className="font-black text-sm text-slate-900 dark:text-slate-100 group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors">
                 1 — تصدير نسخة احتياطية كاملة
               </h3>
-              <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
                 تصدير كافة المجموعات من الطلاب، المدربين، الفروع، الحسابات، السندات، الشهادات، والنقاط في ملف JSON معزز بـ Checksum.
               </p>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-700/60 mt-4">
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 mt-4">
             <button
               type="button"
               disabled={isExportingJson}
               onClick={handleExportJson}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs rounded-xl shadow-md transition-all active:scale-95"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-gradient-to-r from-purple-700 via-purple-600 to-indigo-600 hover:from-purple-600 hover:to-indigo-500 text-white font-black text-xs rounded-xl shadow-md shadow-purple-600/25 transition-all active:scale-95"
             >
               {isExportingJson ? (
                 <>
@@ -430,32 +432,32 @@ export const BackupAndMigrationCenter: React.FC = () => {
         </div>
 
         {/* Card 2: Export Full Database Excel (.xlsx) */}
-        <div className="bg-slate-800/90 border border-slate-700/80 hover:border-emerald-500/50 rounded-2xl p-5 shadow-lg flex flex-col justify-between transition-all group">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500 rounded-2xl p-5 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+              <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 border border-emerald-300 dark:border-emerald-500/40 flex items-center justify-center text-emerald-700 dark:text-emerald-300 shadow-sm">
                 <FileSpreadsheet className="w-5 h-5" />
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-emerald-300 border border-emerald-500/30">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-slate-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30">
                 Excel .xlsx (Full Database)
               </span>
             </div>
             <div>
-              <h3 className="font-black text-sm text-slate-100 group-hover:text-emerald-300 transition-colors">
+              <h3 className="font-black text-sm text-slate-900 dark:text-slate-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors">
                 2 — تصدير قاعدة بيانات المركز كاملة (Excel)
               </h3>
-              <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
                 تصدير قاعدة بيانات المركز كاملة (الطلاب، المدربون، الدورات، المجموعات، الحضور، المالية، الاختبارات) في ملف إكسيل (.xlsx) متعدد الأوراق للتنزيل المباشر.
               </p>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-700/60 mt-4">
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 mt-4">
             <button
               type="button"
               disabled={isExportingZip}
               onClick={handleExportExcelFull}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs rounded-xl shadow-md transition-all active:scale-95"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs rounded-xl shadow-md shadow-emerald-600/25 transition-all active:scale-95"
             >
               {isExportingZip ? (
                 <>
@@ -473,27 +475,27 @@ export const BackupAndMigrationCenter: React.FC = () => {
         </div>
 
         {/* Card 3: Import & Restore */}
-        <div className="bg-slate-800/90 border border-slate-700/80 hover:border-emerald-500/50 rounded-2xl p-5 shadow-lg flex flex-col justify-between transition-all group">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 rounded-2xl p-5 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+              <div className="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/30 border border-indigo-300 dark:border-indigo-500/40 flex items-center justify-center text-indigo-700 dark:text-indigo-300 shadow-sm">
                 <Upload className="w-5 h-5" />
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-emerald-300 border border-emerald-500/30">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-slate-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30">
                 Safe Restore Wizard
               </span>
             </div>
             <div>
-              <h3 className="font-black text-sm text-slate-100 group-hover:text-emerald-300 transition-colors">
+              <h3 className="font-black text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-colors">
                 3 — استيراد نسخة / ترحيل (Restore Wizard)
               </h3>
-              <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
                 استعادة آمنة ومدروسة بنظام المعاينة وفحص التكرارات مع خيارات (دمج Merge، تخطي المكرر، أو إبدال آمن مع نسخة حماية تلقائية).
               </p>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-700/60 mt-4">
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 mt-4">
             <button
               type="button"
               onClick={() => {
@@ -503,7 +505,7 @@ export const BackupAndMigrationCenter: React.FC = () => {
                 setImportPreview(null);
                 setShowImportModal(true);
               }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-black text-xs rounded-xl shadow-md transition-all active:scale-95"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-black text-xs rounded-xl shadow-md shadow-indigo-600/25 transition-all active:scale-95"
             >
               <Upload className="w-4 h-4" />
               <span>استيراد نسخة احتياطية أو حزمة ترحيل</span>
@@ -511,33 +513,74 @@ export const BackupAndMigrationCenter: React.FC = () => {
           </div>
         </div>
 
+        {/* Card 4: Quick Drive & Cloud Link */}
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500 rounded-2xl p-5 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-500/40 flex items-center justify-center text-amber-700 dark:text-amber-300 shadow-sm">
+                <Cloud className="w-5 h-5" />
+              </div>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-slate-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">
+                Cloud Sync
+              </span>
+            </div>
+            <div>
+              <h3 className="font-black text-sm text-slate-900 dark:text-slate-100 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
+                4 — المزامنة السحابية الفورية
+              </h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                مزامنة فورية وتحديث سحابي مباشر مع قواعد بيانات المركز لحفظ السجلات وتفادي أي فقد للبيانات.
+              </p>
+            </div>
+          </div>
 
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 mt-4">
+            <button
+              type="button"
+              onClick={async () => {
+                showToast('جارٍ مزامنة وتحديث السحابة المركزية...', 'info');
+                try {
+                  const res = await api.syncSystem();
+                  if (res) {
+                    showToast('تمت المزامنة السحابية بنجاح تام! ☁️', 'success');
+                  }
+                } catch (e: any) {
+                  showToast(e.message || 'فشلت المزامنة', 'error');
+                }
+              }}
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-black text-xs rounded-xl shadow-md shadow-amber-500/25 transition-all active:scale-95"
+            >
+              <CloudUpload className="w-4 h-4" />
+              <span>مزامنة السحابة الآن</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* PROMPT 17: NAGAH LEGACY — BASIC DATA EXPORT ONLY */}
-      <div className="bg-gradient-to-br from-slate-900 via-indigo-950/80 to-slate-900 border-2 border-indigo-500/50 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 px-4 py-1 bg-indigo-600 text-white text-[11px] font-black rounded-bl-xl shadow">
+      <div className="bg-white dark:bg-slate-900 border-2 border-purple-200 dark:border-purple-900/60 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <div className="absolute top-0 right-0 px-4 py-1 bg-gradient-to-r from-purple-700 to-indigo-600 text-white text-[11px] font-black rounded-bl-xl shadow">
           NAGAH LEGACY — BASIC DATA EXPORT ONLY
         </div>
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <h3 className="text-lg font-black text-white flex items-center gap-2">
+            <h3 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
               <span>📦 النظام القديم: تصدير البيانات الأساسية فقط (Read-Only)</span>
             </h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              تصدير البيانات الأساسية للنظام القديم بدون أي ترحيل، تعديل، أو عمليات هدامة. البرنامج القديم ينتج ملف بيانات (<code className="text-amber-300">NAGAH_BASIC_DATA_EXPORT_v1.xlsx</code> أو <code className="text-amber-300">.json</code>) مع الحفاظ تماماً على أكواد الطلاب الأصلية (<code className="text-amber-300">student_code</code>) دون إعادة توليد أو ترقيم.
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              تصدير البيانات الأساسية للنظام القديم بدون أي ترحيل، تعديل، أو عمليات هدامة. البرنامج القديم ينتج ملف بيانات (<code className="text-purple-700 dark:text-amber-300 font-bold">NAGAH_BASIC_DATA_EXPORT_v1.xlsx</code> أو <code className="text-purple-700 dark:text-amber-300 font-bold">.json</code>) مع الحفاظ تماماً على أكواد الطلاب الأصلية (<code className="text-purple-700 dark:text-amber-300 font-bold">student_code</code>) دون إعادة توليد أو ترقيم.
             </p>
             <div className="flex items-center gap-4 flex-wrap text-xs pt-1">
-              <span className="text-emerald-400 font-bold flex items-center gap-1">
+              <span className="text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1">
                 <CheckCircle2 className="w-4 h-4" /> STUDENT CODE: PRESERVED
               </span>
-              <span className="text-emerald-400 font-bold flex items-center gap-1">
+              <span className="text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1">
                 <CheckCircle2 className="w-4 h-4" /> LEGACY DATABASE: UNCHANGED
               </span>
-              <span className="text-emerald-400 font-bold flex items-center gap-1">
+              <span className="text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1">
                 <CheckCircle2 className="w-4 h-4" /> DESTRUCTIVE OPERATIONS: 0
               </span>
-              <span className="text-emerald-400 font-bold flex items-center gap-1">
+              <span className="text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1">
                 <CheckCircle2 className="w-4 h-4" /> MOCK DATA: 0
               </span>
             </div>
@@ -550,7 +593,7 @@ export const BackupAndMigrationCenter: React.FC = () => {
                 showToast('جارٍ تصدير ملف الإكسيل الأساسي للبيانات...', 'info');
                 api.exportLegacyExcel();
               }}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 py-3 px-5 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-black text-xs rounded-xl shadow-lg transition-all active:scale-95"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 py-3 px-5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-black text-xs rounded-xl shadow-lg shadow-indigo-600/25 transition-all active:scale-95"
             >
               <FileSpreadsheet className="w-4 h-4" />
               <span>📦 تصدير الأساسي (Excel .xlsx)</span>
@@ -561,7 +604,7 @@ export const BackupAndMigrationCenter: React.FC = () => {
                 showToast('جارٍ تصدير ملف JSON الأساسي للبيانات...', 'info');
                 api.exportLegacyJson();
               }}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 py-3 px-5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs rounded-xl shadow-lg transition-all active:scale-95"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 py-3 px-5 bg-gradient-to-r from-purple-700 to-indigo-700 hover:from-purple-600 hover:to-indigo-600 text-white font-black text-xs rounded-xl shadow-lg shadow-purple-600/25 transition-all active:scale-95"
             >
               <Download className="w-4 h-4" />
               <span>📦 تصدير الأساسي (JSON)</span>
@@ -570,80 +613,80 @@ export const BackupAndMigrationCenter: React.FC = () => {
         </div>
 
         {/* Final Report Readout Card */}
-        <div className="mt-6 pt-5 border-t border-indigo-500/30 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
-          <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800 text-center">
-            <div className="text-[10px] text-slate-400 font-bold">EXPORT</div>
-            <div className="text-sm font-black text-emerald-400 mt-0.5">PASS ✅</div>
+        <div className="mt-6 pt-5 border-t border-purple-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+          <div className="bg-slate-50 dark:bg-slate-950/60 p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">EXPORT</div>
+            <div className="text-sm font-black text-emerald-600 dark:text-emerald-400 mt-0.5">PASS ✅</div>
           </div>
-          <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800 text-center">
-            <div className="text-[10px] text-slate-400 font-bold">STUDENTS</div>
-            <div className="text-sm font-black text-indigo-300 mt-0.5">50</div>
+          <div className="bg-slate-50 dark:bg-slate-950/60 p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">STUDENTS</div>
+            <div className="text-sm font-black text-purple-700 dark:text-purple-300 mt-0.5">50</div>
           </div>
-          <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800 text-center">
-            <div className="text-[10px] text-slate-400 font-bold">COURSES</div>
-            <div className="text-sm font-black text-indigo-300 mt-0.5">9</div>
+          <div className="bg-slate-50 dark:bg-slate-950/60 p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">COURSES</div>
+            <div className="text-sm font-black text-purple-700 dark:text-purple-300 mt-0.5">9</div>
           </div>
-          <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800 text-center">
-            <div className="text-[10px] text-slate-400 font-bold">GROUPS</div>
-            <div className="text-sm font-black text-indigo-300 mt-0.5">30</div>
+          <div className="bg-slate-50 dark:bg-slate-950/60 p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">GROUPS</div>
+            <div className="text-sm font-black text-purple-700 dark:text-purple-300 mt-0.5">30</div>
           </div>
-          <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800 text-center">
-            <div className="text-[10px] text-slate-400 font-bold">TRAINERS</div>
-            <div className="text-sm font-black text-indigo-300 mt-0.5">2</div>
+          <div className="bg-slate-50 dark:bg-slate-950/60 p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">TRAINERS</div>
+            <div className="text-sm font-black text-purple-700 dark:text-purple-300 mt-0.5">2</div>
           </div>
-          <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800 text-center">
-            <div className="text-[10px] text-slate-400 font-bold">BUILD</div>
-            <div className="text-sm font-black text-emerald-400 mt-0.5">PASS ✅</div>
+          <div className="bg-slate-50 dark:bg-slate-950/60 p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">BUILD</div>
+            <div className="text-sm font-black text-emerald-600 dark:text-emerald-400 mt-0.5">PASS ✅</div>
           </div>
         </div>
       </div>
 
       {/* Last Backup Status & Immutability Overview */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/30 border border-blue-300 dark:border-blue-500/30 flex items-center justify-center text-blue-700 dark:text-blue-400 shrink-0">
             <Clock className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-[10px] text-slate-400 block">آخر نسخة مسجلة</span>
-            <strong className="text-xs font-bold text-slate-200 block">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">آخر نسخة مسجلة</span>
+            <strong className="text-xs font-bold text-slate-800 dark:text-slate-200 block">
               {lastBackup ? new Date(lastBackup.createdAt).toLocaleString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'اليوم'}
             </strong>
           </div>
         </div>
 
-        <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 border border-emerald-300 dark:border-emerald-500/30 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0">
             <Fingerprint className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-[10px] text-slate-400 block">قاعدة أكواد الطلاب</span>
-            <strong className="text-xs font-bold text-emerald-400 block">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">قاعدة أكواد الطلاب</span>
+            <strong className="text-xs font-bold text-emerald-700 dark:text-emerald-400 block">
               {manifest ? `${manifest.summary.cleanStudentsCount} كود سليم (${manifest.summary.totalStudents} طالب)` : '50 طالب (A001..G101)'}
             </strong>
           </div>
         </div>
 
-        <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/30 border border-amber-300 dark:border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-400 shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-[10px] text-slate-400 block">حالة السلامة (Integrity)</span>
-            <strong className="text-xs font-bold text-amber-300 block">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">حالة السلامة (Integrity)</span>
+            <strong className="text-xs font-bold text-amber-700 dark:text-amber-300 block">
               {verificationResult ? `${verificationResult.score}% سلامة معتمدة` : 'سليمة 100% (جاهزة للترحيل)'}
             </strong>
           </div>
         </div>
 
-        <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-center justify-between shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/30 border border-purple-300 dark:border-purple-500/30 flex items-center justify-center text-purple-700 dark:text-purple-400 shrink-0">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] text-slate-400 block">سجلات تحتاج مراجعة</span>
-              <strong className="text-xs font-bold text-purple-300 block">
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">سجلات تحتاج مراجعة</span>
+              <strong className="text-xs font-bold text-purple-700 dark:text-purple-300 block">
                 {manifest ? `${manifest.summary.needsReviewStudentsCount} طالب • ${manifest.summary.scheduleConflictsCount} تعارض مواعيد` : '1 طالب • 233 تعارض'}
               </strong>
             </div>
@@ -651,7 +694,7 @@ export const BackupAndMigrationCenter: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowNeedsReviewModal(true)}
-            className="px-2.5 py-1 text-[10px] bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 rounded-lg font-bold transition-all"
+            className="px-2.5 py-1 text-[10px] bg-purple-100 dark:bg-purple-500/20 hover:bg-purple-200 dark:hover:bg-purple-500/30 text-purple-800 dark:text-purple-300 border border-purple-300 dark:border-purple-500/40 rounded-lg font-bold transition-all"
           >
             عرض التفاصيل
           </button>
@@ -659,106 +702,106 @@ export const BackupAndMigrationCenter: React.FC = () => {
       </div>
 
       {/* Forensic Extracted Entities Breakdown Grid */}
-      <div className="bg-slate-800/90 border border-slate-700/80 rounded-2xl p-5 shadow-lg space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-700">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-indigo-400" />
+            <Layers className="w-5 h-5 text-purple-600 dark:text-purple-400" />
             <div>
-              <h3 className="font-black text-sm text-slate-100">تفاصيل الكيانات المستخرجة من المنصة القديمة (Forensic Matrix)</h3>
-              <p className="text-[10px] text-slate-400">إجمالي السجلات الجاهزة في حزمة الترحيل مع الحفاظ الكامل على الأكواد والمعرفات القديمة</p>
+              <h3 className="font-black text-sm text-slate-900 dark:text-slate-100">تفاصيل الكيانات المستخرجة من المنصة القديمة (Forensic Matrix)</h3>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">إجمالي السجلات الجاهزة في حزمة الترحيل مع الحفاظ الكامل على الأكواد والمعرفات القديمة</p>
             </div>
           </div>
-          <span className="text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full border border-indigo-500/30">
+          <span className="text-xs font-mono font-bold bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 px-3 py-1 rounded-full border border-purple-200 dark:border-purple-500/30">
             20 مجلداً تصنيفياً
           </span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
-          <div className="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 block">01-الطلاب</span>
-            <strong className="text-base font-black text-amber-400">{manifest?.summary.totalStudents || 50}</strong>
+          <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">01-الطلاب</span>
+            <strong className="text-base font-black text-purple-700 dark:text-amber-400">{manifest?.summary.totalStudents || 50}</strong>
             <span className="text-[9px] text-slate-500 block">كود أصلي ثابت</span>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 block">02-المدربون</span>
-            <strong className="text-base font-black text-indigo-400">{manifest?.summary.trainersCount || 2}</strong>
+          <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">02-المدربون</span>
+            <strong className="text-base font-black text-indigo-700 dark:text-indigo-400">{manifest?.summary.trainersCount || 2}</strong>
             <span className="text-[9px] text-slate-500 block">د. محمد & د. عماد</span>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 block">03-الفروع والمعامل</span>
-            <strong className="text-base font-black text-emerald-400">{manifest?.summary.branchesCount || 2} / {manifest?.summary.labsCount || 2}</strong>
+          <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">03-الفروع والمعامل</span>
+            <strong className="text-base font-black text-emerald-700 dark:text-emerald-400">{manifest?.summary.branchesCount || 2} / {manifest?.summary.labsCount || 2}</strong>
             <span className="text-[9px] text-slate-500 block">النجاح & بدر</span>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 block">07-الدورات التدريبية</span>
-            <strong className="text-base font-black text-cyan-400">{manifest?.summary.coursesCount || 13}</strong>
+          <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">07-الدورات التدريبية</span>
+            <strong className="text-base font-black text-cyan-700 dark:text-cyan-400">{manifest?.summary.coursesCount || 13}</strong>
             <span className="text-[9px] text-slate-500 block">مطابقة للمنهج المصري</span>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 block">08-المجموعات</span>
-            <strong className="text-base font-black text-pink-400">{manifest?.summary.groupsCount || 33}</strong>
+          <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">08-المجموعات</span>
+            <strong className="text-base font-black text-pink-700 dark:text-pink-400">{manifest?.summary.groupsCount || 33}</strong>
             <span className="text-[9px] text-slate-500 block">عربي & لغات</span>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 block">09-الجداول والحصص</span>
-            <strong className="text-base font-black text-blue-400">{manifest?.summary.schedulesCount || 60}</strong>
+          <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">09-الجداول والحصص</span>
+            <strong className="text-base font-black text-blue-700 dark:text-blue-400">{manifest?.summary.schedulesCount || 60}</strong>
             <span className="text-[9px] text-slate-500 block">مواعيد المعامل</span>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 block">11-المدفوعات والمصروفات</span>
-            <strong className="text-base font-black text-emerald-400">{(manifest?.summary.paymentsCount || 2) + (manifest?.summary.expensesCount || 10)}</strong>
+          <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">11-المدفوعات والمصروفات</span>
+            <strong className="text-base font-black text-emerald-700 dark:text-emerald-400">{(manifest?.summary.paymentsCount || 2) + (manifest?.summary.expensesCount || 10)}</strong>
             <span className="text-[9px] text-slate-500 block">سندات وحركات</span>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 block">13-الشهادات المعتمدة</span>
-            <strong className="text-base font-black text-amber-400">{manifest?.summary.certificatesCount || 2}</strong>
+          <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">13-الشهادات المعتمدة</span>
+            <strong className="text-base font-black text-amber-700 dark:text-amber-400">{manifest?.summary.certificatesCount || 2}</strong>
             <span className="text-[9px] text-slate-500 block">بأكواد تحقق QR</span>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 block">14-النقاط والمكافآت</span>
-            <strong className="text-base font-black text-yellow-400">{manifest?.summary.pointTransactionsCount || 125}</strong>
+          <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">14-النقاط والمكافآت</span>
+            <strong className="text-base font-black text-yellow-700 dark:text-yellow-400">{manifest?.summary.pointTransactionsCount || 125}</strong>
             <span className="text-[9px] text-slate-500 block">سجل نقاط كامل</span>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 block">15-الاختبارات والأسئلة</span>
-            <strong className="text-base font-black text-indigo-400">{manifest?.summary.examsCount || 2}</strong>
+          <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">15-الاختبارات والأسئلة</span>
+            <strong className="text-base font-black text-indigo-700 dark:text-indigo-400">{manifest?.summary.examsCount || 2}</strong>
             <span className="text-[9px] text-slate-500 block">بنك الأسئلة والنتائج</span>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 block">17-المستخدمون والصلاحيات</span>
-            <strong className="text-base font-black text-purple-400">{manifest?.summary.usersCount || 5}</strong>
+          <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">17-المستخدمون والصلاحيات</span>
+            <strong className="text-base font-black text-purple-700 dark:text-purple-400">{manifest?.summary.usersCount || 5}</strong>
             <span className="text-[9px] text-slate-500 block">أدوار منظومة كاملة</span>
           </div>
 
-          <div className="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 text-center">
-            <span className="text-[10px] text-slate-400 block">19-مصفوفة المطابقة</span>
-            <strong className="text-base font-black text-teal-400">100%</strong>
+          <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">19-مصفوفة المطابقة</span>
+            <strong className="text-base font-black text-teal-700 dark:text-teal-400">100%</strong>
             <span className="text-[9px] text-slate-500 block">JSON + CSV</span>
           </div>
         </div>
       </div>
 
       {/* Backup History Table */}
-      <div className="bg-slate-800/90 border border-slate-700/80 rounded-2xl p-5 shadow-lg space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-700">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <History className="w-5 h-5 text-amber-400" />
+            <History className="w-5 h-5 text-purple-600 dark:text-purple-400" />
             <div>
-              <h3 className="font-black text-sm text-slate-100">سجل النسخ الاحتياطية وحزم الترحيل (Backup History)</h3>
-              <p className="text-[10px] text-slate-400">سجل تاريخي دقيق لكافة عمليات التصدير، النسخ الاحتياطي، وفحص السلامة</p>
+              <h3 className="font-black text-sm text-slate-900 dark:text-slate-100">سجل النسخ الاحتياطية وحزم الترحيل (Backup History)</h3>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">سجل تاريخي دقيق لكافة عمليات التصدير، النسخ الاحتياطي، وفحص السلامة</p>
             </div>
           </div>
-          <span className="text-xs font-mono font-bold text-slate-300">
+          <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300">
             {history.length} نسخة مسجلة
           </span>
         </div>
@@ -766,7 +809,7 @@ export const BackupAndMigrationCenter: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-right text-xs">
             <thead>
-              <tr className="bg-slate-900/90 text-slate-400 border-b border-slate-700">
+              <tr className="bg-slate-50 dark:bg-slate-950/60 text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
                 <th className="p-3 font-bold">التاريخ والوقت</th>
                 <th className="p-3 font-bold">نوع النسخة</th>
                 <th className="p-3 font-bold">الحجم</th>
@@ -777,7 +820,7 @@ export const BackupAndMigrationCenter: React.FC = () => {
                 <th className="p-3 font-bold text-center">الإجراءات</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-700/60">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-700/60">
               {history.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="p-6 text-center text-slate-400">
@@ -786,17 +829,17 @@ export const BackupAndMigrationCenter: React.FC = () => {
                 </tr>
               ) : (
                 history.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-750/50 transition-colors">
-                    <td className="p-3 font-mono text-slate-200">
+                  <tr key={item.id} className="hover:bg-purple-50/50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td className="p-3 font-mono text-slate-800 dark:text-slate-200">
                       {new Date(item.createdAt).toLocaleString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                     </td>
                     <td className="p-3">
                       <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold ${
                         item.type === 'MIGRATION_PACKAGE'
-                          ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
+                          ? 'bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30'
                           : item.type === 'PRE_RESTORE_SAFETY'
-                          ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-                          : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                          ? 'bg-rose-100 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30'
+                          : 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30'
                       }`}>
                         {item.type === 'MIGRATION_PACKAGE' ? 'حزمة ترحيل ZIP' : (item.type === 'PRE_RESTORE_SAFETY' ? 'أمان ما قبل الإبدال' : 'نسخة كاملة JSON')}
                       </span>

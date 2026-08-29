@@ -5,6 +5,8 @@ import QRCode from 'qrcode';
 import { toPng } from 'html-to-image';
 import { uploadFile } from '../lib/storage';
 import { cloudDb } from '../services/cloudDatabase';
+import { ThemeQuickSwitcher } from '../components/ThemeQuickSwitcher';
+import { FloatingChatButton } from '../components/FloatingChatButton';
 
 const API_URL = `${window.location.origin}/api/public/register`;
 const BRANCHES_API = `${window.location.origin}/api/branches`;
@@ -415,6 +417,20 @@ export const PublicRegistrationView: React.FC<PublicRegistrationViewProps> = ({ 
 
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col items-center py-10 px-4 font-sans relative overflow-hidden" dir="rtl">
+      {/* Top action controls */}
+      <div className="w-full max-w-xl flex items-center justify-between mb-4 z-20">
+        {onBack ? (
+          <button
+            onClick={onBack}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white text-xs font-bold transition-colors"
+          >
+            <ArrowRight className="w-4 h-4" />
+            <span>العودة للرئيسية</span>
+          </button>
+        ) : <div />}
+        <ThemeQuickSwitcher />
+      </div>
+
       {/* Background Glow */}
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -680,6 +696,7 @@ export const PublicRegistrationView: React.FC<PublicRegistrationViewProps> = ({ 
           )}
         </div>
       </div>
+      <FloatingChatButton />
     </div>
   );
 };

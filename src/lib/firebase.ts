@@ -1,7 +1,7 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
-import { getAuth } from 'firebase/auth';
-import { getStorage } from 'firebase/storage';
+import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
+import { getFirestore, initializeFirestore, Firestore } from 'firebase/firestore';
+import { getAuth, Auth } from 'firebase/auth';
+import { getStorage, FirebaseStorage } from 'firebase/storage';
 
 // Firebase configuration from firebase-applet-config.json
 export const firebaseConfig = {
@@ -16,8 +16,53 @@ export const firebaseConfig = {
   oAuthClientId: "303545128372-rca45auh51sii7416n6e44ckdj5hme2o.apps.googleusercontent.com"
 };
 
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId || undefined);
-export const auth = getAuth(app);
-export const storage = getStorage(app);
+export const app: FirebaseApp = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+
+function initDb(): Firestore {
+  try {
+    if (firebaseConfig.firestoreDatabaseId) {
+      try {
+        return getFirestore(app, firebaseConfig.firestoreDatabaseId);
+      } catch {
+        return initializeFirestore(app, {}, firebaseConfig.firestoreDatabaseId);
+      }
+    }
+    return getFirestore(app);
+  } catch (err) {
+    console.warn('[Firebase] Firestore init error, attempting fallback:', err);
+    try {
+      return initializeFirestore(app, {});
+    } catch {
+      try {
+        return getFirestore(app);
+      } catch (fallbackErr) {
+        console.warn('[Firebase] Firestore fallback failed:', fallbackErr);
+        return null as unknown as Firestore;
+      }
+    }
+  }
+}
+
+function initAuth(): Auth {
+  try {
+    return getAuth(app);
+  } catch (err) {
+    console.warn('[Firebase] Auth init error:', err);
+    return null as unknown as Auth;
+  }
+}
+
+function initStorage(): FirebaseStorage {
+  try {
+    return getStorage(app);
+  } catch (err) {
+    console.warn('[Firebase] Storage init error:', err);
+    return null as unknown as FirebaseStorage;
+  }
+}
+
+export const db: Firestore = initDb();
+export const auth: Auth = initAuth();
+export const storage: FirebaseStorage = initStorage();
+
 export default app;

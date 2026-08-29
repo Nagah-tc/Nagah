@@ -310,7 +310,7 @@ export const Header: React.FC<HeaderProps> = ({ toggleSidebar, onNavigate }) => 
             type="button"
             onClick={handleGlobalSyncAndBackup}
             disabled={isSyncingGlobal}
-            className="p-2.5 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white shadow transition-all border border-emerald-500/30 flex items-center justify-center disabled:opacity-50"
+            className="p-2.5 rounded-xl bg-transparent hover:bg-emerald-500/25 text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.25)] transition-all border border-emerald-500/50 flex items-center justify-center disabled:opacity-50 backdrop-blur-md"
             title="تحديث ومزامنة النظام بالكامل تلقائياً + رفع نسخة احتياطية على السحابة"
           >
             <RefreshCw className={`w-4 h-4 ${isSyncingGlobal ? 'animate-spin' : 'group-hover:rotate-180 transition-transform duration-500'}`} />
@@ -442,24 +442,13 @@ export const Header: React.FC<HeaderProps> = ({ toggleSidebar, onNavigate }) => 
       <div className="flex items-center justify-center gap-2 mx-1 sm:mx-2 shrink-0">
         <button
           onClick={() => setIsSearchOpen(true)}
-          className="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/90 hover:border-amber-500/50 text-slate-300 hover:text-white transition-all shadow-sm group"
-          title="بحث شامل في النظام (متدربين، مدربين، دورات، خزينة، أجهزة، شهادات) - Ctrl + K"
-        >
-          <Search className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition-transform" />
-          <span className="text-xs font-semibold text-slate-400 group-hover:text-slate-200">
-            البحث الشامل في النظام...
-          </span>
-          <kbd className="text-[10px] font-mono bg-slate-900 px-1.5 py-0.5 rounded text-amber-400/80 border border-slate-700">
-            Ctrl+K
-          </kbd>
-        </button>
-
-        <button
-          onClick={() => setIsSearchOpen(true)}
-          className="md:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-amber-500/50 text-amber-400 hover:text-amber-300 transition-all shadow-md group flex items-center justify-center shrink-0"
-          title="بحث شامل في النظام - Ctrl + K"
+          className="p-2 sm:p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-amber-500/50 text-amber-400 hover:text-amber-300 transition-all shadow-md group flex items-center justify-center relative shrink-0"
+          title="بحث شامل في النظام (Ctrl + K)"
         >
           <Search className="w-4 h-4 group-hover:scale-110 transition-transform" />
+          <span className="absolute -bottom-1 -left-1 text-[9px] font-mono bg-slate-900 px-1 py-0.2 rounded text-amber-400 border border-slate-700 hidden sm:inline-block">
+            ⌘K
+          </span>
         </button>
 
         <button
@@ -481,22 +470,26 @@ export const Header: React.FC<HeaderProps> = ({ toggleSidebar, onNavigate }) => 
       <div className="flex items-center gap-2.5 sm:gap-3.5">
         {/* Server IP Info Tag */}
         <div
-          className="hidden xl:flex items-center gap-1.5 bg-emerald-950/40 border border-emerald-800/60 px-2.5 py-1 rounded-lg text-emerald-400 text-xs font-mono"
+          className="hidden xl:flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300/80 dark:border-emerald-800/60 px-2.5 py-1 rounded-lg text-emerald-800 dark:text-emerald-300 text-xs font-mono shadow-sm"
           title="عنوان السيرفر المحلي للربط الشبكي عبر الأجهزة"
         >
-          <Wifi className="w-3.5 h-3.5 animate-pulse text-emerald-400" />
+          <Wifi className="w-3.5 h-3.5 animate-pulse text-emerald-600 dark:text-emerald-400" />
           <span>{(serverIp === '127.0.0.1' || !serverIp) ? window.location.hostname : serverIp}:3000</span>
         </div>
 
         {/* Live Hijri & Gregorian Date / Clock */}
-        <div className="hidden lg:flex items-center gap-2 text-xs text-slate-300 bg-slate-800/60 border border-slate-700/70 px-3 py-1 rounded-xl shadow-inner">
-          <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-          <span className="font-semibold">{currentTime}</span>
-          {hijriDate && (
-            <span className="text-[11px] text-amber-400/90 font-medium border-r border-slate-700 pr-2 mr-0.5">
-              {hijriDate}
-            </span>
-          )}
+        <div className="hidden lg:flex items-center gap-2.5 text-xs text-slate-300 bg-slate-900/80 border border-slate-700/80 px-3 py-1.5 rounded-xl shadow-inner">
+          <div className="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+            <Clock className="w-3.5 h-3.5" />
+          </div>
+          <div className="flex flex-col">
+            <span className="font-bold text-slate-200 leading-none">{currentTime}</span>
+            {hijriDate && (
+              <span className="text-[10px] text-amber-400 font-semibold tracking-tight mt-0.5">
+                {hijriDate}
+              </span>
+            )}
+          </div>
         </div>
 
         {/* PWA Desktop/Mobile Install Button */}
@@ -527,7 +520,7 @@ export const Header: React.FC<HeaderProps> = ({ toggleSidebar, onNavigate }) => 
 
           {showNotifMenu && (
             <div
-              className="absolute left-0 top-full mt-1.5 w-64 max-w-[85vw] bg-slate-800/95 border border-slate-700 rounded-xl shadow-2xl z-[100] p-2.5 animate-in fade-in zoom-in-95 max-h-64 overflow-y-auto backdrop-blur-md"
+              className="absolute left-0 top-full mt-1.5 w-64 max-w-[85vw] bg-slate-900/95 border border-slate-700 rounded-xl shadow-2xl z-[999] p-2.5 animate-in fade-in zoom-in-95 max-h-[80vh] overflow-y-auto backdrop-blur-xl"
             >
               <div className="flex items-center justify-between pb-1.5 border-b border-slate-700 mb-1.5">
                 <span className="text-xs font-bold text-slate-200">الإشعارات والتنبيهات</span>
@@ -568,7 +561,7 @@ export const Header: React.FC<HeaderProps> = ({ toggleSidebar, onNavigate }) => 
             onClick={() => setShowUserMenu(!showUserMenu)}
             className="flex items-center gap-2 p-1.5 pr-2.5 rounded-xl bg-slate-800/90 border border-slate-700 hover:border-amber-500/50 transition-all text-slate-200"
           >
-            <div className="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-bold text-xs">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500/30 to-amber-700/30 border-2 border-amber-400/80 text-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.5)] flex items-center justify-center font-black text-xs backdrop-blur-md animate-pulse">
               {user?.fullName?.charAt(0) || 'م'}
             </div>
             <div className="text-right hidden sm:block">
@@ -582,7 +575,7 @@ export const Header: React.FC<HeaderProps> = ({ toggleSidebar, onNavigate }) => 
 
           {showUserMenu && (
             <div
-              className="absolute left-0 top-full mt-1.5 w-60 max-w-[85vw] bg-slate-800/95 border border-slate-700 rounded-xl shadow-2xl z-[100] p-2.5 text-right animate-in fade-in zoom-in-95 max-h-72 overflow-y-auto backdrop-blur-md"
+              className="absolute left-0 top-full mt-1.5 w-60 max-w-[85vw] bg-slate-900/95 border border-slate-700 rounded-xl shadow-2xl z-[999] p-2.5 text-right animate-in fade-in zoom-in-95 max-h-[80vh] overflow-y-auto backdrop-blur-xl"
             >
               <div className="pb-1.5 mb-1.5 border-b border-slate-700 flex items-center justify-between">
                 <div>

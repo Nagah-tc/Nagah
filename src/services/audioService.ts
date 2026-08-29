@@ -206,6 +206,17 @@ export class AudioController {
   constructor() {
     if (typeof window !== 'undefined') {
       window.addEventListener('beforeunload', () => this.stopAll());
+
+      // Silently and automatically unlock audio on any initial interaction without prompt
+      const autoUnlock = () => {
+        this.unlockAudio();
+        ['click', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
+          window.removeEventListener(evt, autoUnlock);
+        });
+      };
+      ['click', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
+        window.addEventListener(evt, autoUnlock, { passive: true });
+      });
     }
   }
 
@@ -549,6 +560,63 @@ export class AudioController {
         this.activeOscillators.add(osc);
       });
     } catch (e) {}
+  }
+
+  /**
+   * Play realistic crowd applause / clapping synthesized with Web Audio API
+   */
+  public playClapping(durationSeconds = 3.5): void {
+    this.unlockAudio();
+    const ctx = this.getAudioContext();
+    if (!ctx) return;
+
+    try {
+      const sampleRate = ctx.sampleRate;
+      const bufferSize = sampleRate * Math.min(durationSeconds, 6);
+      const buffer = ctx.createBuffer(1, bufferSize, sampleRate);
+      const output = buffer.getChannelData(0);
+
+      // Generate random clapping handclaps across the duration
+      let currentSample = 0;
+      while (currentSample < bufferSize - 4000) {
+        // Random clap length (40ms - 90ms)
+        const clapSamples = Math.floor(sampleRate * (0.04 + Math.random() * 0.05));
+        const clapVolume = 0.3 + Math.random() * 0.7;
+
+        for (let i = 0; i < clapSamples && currentSample + i < bufferSize; i++) {
+          const decay = Math.exp(-i / (sampleRate * 0.015));
+          const noise = (Math.random() * 2 - 1) * decay * clapVolume;
+          output[currentSample + i] += noise * 0.25;
+        }
+
+        // Random interval between claps (30ms - 100ms) to simulate audience
+        const intervalSamples = Math.floor(sampleRate * (0.025 + Math.random() * 0.065));
+        currentSample += intervalSamples;
+      }
+
+      const noiseSource = ctx.createBufferSource();
+      noiseSource.buffer = buffer;
+
+      // Bandpass filter for natural handclap sound
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1200;
+      filter.Q.value = 2.5;
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.4, ctx.currentTime);
+      gain.gain.setValueAtTime(0.4, ctx.currentTime + durationSeconds - 0.8);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durationSeconds);
+
+      noiseSource.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      noiseSource.start();
+      noiseSource.stop(ctx.currentTime + durationSeconds);
+    } catch (e) {
+      console.warn('[AudioController] playClapping error:', e);
+    }
   }
 
   /**

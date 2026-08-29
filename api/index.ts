@@ -1,2 +1,2 @@
-import app from '../dist/api-bundle.js';
+import app from '../server/api-entry';
 export default app;

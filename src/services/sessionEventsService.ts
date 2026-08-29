@@ -79,6 +79,7 @@ class SessionEventsService {
   public async dispatchSessionEvent(
     eventData: Omit<SessionEvent, 'id' | 'createdAt'>
   ): Promise<SessionEvent | null> {
+    if (!db) return null;
     const eventId = `${eventData.sessionId}_${eventData.eventType}`;
     const docRef = doc(db, 'sessionEvents', eventId);
 
@@ -112,7 +113,7 @@ class SessionEventsService {
     groupId: string,
     onNewEvent: (event: SessionEvent) => void
   ): Unsubscribe {
-    if (!groupId) return () => {};
+    if (!groupId || !db) return () => {};
 
     try {
       const q = query(

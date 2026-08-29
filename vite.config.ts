@@ -10,7 +10,27 @@ export default defineConfig(() => {
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
-      dedupe: ['react', 'react-dom'],
+      dedupe: [
+        'react',
+        'react-dom',
+        'firebase',
+        'firebase/app',
+        'firebase/firestore',
+        'firebase/auth',
+        'firebase/storage',
+        '@firebase/app',
+        '@firebase/firestore',
+        '@firebase/auth',
+        '@firebase/storage',
+      ],
+    },
+    optimizeDeps: {
+      include: [
+        'firebase/app',
+        'firebase/firestore',
+        'firebase/auth',
+        'firebase/storage',
+      ],
     },
     build: {
       outDir: 'dist',

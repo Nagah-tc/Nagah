@@ -578,12 +578,12 @@ export const FloatingTeachingToolsOverlay: React.FC<FloatingTeachingToolsOverlay
                 audioService.playChime([700, 900]);
               }
             }}
-            className={`w-11 h-11 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 transform active:scale-95 cursor-grab active:cursor-grabbing ${
+            className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 transform active:scale-95 cursor-grab active:cursor-grabbing backdrop-blur-xl ${
               activeTool !== 'none'
-                ? 'bg-red-600 text-white ring-4 ring-red-500/50 shadow-[0_0_25px_rgba(239,68,68,0.7)] animate-pulse'
+                ? 'bg-red-600/90 text-white ring-4 ring-red-500/50 shadow-[0_0_25px_rgba(239,68,68,0.7)] animate-pulse'
                 : isOpen
-                ? 'bg-amber-400 text-slate-950 ring-4 ring-amber-400/50 shadow-[0_0_25px_rgba(245,158,11,0.6)]'
-                : 'bg-slate-900/90 hover:bg-slate-900 text-amber-400 border border-amber-500/40 backdrop-blur-md shadow-lg hover:scale-105'
+                ? 'bg-purple-950/40 text-amber-300 border-2 border-amber-400 ring-4 ring-purple-600/60 shadow-[0_0_28px_rgba(147,51,234,0.75)]'
+                : 'bg-transparent hover:bg-purple-950/20 text-amber-300 border-2 border-purple-500 ring-2 ring-amber-400/80 shadow-[0_0_20px_rgba(147,51,234,0.6),inset_0_0_12px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(147,51,234,0.9),inset_0_0_16px_rgba(245,158,11,0.5)] hover:scale-105'
             }`}
             title={
               activeTool !== 'none'
@@ -596,7 +596,7 @@ export const FloatingTeachingToolsOverlay: React.FC<FloatingTeachingToolsOverlay
             {activeTool !== 'none' ? (
               <X className="w-5 h-5 text-white animate-spin-once" />
             ) : (
-              <Sparkles className="w-5 h-5 text-amber-300 animate-pulse" />
+              <Sparkles className="w-6 h-6 text-amber-300 fill-amber-400 drop-shadow-[0_0_12px_rgba(251,191,36,0.95)] animate-pulse" />
             )}
           </button>
 

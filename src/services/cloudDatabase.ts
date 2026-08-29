@@ -22,7 +22,7 @@ export const cloudDb = {
   // --- Trainees / Students ---
   async syncTrainee(trainee: Trainee): Promise<void> {
     try {
-      if (!trainee.id) return;
+      if (!db || !trainee.id) return;
       const ref = doc(db, 'trainees', trainee.id);
       await setDoc(ref, {
         ...trainee,
@@ -35,7 +35,7 @@ export const cloudDb = {
 
   async deleteTrainee(traineeId: string): Promise<void> {
     try {
-      if (!traineeId) return;
+      if (!db || !traineeId) return;
       const ref = doc(db, 'trainees', traineeId);
       await deleteDoc(ref);
     } catch (err) {
@@ -45,6 +45,7 @@ export const cloudDb = {
 
   async getAllTrainees(): Promise<Trainee[]> {
     try {
+      if (!db) return [];
       const q = query(collection(db, 'trainees'));
       const snapshot = await getDocs(q);
       const list: Trainee[] = [];
@@ -60,6 +61,7 @@ export const cloudDb = {
 
   listenToTrainees(callback: (trainees: Trainee[]) => void): Unsubscribe {
     try {
+      if (!db) return () => {};
       const q = query(collection(db, 'trainees'));
       return onSnapshot(q, (snapshot) => {
         const list: Trainee[] = [];

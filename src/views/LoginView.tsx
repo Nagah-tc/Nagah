@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { Shield, Lock, User, CheckCircle2, ArrowRight, Download, Smartphone, Monitor, UserPlus, BookOpen } from 'lucide-react';
 import { UserRole } from '../types';
 import { PwaInstallPrompt } from '../components/PwaInstallPrompt';
+import { ThemeQuickSwitcher } from '../components/ThemeQuickSwitcher';
 
 export const LoginView: React.FC = () => {
   const { login, alwaysRequireLogin, setAlwaysRequireLogin } = useAuth();
+  const { themeConfig } = useTheme();
   const [username, setUsername] = useState(() => {
     return localStorage.getItem('nagah_saved_username') || '';
   });
@@ -99,7 +102,18 @@ export const LoginView: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col justify-center items-center p-4 relative overflow-hidden" dir="rtl">
+    <div 
+      className="min-h-screen flex flex-col justify-center items-center p-4 relative overflow-hidden transition-colors duration-300" 
+      style={{
+        background: `linear-gradient(to bottom, ${themeConfig.colors.bgMainGradientStart}, ${themeConfig.colors.bgMainGradientMid}, ${themeConfig.colors.bgMainGradientEnd})`,
+        backgroundColor: themeConfig.colors.bgMain
+      }}
+      dir="rtl"
+    >
+      <div className="absolute top-4 left-4 z-20">
+        <ThemeQuickSwitcher />
+      </div>
+
       {/* Glow effect */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 

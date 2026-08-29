@@ -1,5 +1,3 @@
-import { db } from '../lib/firebase';
-import { doc, deleteDoc, writeBatch } from 'firebase/firestore';
 import { cloudDb } from './cloudDatabase';
 import {
   User,
@@ -39,53 +37,69 @@ import {
 
 const BASE_URL = '/api';
 
-export async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+export async function request<T>(endpoint: string, options: RequestInit = {}, retryCount = 0): Promise<T> {
   const headers = {
     'Content-Type': 'application/json',
     ...(options.headers || {})
   };
 
-  const response = await fetch(`${BASE_URL}${endpoint}`, {
-    ...options,
-    headers
-  });
+  try {
+    const response = await fetch(`${BASE_URL}${endpoint}`, {
+      ...options,
+      headers
+    });
 
-  const contentType = response.headers.get('content-type');
-  const isJson = contentType && contentType.includes('application/json');
+    // Handle 429 Rate Limit / Resource Exhausted with exponential backoff retry
+    if (response.status === 429 && retryCount < 3) {
+      const retryAfterHeader = response.headers.get('Retry-After');
+      const waitMs = retryAfterHeader ? parseInt(retryAfterHeader, 10) * 1000 : (1000 * Math.pow(2, retryCount)) + Math.random() * 500;
+      await new Promise((resolve) => setTimeout(resolve, waitMs));
+      return request<T>(endpoint, options, retryCount + 1);
+    }
 
-  if (!response.ok) {
-    let errMsg = 'حدث خطأ في الاتصال بالخادم';
+    const contentType = response.headers.get('content-type');
+    const isJson = contentType && contentType.includes('application/json');
+
+    if (!response.ok) {
+      let errMsg = 'حدث خطأ في الاتصال بالخادم';
+      if (isJson) {
+        try {
+          const errJson = await response.json();
+          if (errJson.error) errMsg = errJson.error;
+        } catch {}
+      } else {
+        try {
+          const text = await response.text();
+          if (text && !text.includes('<!DOCTYPE')) {
+            errMsg = text;
+          }
+        } catch {}
+      }
+      if (errMsg === 'حدث خطأ في الاتصال بالخادم') {
+        errMsg = `خطأ ${response.status}: ${response.statusText}`;
+      }
+      throw new Error(errMsg);
+    }
+
     if (isJson) {
-      try {
-        const errJson = await response.json();
-        if (errJson.error) errMsg = errJson.error;
-      } catch {}
+      return response.json();
     } else {
+      const text = await response.text();
+      if (text.trim().startsWith('<!DOCTYPE') || text.trim().startsWith('<html')) {
+        throw new Error(`انتهت الجلسة أو تعذر الاتصال بالخادم (${endpoint}). يرجى إعادة تحميل الصفحة.`);
+      }
       try {
-        const text = await response.text();
-        if (text && !text.includes('<!DOCTYPE')) {
-          errMsg = text;
-        }
-      } catch {}
+        return JSON.parse(text) as T;
+      } catch {
+        return text as unknown as T;
+      }
     }
-    if (errMsg === 'حدث خطأ في الاتصال بالخادم') {
-      errMsg = `خطأ ${response.status}: ${response.statusText}`;
+  } catch (err: any) {
+    if (retryCount < 2 && (err?.message?.includes('429') || err?.message?.includes('Rate exceeded') || err?.message?.includes('RESOURCE_EXHAUSTED') || err?.name === 'TypeError')) {
+      await new Promise((resolve) => setTimeout(resolve, 1000 * (retryCount + 1)));
+      return request<T>(endpoint, options, retryCount + 1);
     }
-    throw new Error(errMsg);
-  }
-
-  if (isJson) {
-    return response.json();
-  } else {
-    const text = await response.text();
-    if (text.trim().startsWith('<!DOCTYPE') || text.trim().startsWith('<html')) {
-      throw new Error(`انتهت الجلسة أو تعذر الاتصال بالخادم (${endpoint}). يرجى إعادة تحميل الصفحة.`);
-    }
-    try {
-      return JSON.parse(text) as T;
-    } catch {
-      return text as unknown as T;
-    }
+    throw err;
   }
 }
 
@@ -272,14 +286,11 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ traineeIds: ids, groupId })
     }),
-  bulkDeleteTrainees: async (ids: string[]) => {
-    const batch = writeBatch(db);
-    ids.forEach(id => {
-      batch.delete(doc(db, 'trainees', id));
-    });
-    await batch.commit();
-    return { success: true, count: ids.length };
-  },
+  bulkDeleteTrainees: (ids: string[]) =>
+    request<{ success: boolean; count: number }>('/trainees/bulk-delete', {
+      method: 'POST',
+      body: JSON.stringify({ ids })
+    }),
   bulkUpgradeTrainees: (ids: string[], status?: string) =>
     request<{ success: boolean; count: number }>('/trainees/bulk-upgrade', {
       method: 'POST',

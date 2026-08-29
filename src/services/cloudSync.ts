@@ -9,9 +9,10 @@ import {
   where, 
   orderBy, 
   limit, 
-  Timestamp,
-  updateDoc,
-  deleteDoc
+  Timestamp, 
+  updateDoc, 
+  deleteDoc,
+  CollectionReference
 } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { Trainee, Branch, Course, Group, Trainer, AttendanceRecord, Payment, Expense, ExamResult, PointTransaction, CenterSettings } from '../types';
@@ -32,19 +33,21 @@ export class CloudSyncService {
     return CloudSyncService.instance;
   }
 
-  // Collection References
-  private traineesCol = collection(db, 'trainees');
-  private branchesCol = collection(db, 'branches');
-  private coursesCol = collection(db, 'courses');
-  private groupsCol = collection(db, 'groups');
-  private trainersCol = collection(db, 'trainers');
-  private settingsCol = collection(db, 'settings');
+  private getCollection(name: string): CollectionReference | null {
+    try {
+      if (!db) return null;
+      return collection(db, name);
+    } catch {
+      return null;
+    }
+  }
 
   /**
    * Save or Update Trainee in Firestore Cloud
    */
   async syncTraineeToCloud(trainee: Trainee): Promise<void> {
     try {
+      if (!db || !trainee?.id) return;
       const docRef = doc(db, 'trainees', trainee.id);
       await setDoc(docRef, {
         ...trainee,
@@ -62,6 +65,7 @@ export class CloudSyncService {
    */
   async deleteTraineeFromCloud(traineeId: string): Promise<void> {
     try {
+      if (!db || !traineeId) return;
       await deleteDoc(doc(db, 'trainees', traineeId));
       console.log(`[CloudSync] Trainee deleted from cloud: ${traineeId}`);
     } catch (error) {
@@ -74,7 +78,9 @@ export class CloudSyncService {
    */
   async getTraineesFromCloud(): Promise<Trainee[]> {
     try {
-      const snapshot = await getDocs(this.traineesCol);
+      const col = this.getCollection('trainees');
+      if (!col) return [];
+      const snapshot = await getDocs(col);
       const list: Trainee[] = [];
       snapshot.forEach(docSnap => {
         list.push({ id: docSnap.id, ...docSnap.data() } as Trainee);
@@ -91,7 +97,9 @@ export class CloudSyncService {
    */
   subscribeToTrainees(callback: (trainees: Trainee[]) => void): () => void {
     try {
-      const unsubscribe = onSnapshot(this.traineesCol, (snapshot) => {
+      const col = this.getCollection('trainees');
+      if (!col) return () => {};
+      const unsubscribe = onSnapshot(col, (snapshot) => {
         const list: Trainee[] = [];
         snapshot.forEach((docSnap) => {
           list.push({ id: docSnap.id, ...docSnap.data() } as Trainee);
@@ -114,6 +122,7 @@ export class CloudSyncService {
    */
   async syncBranchToCloud(branch: Branch): Promise<void> {
     try {
+      if (!db || !branch?.id) return;
       await setDoc(doc(db, 'branches', branch.id), branch, { merge: true });
     } catch (e) {
       console.warn('[CloudSync] Failed to sync branch:', e);
@@ -122,6 +131,7 @@ export class CloudSyncService {
 
   async syncGroupToCloud(group: Group): Promise<void> {
     try {
+      if (!db || !group?.id) return;
       await setDoc(doc(db, 'groups', group.id), group, { merge: true });
     } catch (e) {
       console.warn('[CloudSync] Failed to sync group:', e);
@@ -130,6 +140,7 @@ export class CloudSyncService {
 
   async syncCourseToCloud(course: Course): Promise<void> {
     try {
+      if (!db || !course?.id) return;
       await setDoc(doc(db, 'courses', course.id), course, { merge: true });
     } catch (e) {
       console.warn('[CloudSync] Failed to sync course:', e);
@@ -138,6 +149,7 @@ export class CloudSyncService {
 
   async syncSettingsToCloud(settings: CenterSettings): Promise<void> {
     try {
+      if (!db) return;
       await setDoc(doc(db, 'settings', 'center_config'), settings, { merge: true });
     } catch (e) {
       console.warn('[CloudSync] Failed to sync settings:', e);

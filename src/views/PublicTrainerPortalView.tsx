@@ -43,6 +43,7 @@ import { Trainer, Group, Course, Trainee, AttendanceRecord, HomeworkSubmission, 
 import { NextLectureCard } from '../components/trainer/NextLectureCard';
 import { AIPresentationGenerator } from '../components/trainer/AIPresentationGenerator';
 import { LiveLectureStudio } from '../components/trainer/LiveLectureStudio';
+import { ThemeQuickSwitcher } from '../components/ThemeQuickSwitcher';
 import { TrainerSocialFeed } from '../components/trainer/TrainerSocialFeed';
 import { AdvancedExamMaker } from '../components/trainer/AdvancedExamMaker';
 import { TrainerLanguageLabView } from '../components/languageLab/TrainerLanguageLabView';
@@ -529,6 +530,7 @@ export const PublicTrainerPortalView: React.FC<PublicTrainerPortalViewProps> = (
 
           {/* Right Header Actions */}
           <div className="flex items-center gap-2">
+            <ThemeQuickSwitcher />
             {trainer && (
               <button
                 onClick={() => loadTrainerData(trainer.id)}

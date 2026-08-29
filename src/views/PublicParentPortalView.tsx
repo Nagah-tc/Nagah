@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import html2canvas from 'html2canvas';
 import { resilientOfflineService } from '../services/resilientOfflineService';
 import { cloudDb } from '../services/cloudDatabase';
+import { ThemeQuickSwitcher } from '../components/ThemeQuickSwitcher';
 import { 
   Users, Award, CheckCircle2, Clock, ShieldCheck, Phone, BookOpen, 
   Search, Star, AlertCircle, LogOut, TrendingUp, Sparkles, Building, Download, 
@@ -760,6 +761,7 @@ export const PublicParentPortalView: React.FC<PublicParentPortalViewProps> = ({ 
 
           {/* Action Header Buttons & Share */}
           <div className="flex items-center gap-2">
+            <ThemeQuickSwitcher />
             <button
               onClick={handleShareApp}
               className="p-1.5 rounded-lg bg-slate-800 text-amber-400 hover:bg-slate-700 hover:text-amber-300 transition-colors flex items-center gap-1 text-[10px] font-bold"
@@ -906,8 +908,8 @@ export const PublicParentPortalView: React.FC<PublicParentPortalViewProps> = ({ 
           /* LOGGED IN DASHBOARD */
           <div className="space-y-5">
 
-            {/* 3. PROMINENT ELEGANT CHILD SELECTOR BAR (No horizontal scrolling!) */}
-            <div className="bg-gradient-to-r from-slate-900 via-indigo-950/50 to-slate-900 p-4 rounded-3xl border border-slate-800 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            {/* 3. PROMINENT ELEGANT CHILD SELECTOR BAR (Royal Vibrant Theme) */}
+            <div className="bg-gradient-to-r from-purple-900 via-indigo-900 to-purple-950 p-4 sm:p-5 rounded-3xl border border-purple-500/40 shadow-xl shadow-purple-950/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-white">
               
               {/* Selected Child Info Badge */}
               <div className="flex items-center gap-3.5 w-full sm:w-auto">
@@ -916,17 +918,17 @@ export const PublicParentPortalView: React.FC<PublicParentPortalViewProps> = ({ 
                     <img 
                       src={selectedChild?.photoUrl || (selectedChild as any)?.photo} 
                       alt={selectedChild?.fullName} 
-                      className="w-14 h-14 rounded-2xl object-cover border-2 border-indigo-500 shadow-md bg-slate-800"
+                      className="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400 shadow-md bg-purple-950"
                     />
                   ) : (
-                    <div className="w-14 h-14 rounded-2xl bg-indigo-600 text-white font-black text-xl flex items-center justify-center border border-indigo-400 shadow-md">
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black text-xl flex items-center justify-center border-2 border-amber-300 shadow-md">
                       {selectedChild?.fullName?.charAt(0) || 'ط'}
                     </div>
                   )}
                   <button
                     onClick={handleOpenStudentEdit}
                     title="تعديل صورة وبيانات الطالب"
-                    className="absolute -bottom-1 -left-1 p-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg border border-slate-900 shadow"
+                    className="absolute -bottom-1 -left-1 p-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg border border-purple-900 shadow transition-transform hover:scale-110"
                   >
                     <Camera className="w-3 h-3" />
                   </button>
@@ -935,12 +937,12 @@ export const PublicParentPortalView: React.FC<PublicParentPortalViewProps> = ({ 
                 <div>
                   <div className="flex items-center gap-2">
                     <h2 className="text-base font-black text-white">{selectedChild?.fullName}</h2>
-                    <span className="text-[10px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-full font-mono font-bold">
+                    <span className="text-[10px] bg-amber-400/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded-full font-mono font-bold">
                       {selectedChild?.code}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-300 mt-0.5">
-                    البرنامج: <span className="text-amber-400 font-bold">{selectedChild?.courseName || 'الدورة التدريبية'}</span> • المجموعة: <span className="text-indigo-300">{selectedChild?.groupName || 'المجموعة الأساسية'}</span>
+                  <p className="text-xs text-purple-200 mt-0.5">
+                    البرنامج: <span className="text-amber-300 font-black">{selectedChild?.courseName || 'الدورة التدريبية'}</span> • المجموعة: <span className="text-purple-100 font-bold">{selectedChild?.groupName || 'المجموعة الأساسية'}</span>
                   </p>
                 </div>
               </div>
@@ -950,7 +952,7 @@ export const PublicParentPortalView: React.FC<PublicParentPortalViewProps> = ({ 
                 <button
                   type="button"
                   onClick={() => setIsChildSelectorOpen(true)}
-                  className="w-full sm:w-auto px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 transition-all active:scale-95"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 transition-all active:scale-95 cursor-pointer"
                 >
                   <Users className="w-4 h-4" />
                   <span>تغيير الابن للمتابعة ({children.length})</span>
@@ -960,13 +962,13 @@ export const PublicParentPortalView: React.FC<PublicParentPortalViewProps> = ({ 
             </div>
 
             {/* 4. FACEBOOK PAGE STYLE TAB NAVIGATION */}
-            <nav className="bg-slate-900 p-1.5 rounded-2xl border border-slate-800 hidden md:flex items-center justify-between gap-1 shadow-md overflow-x-auto">
+            <nav className="bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 hidden md:flex items-center justify-between gap-1 shadow-md overflow-x-auto">
               <button
                 onClick={() => setActiveTab('overview')}
-                className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shrink-0 ${
+                className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer ${
                   activeTab === 'overview'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                    ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-600/30'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-purple-600 dark:hover:text-white hover:bg-purple-50 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <TrendingUp className="w-4 h-4" />
@@ -975,10 +977,10 @@ export const PublicParentPortalView: React.FC<PublicParentPortalViewProps> = ({ 
 
               <button
                 onClick={() => setActiveTab('courses')}
-                className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shrink-0 ${
+                className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer ${
                   activeTab === 'courses'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                    ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-600/30'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-purple-600 dark:hover:text-white hover:bg-purple-50 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <BookOpen className="w-4 h-4" />
@@ -987,10 +989,10 @@ export const PublicParentPortalView: React.FC<PublicParentPortalViewProps> = ({ 
 
               <button
                 onClick={() => setActiveTab('finance')}
-                className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shrink-0 ${
+                className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer ${
                   activeTab === 'finance'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                    ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-600/30'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-purple-600 dark:hover:text-white hover:bg-purple-50 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <DollarSign className="w-4 h-4" />
@@ -999,10 +1001,10 @@ export const PublicParentPortalView: React.FC<PublicParentPortalViewProps> = ({ 
 
               <button
                 onClick={() => setActiveTab('messages')}
-                className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shrink-0 ${
+                className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer ${
                   activeTab === 'messages'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                    ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-600/30'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-purple-600 dark:hover:text-white hover:bg-purple-50 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <MessageSquare className="w-4 h-4" />
@@ -1016,44 +1018,44 @@ export const PublicParentPortalView: React.FC<PublicParentPortalViewProps> = ({ 
                 
                 {/* Stats Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-                    <div className="flex items-center justify-between text-indigo-400">
+                  <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
+                    <div className="flex items-center justify-between text-indigo-600 dark:text-indigo-400">
                       <Clock className="w-4 h-4" />
-                      <span className="text-[10px] font-bold bg-indigo-500/10 px-2 py-0.5 rounded-full">نسبة الحضور</span>
+                      <span className="text-[10px] font-black bg-indigo-100 dark:bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 px-2 py-0.5 rounded-full">نسبة الحضور</span>
                     </div>
-                    <p className="text-xl font-black text-white">
+                    <p className="text-2xl font-black text-slate-900 dark:text-white">
                       {selectedChild.totalAttendance > 0 
                         ? `${Math.round((selectedChild.attendanceCount / selectedChild.totalAttendance) * 100)}%` 
                         : '100%'}
                     </p>
-                    <p className="text-[10px] text-slate-400">حضر {selectedChild.attendanceCount} من أصل {selectedChild.totalAttendance || 1} محاضرة</p>
+                    <p className="text-[11px] font-medium text-slate-600 dark:text-slate-400">حضر {selectedChild.attendanceCount} من أصل {selectedChild.totalAttendance || 1} محاضرة</p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-                    <div className="flex items-center justify-between text-amber-400">
-                      <Star className="w-4 h-4 fill-amber-400" />
-                      <span className="text-[10px] font-bold bg-amber-500/10 px-2 py-0.5 rounded-full">رصيد النقاط</span>
+                  <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
+                    <div className="flex items-center justify-between text-amber-600 dark:text-amber-400">
+                      <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
+                      <span className="text-[10px] font-black bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 px-2 py-0.5 rounded-full">رصيد النقاط</span>
                     </div>
-                    <p className="text-xl font-black text-amber-400">{selectedChild.totalPoints || selectedChild.points || 0}</p>
-                    <p className="text-[10px] text-slate-400">نجمة مكافأة وتميز</p>
+                    <p className="text-2xl font-black text-amber-600 dark:text-amber-400">{selectedChild.totalPoints || selectedChild.points || 0}</p>
+                    <p className="text-[11px] font-medium text-slate-600 dark:text-slate-400">نجمة مكافأة وتميز</p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-                    <div className="flex items-center justify-between text-purple-400">
-                      <Award className="w-4 h-4" />
-                      <span className="text-[10px] font-bold bg-purple-500/10 px-2 py-0.5 rounded-full">الأوسمة والشارات</span>
+                  <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
+                    <div className="flex items-center justify-between text-rose-600 dark:text-rose-400">
+                      <Award className="w-4 h-4 text-rose-500" />
+                      <span className="text-[10px] font-black bg-rose-100 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300 px-2 py-0.5 rounded-full">الأوسمة والشارات</span>
                     </div>
-                    <p className="text-xl font-black text-purple-300">{selectedChild.badges?.length || 0}</p>
-                    <p className="text-[10px] text-slate-400">وسام تكريم مكتسب</p>
+                    <p className="text-2xl font-black text-rose-600 dark:text-rose-400">{selectedChild.badges?.length || 0}</p>
+                    <p className="text-[11px] font-medium text-slate-600 dark:text-slate-400">وسام تكريم مكتسب</p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
-                    <div className="flex items-center justify-between text-emerald-400">
-                      <DollarSign className="w-4 h-4" />
-                      <span className="text-[10px] font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full">المتبقي</span>
+                  <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
+                    <div className="flex items-center justify-between text-emerald-600 dark:text-emerald-400">
+                      <DollarSign className="w-4 h-4 text-emerald-500" />
+                      <span className="text-[10px] font-black bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 px-2 py-0.5 rounded-full">المتبقي</span>
                     </div>
-                    <p className="text-xl font-black text-emerald-400">{selectedChild.remainingAmount || 0} ج.م</p>
-                    <p className="text-[10px] text-slate-400">رسوم متبقية للدورة</p>
+                    <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400">{selectedChild.remainingAmount || 0} ج.م</p>
+                    <p className="text-[11px] font-medium text-slate-600 dark:text-slate-400">رسوم متبقية للدورة</p>
                   </div>
                 </div>
 
@@ -1862,9 +1864,6 @@ export const PublicParentPortalView: React.FC<PublicParentPortalViewProps> = ({ 
           </button>
         </div>
       )}
-
-      {/* Audio Autoplay Policy Unlock Banner */}
-      {selectedChild && <AudioAutoplayUnlockBanner />}
 
       {/* Session Celebration Overlay for Parent */}
       <SessionCelebrationOverlay

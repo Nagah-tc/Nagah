@@ -89,6 +89,8 @@ export interface Trainee {
   parentNationalId?: string;
   parentPhotoUrl?: string;
   address?: string;
+  grade?: string;
+  track?: string;
   branchId: string;
   courseId?: string;
   courseIds?: string[];
@@ -231,6 +233,7 @@ export interface Course {
   hoursCount: number;
   lecturesCount: number;
   feeAmount: number;
+  price?: number;
   billingType?: 'one_time' | 'monthly';
   trainerPercentage?: number;
   trainerSharePercentage?: number;
@@ -833,6 +836,11 @@ export interface CenterSettings {
   centerSubtitle?: string;
   logoUrl?: string;
   stampUrl?: string;
+  sealImageUrl?: string;
+  sealBlendMode?: string;
+  qrCodeVerificationUrl?: string;
+  signatureImageUrl?: string;
+  managerName?: string;
   licenseNumber?: string;
   defaultCurrency?: string;
   traineeCodePrefix?: string;

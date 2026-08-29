@@ -13,6 +13,7 @@ import { audioService } from '../services/audioService';
 
 import React, { useState, useRef, useEffect } from 'react';
 import { AIExplainModal } from '../components/AIExplainModal';
+import { ThemeQuickSwitcher } from '../components/ThemeQuickSwitcher';
 import html2canvas from 'html2canvas';
 import {
   BookOpen,
@@ -1336,6 +1337,9 @@ export const PublicStudentPortalView: React.FC<PublicStudentPortalViewProps> = (
                 </button>
               </>
             )}
+
+            {/* Theme Quick Switcher */}
+            <ThemeQuickSwitcher />
 
             {/* Share App Button */}
             <button
@@ -3407,9 +3411,6 @@ export const PublicStudentPortalView: React.FC<PublicStudentPortalViewProps> = (
           </button>
         </div>
       )}
-
-      {/* Audio Autoplay Policy Unlock Banner */}
-      {isLoggedIn && <AudioAutoplayUnlockBanner />}
 
       {/* Session Celebration Overlay */}
       <SessionCelebrationOverlay

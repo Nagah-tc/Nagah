@@ -6,7 +6,7 @@ import {
   CertificateRepo, CertificateTemplateRepo, UserRepo, AuditLogRepo 
 } from './data';
 import { exportAllFirestoreData, previewDatabaseImport, executeDatabaseImport } from './data/phase2b';
-import { handlePublicRegister } from './registerLogic';
+import { handlePublicRegister, matchCourseForRegistration, resolveGradePrefix } from './registerLogic';
 import express, { Request, Response } from 'express';
 import os from 'os';
 import fs from 'fs';
@@ -7324,24 +7324,16 @@ apiRouter.post('/public/google-sheets-webhook', async (req, res) => {
     const branchId = targetBranch ? targetBranch.id : 'branch-1';
 
     const actualGrade = gradeInput;
-    const trackSuffix = trackInput.includes('لغات') || trackInput.toLowerCase().includes('lang') ? ' لغات' : '';
-    const courseName = `${actualGrade}${trackSuffix}`;
-
-    let courseCode = 'ICT4';
-    if (actualGrade.includes('الخامس')) courseCode = 'ICT5';
-    else if (actualGrade.includes('السادس')) courseCode = 'ICT6';
-    else if (actualGrade.includes('الإعدادي')) courseCode = 'ICT-p1';
-    else if (actualGrade.includes('الثانوي')) courseCode = 'ICT-SEC';
-
-    if (trackSuffix) courseCode += '-L';
-
     const allCourses = await CourseRepo.getAll();
-    let targetCourse = allCourses.find(c => c.name === courseName);
+    let targetCourse = matchCourseForRegistration(allCourses, actualGrade, trackInput);
+
     if (!targetCourse) {
+      const pfx = resolveGradePrefix(actualGrade);
+      const generatedCode = `CRS-${pfx}-${Date.now().toString().slice(-4)}`;
       targetCourse = {
         id: 'crs-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4),
-        name: courseName,
-        code: courseCode,
+        name: `${actualGrade}${trackInput.includes('لغات') ? ' (لغات)' : ''}`,
+        code: generatedCode,
         branchId: branchId,
         category: 'المدارس',
         hoursCount: 20,
@@ -7352,7 +7344,7 @@ apiRouter.post('/public/google-sheets-webhook', async (req, res) => {
       await CourseRepo.create(targetCourse.id, targetCourse);
     }
 
-    const maxCapacity = 12;
+    const maxCapacity = 25;
     const allGroups = await GroupRepo.getAll();
     let targetGroup = undefined;
     const existingGroups = allGroups.filter(g => g.courseId === targetCourse.id && g.branchId === branchId);
@@ -7366,9 +7358,10 @@ apiRouter.post('/public/google-sheets-webhook', async (req, res) => {
 
     if (!targetGroup) {
       const groupNumber = existingGroups.length + 1;
+      const isBranch2 = branchId === 'branch-2';
       targetGroup = {
         id: 'grp-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6),
-        name: `${courseCode} - ${groupNumber}`,
+        name: `${targetCourse.name} - ${isBranch2 ? 'B' : ''}${groupNumber}`,
         branchId: branchId,
         courseId: targetCourse.id,
         maxStudents: maxCapacity,
@@ -7380,7 +7373,7 @@ apiRouter.post('/public/google-sheets-webhook', async (req, res) => {
       await GroupRepo.create(targetGroup.id, targetGroup);
     }
 
-    const gradeOrCoursePrefix = db.getPrefixForGradeOrCourse(actualGrade || courseName);
+    const gradeOrCoursePrefix = resolveGradePrefix(actualGrade || targetCourse.name);
     const newCode = await getNextTraineeCodeFromFirestore(gradeOrCoursePrefix);
 
     const isTestWebhook = fullName.includes('اختبار') || fullName.includes('تجرب') || fullName.includes('test') || fullName.includes('demo');
@@ -7393,6 +7386,7 @@ apiRouter.post('/public/google-sheets-webhook', async (req, res) => {
       phone: phone.trim(),
       parentPhone: parentPhone ? parentPhone.trim() : phone.trim(),
       parentName: parentName ? parentName.trim() : '',
+      grade: actualGrade,
       branchId: branchId,
       courseId: targetCourse.id,
       courseIds: [targetCourse.id],
@@ -7595,7 +7589,7 @@ apiRouter.get('/lab-schedules', async (req: Request, res: Response) => {
   const trainers = await TrainerRepo.getAll();
   const manualSchedules = dbData.labSchedules || [];
 
-  // Fetch deleted schedule IDs from Firestore
+  // Fetch deleted schedule IDs from Firestore (with fallback)
   let deletedIds: string[] = (dbData as any).deletedScheduleIds || [];
   try {
     const deletedDoc = await adminDb.collection('system').doc('deletedScheduleIds').get();
@@ -7604,7 +7598,7 @@ apiRouter.get('/lab-schedules', async (req: Request, res: Response) => {
       (dbData as any).deletedScheduleIds = deletedIds;
     }
   } catch (e) {
-    console.warn('[LabSchedules] Failed to load deletedScheduleIds from Firestore:', e);
+    // Silent fallback to local cache
   }
 
   let schedules: any[] = [];
@@ -7807,7 +7801,7 @@ apiRouter.delete('/lab-schedules/:id', async (req: Request, res: Response) => {
   try {
     await adminDb.collection('system').doc('deletedScheduleIds').set({ ids: finalDeletedList });
   } catch (err) {
-    console.warn('[LabSchedules] Failed to save deletedScheduleIds to Firestore:', err);
+    // Silent fallback
   }
 
   return res.json({ success: true, message: 'تم حذف الموعد وإزالته نهائياً بنجاح' });
@@ -7820,7 +7814,7 @@ apiRouter.post('/lab-schedules/auto-generate', async (req: Request, res: Respons
   try {
     await adminDb.collection('system').doc('deletedScheduleIds').set({ ids: [] });
   } catch (err) {
-    console.warn('[LabSchedules] Failed to reset deletedScheduleIds in Firestore:', err);
+    // Silent fallback
   }
 
   // Also clean out auto-generated entries in dbData.labSchedules so there are no duplicates
