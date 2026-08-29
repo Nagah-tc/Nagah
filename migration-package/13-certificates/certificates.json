@@ -1,0 +1,35 @@
+[
+  {
+    "id": "cert-1787450838230",
+    "certificateNumber": "CERT-2026-38230",
+    "serialNumber": "CERT-2026-38230",
+    "traineeId": "trainee-1787361410293-aeko",
+    "traineeName": "رفيف محمد رمضان بخيت",
+    "courseId": "course-1787347401956",
+    "courseName": "ICT4",
+    "branchId": "branch-1",
+    "issueDate": "2026-08-23",
+    "grade": "امتياز مع مرتبة الشرف (A+)",
+    "durationText": "30 ساعة تدريبية معتمدة",
+    "qrPayload": "{\"certificateNumber\":\"CERT-2026-38230\",\"traineeName\":\"رفيف محمد رمضان بخيت\",\"courseName\":\"ICT4\",\"issueDate\":\"2026-08-23\",\"center\":\"مركز النجاح للتدريب والاستشارات\"}",
+    "trainerName": "المدرب المعتمد",
+    "managerName": "د. محمد رمضان بخيت",
+    "templateId": "template-1787450798128"
+  },
+  {
+    "id": "cert-1787347853394",
+    "certificateNumber": "CERT-2026-53394",
+    "serialNumber": "CERT-2026-53394",
+    "traineeId": "trainee-1787347185722-0aw8",
+    "traineeName": "مرام محمد رمضان بخيت",
+    "courseId": "course-1787347401956",
+    "courseName": "ICT4",
+    "branchId": "branch-1",
+    "issueDate": "2026-08-21",
+    "grade": "ممتاز مع مرتبة الشرف",
+    "durationText": "64 ساعة تدريبية",
+    "qrPayload": "{\"certificateNumber\":\"CERT-2026-53394\",\"traineeName\":\"مرام محمد رمضان بخيت\",\"courseName\":\"ICT4\",\"issueDate\":\"2026-08-21\",\"center\":\"مركز النجاح للتدريب والاستشارات\"}",
+    "trainerName": "المدرب المعتمد",
+    "managerName": "مدير عام المركز"
+  }
+]

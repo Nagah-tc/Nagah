@@ -1,0 +1,463 @@
+     1	import React, { useState, useRef, useEffect } from 'react';
+     2	import { X, Upload, Move, Type, Droplet, AlignLeft, AlignCenter, AlignRight, Save, Trash2, Eye } from 'lucide-react';
+     3	import { CertificateTemplate, VisualTemplateField } from '../types';
+     4	
+     5	interface CertificateTemplateBuilderModalProps {
+     6	  isOpen: boolean;
+     7	  onClose: () => void;
+     8	  onSave: (template: CertificateTemplate) => void;
+     9	  initialTemplate?: CertificateTemplate;
+    10	}
+    11	
+    12	const DEFAULT_FIELDS: VisualTemplateField[] = [
+    13	  { id: 'traineeName', label: 'اسم المتدرب', x: 50, y: 40, fontSize: 40, color: '#0f172a', fontFamily: 'Amiri, serif', textAlign: 'center', visible: true, width: 600 },
+    14	  { id: 'courseName', label: 'اسم الدورة', x: 50, y: 60, fontSize: 32, color: '#b45309', fontFamily: 'Amiri, serif', textAlign: 'center', visible: true, width: 600 },
+    15	  { id: 'issueDate', label: 'تاريخ الإصدار', x: 20, y: 80, fontSize: 16, color: '#475569', fontFamily: 'sans-serif', textAlign: 'center', visible: true, width: 200 },
+    16	  { id: 'grade', label: 'التقدير', x: 50, y: 75, fontSize: 24, color: '#b45309', fontFamily: 'Amiri, serif', textAlign: 'center', visible: true, width: 200 },
+    17	  { id: 'serialNo', label: 'رقم السجل', x: 80, y: 80, fontSize: 14, color: '#475569', fontFamily: 'sans-serif', textAlign: 'center', visible: true, width: 200 },
+    18	  { id: 'trainerName', label: 'اسم المدرب', x: 20, y: 70, fontSize: 16, color: '#475569', fontFamily: 'sans-serif', textAlign: 'center', visible: true, width: 200 },
+    19	  { id: 'branchName', label: 'الفرع', x: 20, y: 75, fontSize: 16, color: '#475569', fontFamily: 'sans-serif', textAlign: 'center', visible: true, width: 200 },
+    20	  { id: 'groupName', label: 'المجموعة', x: 80, y: 70, fontSize: 16, color: '#475569', fontFamily: 'sans-serif', textAlign: 'center', visible: true, width: 200 },
+    21	  { id: 'courseHours', label: 'ساعات الدورة', x: 80, y: 75, fontSize: 16, color: '#475569', fontFamily: 'sans-serif', textAlign: 'center', visible: true, width: 200 },
+    22	  { id: 'qrCode', label: 'رمز QR', x: 15, y: 85, fontSize: 100, color: '#000000', fontFamily: 'sans-serif', visible: true, width: 100 },
+    23	];
+    24	
+    25	export const CertificateTemplateBuilderModal: React.FC<CertificateTemplateBuilderModalProps> = ({
+    26	  isOpen,
+    27	  onClose,
+    28	  onSave,
+    29	  initialTemplate
+    30	}) => {
+    31	  const [template, setTemplate] = useState<Partial<CertificateTemplate>>(
+    32	    initialTemplate || {
+    33	      id: 'custom-' + Date.now(),
+    34	      name: 'قالب مخصص جديد',
+    35	      theme: 'custom_uploaded',
+    36	      titleArabic: 'شهادة إتمام',
+    37	      titleEnglish: 'Certificate',
+    38	      subTitleArabic: 'تشهد إدارة المركز',
+    39	      bodyTemplate: 'بأن المتدرب أتم الدورة',
+    40	      showQrCode: true,
+    41	      isCustomVisual: true,
+    42	      visualFields: DEFAULT_FIELDS,
+    43	    }
+    44	  );
+    45	
+    46	  const [selectedFieldId, setSelectedFieldId] = useState<string | null>(null);
+    47	  const containerRef = useRef<HTMLDivElement>(null);
+    48	  const [isDragging, setIsDragging] = useState(false);
+    49	  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+    50	  const [zoom, setZoom] = useState(1);
+    51	
+    52	  useEffect(() => {
+    53	    if (initialTemplate) {
+    54	      setTemplate(initialTemplate);
+    55	    } else {
+    56	      setTemplate({
+    57	        id: 'custom-' + Date.now(),
+    58	        name: 'قالب مخصص جديد',
+    59	        theme: 'custom_uploaded',
+    60	        titleArabic: 'شهادة إتمام',
+    61	        titleEnglish: 'Certificate',
+    62	        subTitleArabic: 'تشهد إدارة المركز',
+    63	        bodyTemplate: 'بأن المتدرب أتم الدورة',
+    64	        showQrCode: true,
+    65	        isCustomVisual: true,
+    66	        visualFields: DEFAULT_FIELDS,
+    67	      });
+    68	    }
+    69	    setSelectedFieldId(null);
+    70	  }, [initialTemplate, isOpen]);
+    71	
+    72	  if (!isOpen) return null;
+    73	
+    74	  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    75	    const file = e.target.files?.[0];
+    76	    if (file) {
+    77	      const reader = new FileReader();
+    78	      reader.onloadend = () => {
+    79	        setTemplate(prev => ({ ...prev, bgImageUrl: reader.result as string }));
+    80	      };
+    81	      reader.readAsDataURL(file);
+    82	    }
+    83	  };
+    84	
+    85	  const updateField = (fieldId: string, updates: Partial<VisualTemplateField>) => {
+    86	    setTemplate(prev => ({
+    87	      ...prev,
+    88	      visualFields: prev.visualFields?.map(f => (f.id === fieldId ? { ...f, ...updates } : f))
+    89	    }));
+    90	  };
+    91	
+    92	  const selectedField = template.visualFields?.find(f => f.id === selectedFieldId);
+    93	
+    94	  const handlePointerDown = (e: React.PointerEvent, field: VisualTemplateField) => {
+    95	    if (!containerRef.current) return;
+    96	    e.stopPropagation();
+    97	    e.preventDefault();
+    98	    setSelectedFieldId(field.id);
+    99	    
+   100	    const rect = containerRef.current.getBoundingClientRect();
+   101	    const xPx = (field.x / 100) * rect.width;
+   102	    const yPx = (field.y / 100) * rect.height;
+   103	
+   104	    setDragOffset({
+   105	      x: e.clientX - rect.left - xPx,
+   106	      y: e.clientY - rect.top - yPx
+   107	    });
+   108	    setIsDragging(true);
+   109	    
+   110	    // Capture pointer
+   111	    (e.target as HTMLElement).setPointerCapture(e.pointerId);
+   112	  };
+   113	
+   114	  const handlePointerMove = (e: React.PointerEvent) => {
+   115	    if (!isDragging || !selectedFieldId || !containerRef.current) return;
+   116	    
+   117	    const rect = containerRef.current.getBoundingClientRect();
+   118	    let newXPx = e.clientX - rect.left - dragOffset.x;
+   119	    let newYPx = e.clientY - rect.top - dragOffset.y;
+   120	
+   121	    // Constrain to container
+   122	    newXPx = Math.max(0, Math.min(newXPx, rect.width));
+   123	    newYPx = Math.max(0, Math.min(newYPx, rect.height));
+   124	
+   125	    const newX = (newXPx / rect.width) * 100;
+   126	    const newY = (newYPx / rect.height) * 100;
+   127	
+   128	    updateField(selectedFieldId, { x: newX, y: newY });
+   129	  };
+   130	
+   131	  const handlePointerUp = (e: React.PointerEvent) => {
+   132	    setIsDragging(false);
+   133	    (e.target as HTMLElement).releasePointerCapture(e.pointerId);
+   134	  };
+   135	
+   136	  const handleSave = () => {
+   137	    if (!template.name) {
+   138	      alert('يرجى إدخال اسم القالب');
+   139	      return;
+   140	    }
+   141	    if (!template.bgImageUrl) {
+   142	      alert('يرجى رفع صورة القالب');
+   143	      return;
+   144	    }
+   145	    onSave(template as CertificateTemplate);
+   146	  };
+   147	
+   148	  const renderFieldMockup = (field: VisualTemplateField) => {
+   149	    if (field.id === 'qrCode') {
+   150	      return (
+   151	        <div className="w-full h-full border-2 border-dashed border-slate-900 flex items-center justify-center bg-white/80">
+   152	          QR
+   153	        </div>
+   154	      );
+   155	    }
+   156	    return <>{field.label}</>;
+   157	  };
+   158	
+   159	  return (
+   160	    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4 rtl">
+   161	      <div className="bg-white rounded-2xl w-full max-w-7xl h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+   162	        
+   163	        {/* Header */}
+   164	        <div className="flex items-center justify-between p-4 border-b border-slate-100 shrink-0 bg-slate-50">
+   165	          <div>
+   166	            <h2 className="text-xl font-black text-slate-800">أداة تصميم الشهادات الاحترافية</h2>
+   167	            <p className="text-sm text-slate-500">قم برفع نموذج الشهادة واسحب العناصر لتحديد مكانها بدقة</p>
+   168	          </div>
+   169	                    <div className="flex items-center gap-4">
+   170	            <div className="flex items-center gap-2 bg-white rounded-xl p-1 shadow-sm border border-slate-200">
+   171	              <button onClick={() => setZoom(z => Math.max(0.2, z - 0.1))} className="p-1 hover:bg-slate-100 rounded-lg text-slate-600 transition-colors" title="تصغير">-</button>
+   172	              <span className="text-xs text-slate-700 font-bold w-12 text-center">{Math.round(zoom * 100)}%</span>
+   173	              <button onClick={() => setZoom(z => Math.min(3, z + 0.1))} className="p-1 hover:bg-slate-100 rounded-lg text-slate-600 transition-colors" title="تكبير">+</button>
+   174	            </div>
+   175	            <button
+   176	              onClick={handleSave}
+   177	              className="flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-xl font-bold transition-all shadow-md shadow-amber-900/10"
+   178	            >
+   179	              <Save className="w-5 h-5" />
+   180	              حفظ القالب
+   181	            </button>
+   182	            <button
+   183	              onClick={onClose}
+   184	              className="p-2.5 hover:bg-slate-200 text-slate-500 rounded-xl transition-colors"
+   185	            >
+   186	              <X className="w-6 h-6" />
+   187	            </button>
+   188	          </div>
+   189	        </div>
+   190	        </div>
+   191	
+   192	        <div className="flex flex-1 overflow-hidden min-h-0">
+   193	          
+   194	          {/* Properties Sidebar (Right) */}
+   195	          <div className="w-80 border-l border-slate-100 bg-slate-50 overflow-y-auto p-5 space-y-6 flex flex-col">
+   196	            
+   197	            {/* General Settings */}
+   198	            <div className="space-y-4">
+   199	              <h3 className="font-bold text-slate-800 flex items-center gap-2 border-b border-slate-200 pb-2">
+   200	                <div className="w-1.5 h-4 bg-amber-500 rounded-full"></div>
+   201	                إعدادات القالب
+   202	              </h3>
+   203	              
+   204	              <div>
+   205	                <label className="block text-xs font-bold text-slate-600 mb-1.5">اسم القالب</label>
+   206	                <input
+   207	                  type="text"
+   208	                  value={template.name}
+   209	                  onChange={(e) => setTemplate({ ...template, name: e.target.value })}
+   210	                  className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all outline-none"
+   211	                  placeholder="مثال: شهادة دبلوم 2026"
+   212	                />
+   213	              </div>
+   214	
+   215	              <div>
+   216	                <label className="block text-xs font-bold text-slate-600 mb-1.5">صورة الخلفية (النموذج)</label>
+   217	                <label className="w-full flex flex-col items-center justify-center p-4 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer hover:bg-slate-100 hover:border-amber-400 transition-colors bg-white">
+   218	                  <Upload className="w-6 h-6 text-slate-400 mb-2" />
+   219	                  <span className="text-sm font-medium text-slate-600">
+   220	                    {template.bgImageUrl ? 'تغيير الصورة' : 'اختر صورة من جهازك'}
+   221	                  </span>
+   222	                  <input
+   223	                    type="file"
+   224	                    accept="image/*"
+   225	                    onChange={handleImageUpload}
+   226	                    className="hidden"
+   227	                  />
+   228	                </label>
+   229	              </div>
+   230	            </div>
+   231	
+   232	            {/* Elements Visibility */}
+   233	            <div className="space-y-3">
+   234	              <h3 className="font-bold text-slate-800 flex items-center gap-2 border-b border-slate-200 pb-2">
+   235	                <div className="w-1.5 h-4 bg-blue-500 rounded-full"></div>
+   236	                العناصر المرئية
+   237	              </h3>
+   238	              <div className="grid grid-cols-2 gap-2">
+   239	                {template.visualFields?.map(field => (
+   240	                  <label key={field.id} className="flex items-center gap-2 text-sm bg-white border border-slate-200 p-2 rounded-lg cursor-pointer hover:border-amber-300">
+   241	                    <input
+   242	                      type="checkbox"
+   243	                      checked={field.visible}
+   244	                      onChange={(e) => updateField(field.id, { visible: e.target.checked })}
+   245	                      className="rounded border-slate-300 text-amber-600 focus:ring-amber-600"
+   246	                    />
+   247	                    <span className="truncate">{field.label}</span>
+   248	                  </label>
+   249	                ))}
+   250	              </div>
+   251	            </div>
+   252	
+   253	            {/* Selected Element Properties */}
+   254	            {selectedField && (
+   255	              <div className="space-y-4 flex-1">
+   256	                <h3 className="font-bold text-slate-800 flex items-center gap-2 border-b border-slate-200 pb-2">
+   257	                  <div className="w-1.5 h-4 bg-emerald-500 rounded-full"></div>
+   258	                  خصائص: {selectedField.label}
+   259	                </h3>
+   260	                
+   261	                {selectedField.id !== 'qrCode' && (
+   262	                  <>
+   263	                    
+   264	                    {selectedField.id.startsWith('customField') && (
+   265	                      <div className="mb-4">
+   266	                        <label className="block text-xs font-bold text-slate-600 mb-1.5">النص</label>
+   267	                        <input
+   268	                          type="text"
+   269	                          value={selectedField.label}
+   270	                          onChange={(e) => updateField(selectedField.id, { label: e.target.value })}
+   271	                          className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all outline-none"
+   272	                        />
+   273	                      </div>
+   274	                    )}
+   275	                    <div>
+   276	                      <label className="block text-xs font-bold text-slate-600 mb-1.5">حجم الخط (px)</label>
+   277	                      <input
+   278	                        type="range"
+   279	                        min="10"
+   280	                        max="120"
+   281	                        value={selectedField.fontSize}
+   282	                        onChange={(e) => updateField(selectedField.id, { fontSize: parseInt(e.target.value) })}
+   283	                        className="w-full accent-amber-500"
+   284	                      />
+   285	                      <div className="text-center text-xs text-slate-500 mt-1">{selectedField.fontSize}px</div>
+   286	                    </div>
+   287	
+   288	                    <div>
+   289	                      <label className="block text-xs font-bold text-slate-600 mb-1.5">اللون</label>
+   290	                      <div className="flex items-center gap-2">
+   291	                        <input
+   292	                          type="color"
+   293	                          value={selectedField.color}
+   294	                          onChange={(e) => updateField(selectedField.id, { color: e.target.value })}
+   295	                          className="w-10 h-10 p-1 bg-white border border-slate-200 rounded-lg cursor-pointer"
+   296	                        />
+   297	                        <input
+   298	                          type="text"
+   299	                          value={selectedField.color}
+   300	                          onChange={(e) => updateField(selectedField.id, { color: e.target.value })}
+   301	                          className="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono focus:border-amber-500 outline-none"
+   302	                        />
+   303	                      </div>
+   304	                    </div>
+   305	
+   306	                    <div>
+   307	                      <label className="block text-xs font-bold text-slate-600 mb-1.5">نوع الخط</label>
+   308	                      <select
+   309	                        value={selectedField.fontFamily}
+   310	                        onChange={(e) => updateField(selectedField.id, { fontFamily: e.target.value })}
+   311	                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:border-amber-500 outline-none"
+   312	                      >
+   313	                        <option value="Amiri, serif">Amiri (عربي كلاسيكي)</option>
+   314	                        <option value="Cairo, sans-serif">Cairo (عربي حديث)</option>
+   315	                        <option value="Tajawal, sans-serif">Tajawal (عربي دائري)</option>
+   316	                        <option value="sans-serif">Sans-Serif (انجليزي)</option>
+   317	                        <option value="serif">Serif (انجليزي)</option>
+   318	                      </select>
+   319	                    </div>
+   320	
+   321	                    <div>
+   322	                      <label className="block text-xs font-bold text-slate-600 mb-1.5">المحاذاة</label>
+   323	                      <div className="flex bg-slate-200 rounded-lg p-1">
+   324	                        <button
+   325	                          onClick={() => updateField(selectedField.id, { textAlign: 'right' })}
+   326	                          className={`flex-1 flex justify-center p-1.5 rounded-md transition-colors ${selectedField.textAlign === 'right' ? 'bg-white shadow-sm text-amber-600' : 'text-slate-500 hover:text-slate-800'}`}
+   327	                        >
+   328	                          <AlignRight className="w-4 h-4" />
+   329	                        </button>
+   330	                        <button
+   331	                          onClick={() => updateField(selectedField.id, { textAlign: 'center' })}
+   332	                          className={`flex-1 flex justify-center p-1.5 rounded-md transition-colors ${selectedField.textAlign === 'center' ? 'bg-white shadow-sm text-amber-600' : 'text-slate-500 hover:text-slate-800'}`}
+   333	                        >
+   334	                          <AlignCenter className="w-4 h-4" />
+   335	                        </button>
+   336	                        <button
+   337	                          onClick={() => updateField(selectedField.id, { textAlign: 'left' })}
+   338	                          className={`flex-1 flex justify-center p-1.5 rounded-md transition-colors ${selectedField.textAlign === 'left' ? 'bg-white shadow-sm text-amber-600' : 'text-slate-500 hover:text-slate-800'}`}
+   339	                        >
+   340	                          <AlignLeft className="w-4 h-4" />
+   341	                        </button>
+   342	                      </div>
+   343	                    </div>
+   344	                  </>
+   345	                )}
+   346	                
+   347	                {selectedField.id === 'qrCode' && (
+   348	                  <div>
+   349	                    <label className="block text-xs font-bold text-slate-600 mb-1.5">حجم الرمز (px)</label>
+   350	                    <input
+   351	                      type="range"
+   352	                      min="40"
+   353	                      max="300"
+   354	                      value={selectedField.fontSize}
+   355	                      onChange={(e) => updateField(selectedField.id, { fontSize: parseInt(e.target.value), width: parseInt(e.target.value) })}
+   356	                      className="w-full accent-amber-500"
+   357	                    />
+   358	                    <div className="text-center text-xs text-slate-500 mt-1">{selectedField.fontSize}px</div>
+   359	                  </div>
+   360	                )}
+   361	
+   362	              </div>
+   363	            )}
+   364	          </div>
+   365	
+   366	          {/* Canvas Area (Center) */}
+   367	          <div className="flex-1 bg-slate-200 relative overflow-hidden flex flex-col">
+   368	            {!template.bgImageUrl ? (
+   369	              <div className="absolute inset-0 flex items-center justify-center flex-col text-slate-400">
+   370	                <Upload className="w-16 h-16 mb-4 opacity-50" />
+   371	                <p className="text-lg font-bold">يرجى رفع صورة النموذج للبدء</p>
+   372	                <p className="text-sm mt-2">يمكنك استخدام صورة بصيغة JPG أو PNG</p>
+   373	              </div>
+   374	            ) : (
+   375	              <div className="flex-1 overflow-auto bg-slate-900/50 p-4 relative flex flex-col items-center">
+   376	                
+   377	                {/* Zoom Controls */}
+   378	                <div className="sticky top-0 z-20 mb-4 flex items-center gap-3 bg-white border border-slate-200 shadow-md rounded-full px-4 py-1.5 self-center">
+   379	                  <span className="text-xs font-bold text-slate-500">تكبير/تصغير</span>
+   380	                  <input 
+   381	                    type="range" 
+   382	                    min="0.3" 
+   383	                    max="1.5" 
+   384	                    step="0.1" 
+   385	                    value={zoom} 
+   386	                    onChange={(e) => setZoom(parseFloat(e.target.value))}
+   387	                    className="w-24 accent-amber-500"
+   388	                  />
+   389	                  <span className="text-xs font-bold text-amber-600 w-8">{Math.round(zoom * 100)}%</span>
+   390	                </div>
+   391	
+   392	                <div 
+   393	                  className="relative transition-all duration-200 mx-auto" 
+   394	                  style={{ width: 1000 * zoom, height: 707 * zoom }}
+   395	                >
+   396	                <div className="absolute top-0 left-0" style={{ transform: `scale(${zoom})`, transformOrigin: 'top left' }}>
+   397	                {/* Visual Canvas */}
+   398	                <div 
+   399	                  ref={containerRef}
+   400	                  className="relative shadow-2xl bg-white select-none transition-transform"
+   401	                  style={{ 
+   402	                    width: '1000px', 
+   403	                    height: '707px', // A4 Landscape ratio approx
+   404	                    backgroundImage: `url(${template.bgImageUrl})`,
+   405	                    backgroundSize: '100% 100%',
+   406	                    backgroundPosition: 'center',
+   407	                    backgroundRepeat: 'no-repeat',
+   408	                  }}
+   409	                  onPointerMove={isDragging ? handlePointerMove : undefined}
+   410	                  onPointerUp={isDragging ? handlePointerUp : undefined}
+   411	                  onPointerLeave={isDragging ? handlePointerUp : undefined}
+   412	                >
+   413	                  {template.visualFields?.filter(f => f.visible).map(field => {
+   414	                    const isSelected = selectedFieldId === field.id;
+   415	                    return (
+   416	                      <div
+   417	                        key={field.id}
+   418	                        onPointerDown={(e) => handlePointerDown(e, field)}
+   419	                        className={`absolute cursor-move group ${isSelected ? 'ring-2 ring-blue-500 ring-offset-2' : 'hover:ring-1 hover:ring-amber-400 hover:ring-offset-1'}`}
+   420	                        style={{
+   421	                          left: `${field.x}%`,
+   422	                          top: `${field.y}%`,
+   423	                          transform: 'translate(-50%, -50%)', // Center the element on its coordinate
+   424	                          width: field.width ? `${field.width}px` : 'auto',
+   425	                          color: field.color,
+   426	                          fontSize: `${field.fontSize}px`,
+   427	                          fontFamily: field.fontFamily,
+   428	                          textAlign: field.textAlign,
+   429	                          zIndex: isSelected ? 50 : 10,
+   430	                          lineHeight: 1.2
+   431	                        }}
+   432	                      >
+   433	                        {/* Drag Handle Indicator */}
+   434	                        <div className={`absolute -top-3 -right-3 w-6 h-6 bg-blue-500 text-white rounded-full items-center justify-center shadow-md z-20 ${isSelected ? 'flex' : 'hidden group-hover:flex'}`}>
+   435	                          <Move className="w-3.5 h-3.5" />
+   436	                        </div>
+   437	                        {renderFieldMockup(field)}
+   438	                      </div>
+   439	                    );
+   440	                  })}
+   441	                </div>
+   442	              </div>
+   443	            </div>
+   444	          )}
+   445	
+   446	          {/* Toolbar Bottom */}
+   447	          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-slate-900/90 text-white px-6 py-3 rounded-full flex gap-6 shadow-2xl backdrop-blur-md items-center pointer-events-none">
+   448	             <div className="flex items-center gap-2 text-sm">
+   449	               <Move className="w-4 h-4 text-amber-400" />
+   450	               <span>اسحب العناصر لتحريكها</span>
+   451	             </div>
+   452	             <div className="w-px h-4 bg-slate-700"></div>
+   453	             <div className="flex items-center gap-2 text-sm">
+   454	               <Type className="w-4 h-4 text-emerald-400" />
+   455	               <span>اضغط على العنصر لتعديل خصائصه</span>
+   456	             </div>
+   457	          </div>
+   458	        </div>
+   459	
+   460	      </div>
+   461	    </div>
+   462	  );
+   463	};

@@ -1,0 +1,1336 @@
+{
+  "totalTransactions": 125,
+  "pointRulesCount": 5,
+  "rules": [
+    {
+      "id": "rule-1",
+      "title": "تسجيل الحضور",
+      "pointValue": 10,
+      "ruleType": "attendance",
+      "description": "نقاط الحضور في الموعد المحدد",
+      "isActive": true
+    },
+    {
+      "id": "rule-2",
+      "title": "المشاركة والتفاعل",
+      "pointValue": 20,
+      "ruleType": "participation",
+      "description": "التفاعل الإيجابي أثناء المحاضرة",
+      "isActive": true
+    },
+    {
+      "id": "rule-3",
+      "title": "إنجاز المهمة / الواجب",
+      "pointValue": 30,
+      "ruleType": "task",
+      "description": "تسليم التطبيقات العملية والواجبات",
+      "isActive": true
+    },
+    {
+      "id": "rule-4",
+      "title": "التميز والتفوق",
+      "pointValue": 50,
+      "ruleType": "excellence",
+      "description": "الحصول على المركز الأول أو عمل مميز",
+      "isActive": true
+    },
+    {
+      "id": "rule-5",
+      "title": "مخالفة أو تأخير",
+      "pointValue": -10,
+      "ruleType": "violation",
+      "description": "التأخير أو عدم الالتزام بقواعد القاعة",
+      "isActive": true
+    }
+  ],
+  "transactions": [
+    {
+      "id": "pt-1787466295224",
+      "traineeId": "trainee-1787459300939-62ly",
+      "groupId": "grp-1787350487970",
+      "branchId": "branch-1",
+      "points": 10,
+      "reason": "حضور المحاضرة عبر جهاز المعمل (جهاز PC-83)",
+      "ruleId": "rule-1",
+      "addedByUserId": "system",
+      "addedByUserName": "النظام الآلي للمعمل",
+      "createdAt": "2026-08-23T06:24:55.224Z"
+    },
+    {
+      "id": "pt-reinf-1787465508933-s3j0",
+      "traineeId": "trainee-1787361330810-d1if",
+      "groupId": "grp-1787358595611",
+      "branchId": "branch-1",
+      "points": 16,
+      "reason": "[تعزيز وتحفيز مباشر]: مشاركة وتعاون متميز! - دعم ومساعدة الزملاء في حل التحديات البرمجية!",
+      "addedByUserId": "trainer",
+      "addedByUserName": "المدرب",
+      "createdAt": "2026-08-23T06:11:48.933Z"
+    },
+    {
+      "id": "pt-1787464456275",
+      "traineeId": "trainee-1787361330810-d1if",
+      "groupId": "grp-1787358595611",
+      "branchId": "branch-1",
+      "points": 10,
+      "reason": "حضور المحاضرة عبر جهاز المعمل (جهاز PC-83)",
+      "ruleId": "rule-1",
+      "addedByUserId": "system",
+      "addedByUserName": "النظام الآلي للمعمل",
+      "createdAt": "2026-08-23T05:54:16.275Z"
+    },
+    {
+      "id": "pt-1787459955413-444o",
+      "traineeId": "trainee-1787361410293-aeko",
+      "groupId": "grp-1787431608023",
+      "branchId": "branch-1",
+      "points": 100,
+      "reason": "مشاركة ممتازة وتسليم المشروع العملي",
+      "addedByUserId": "admin",
+      "addedByUserName": "مسؤول النقاط",
+      "createdAt": "2026-08-23T04:39:15.413Z"
+    },
+    {
+      "id": "pt-1787459946569-3pse",
+      "traineeId": "trainee-1787459300939-62ly",
+      "groupId": "grp-1787350487970",
+      "branchId": "branch-1",
+      "points": 100,
+      "reason": "مشاركة ممتازة وتسليم المشروع العملي",
+      "addedByUserId": "admin",
+      "addedByUserName": "مسؤول النقاط",
+      "createdAt": "2026-08-23T04:39:06.569Z"
+    },
+    {
+      "id": "pt-1787459938649-2nop",
+      "traineeId": "trainee-1787459300939-62ly",
+      "groupId": "grp-1787350487970",
+      "branchId": "branch-1",
+      "points": 23,
+      "reason": "مشاركة ممتازة وتسليم المشروع العملي",
+      "addedByUserId": "admin",
+      "addedByUserName": "مسؤول النقاط",
+      "createdAt": "2026-08-23T04:38:58.649Z"
+    },
+    {
+      "id": "pt-1787430858701-5izp",
+      "traineeId": "trainee-1787361330810-d1if",
+      "groupId": "grp-1787358595611",
+      "branchId": "branch-1",
+      "points": 100,
+      "reason": "إنجاز أسطوري وجائزة التميز الكبرى",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T20:34:18.701Z"
+    },
+    {
+      "id": "pt-reinf-1787362796188-3kij",
+      "traineeId": "trainee-1787361330810-d1if",
+      "groupId": "grp-1787358595611",
+      "branchId": "branch-1",
+      "points": 51,
+      "reason": "[تعزيز وتحفيز مباشر]: تحية وتشجيع لجميع متدربي القاعة! 🚀 - تفاعل ممتاز وجهد جماعي رائع في هذا التمرين التدريبي!",
+      "addedByUserId": "trainer",
+      "addedByUserName": "المدرب",
+      "createdAt": "2026-08-22T01:39:56.188Z"
+    },
+    {
+      "id": "pt-1787362695962-fjl7",
+      "traineeId": "trainee-1787361410293-aeko",
+      "groupId": "grp-1787358559234",
+      "branchId": "branch-1",
+      "points": 15,
+      "reason": "إجابة صحيحة في الجلسة التفاعلية",
+      "addedByUserId": "admin",
+      "addedByUserName": "مسؤول النقاط",
+      "createdAt": "2026-08-22T01:38:15.962Z"
+    },
+    {
+      "id": "pt-1787362526303-m12r",
+      "traineeId": "trainee-1787361410293-aeko",
+      "groupId": "grp-1787358559234",
+      "branchId": "branch-1",
+      "points": 10,
+      "reason": "مشاركة ممتازة وتسليم المشروع العملي",
+      "addedByUserId": "admin",
+      "addedByUserName": "مسؤول النقاط",
+      "createdAt": "2026-08-22T01:35:26.303Z"
+    },
+    {
+      "id": "pt-1787362380117-64xv",
+      "traineeId": "trainee-1787361410293-aeko",
+      "groupId": "grp-1787358559234",
+      "branchId": "branch-1",
+      "points": 15,
+      "reason": "إجابة صحيحة في الجلسة التفاعلية",
+      "addedByUserId": "admin",
+      "addedByUserName": "مسؤول النقاط",
+      "createdAt": "2026-08-22T01:33:00.117Z"
+    },
+    {
+      "id": "pt-1787362271687",
+      "traineeId": "trainee-1787361410293-aeko",
+      "groupId": "grp-1787358559234",
+      "branchId": "branch-1",
+      "points": 10,
+      "reason": "حضور المحاضرة عبر جهاز المعمل (جهاز PC-71)",
+      "ruleId": "rule-1",
+      "addedByUserId": "system",
+      "addedByUserName": "النظام الآلي للمعمل",
+      "createdAt": "2026-08-22T01:31:11.687Z"
+    },
+    {
+      "id": "pt-reinf-1787362006056-suqi",
+      "traineeId": "trainee-1787361330810-d1if",
+      "groupId": "grp-1787358595611",
+      "branchId": "branch-1",
+      "points": 51,
+      "reason": "[تعزيز وتحفيز مباشر]: تحية وتشجيع لجميع متدربي القاعة! 🚀 - تفاعل ممتاز وجهد جماعي رائع في هذا التمرين التدريبي!",
+      "addedByUserId": "trainer",
+      "addedByUserName": "المدرب",
+      "createdAt": "2026-08-22T01:26:46.056Z"
+    },
+    {
+      "id": "pt-1787361922519",
+      "traineeId": "trainee-1787361330810-d1if",
+      "groupId": "grp-1787358595611",
+      "branchId": "branch-1",
+      "points": 10,
+      "reason": "حضور المحاضرة عبر جهاز المعمل (جهاز PC-71)",
+      "ruleId": "rule-1",
+      "addedByUserId": "system",
+      "addedByUserName": "النظام الآلي للمعمل",
+      "createdAt": "2026-08-22T01:25:22.519Z"
+    },
+    {
+      "id": "pt-1787361433577-8oxr",
+      "traineeId": "trainee-1787361410293-aeko",
+      "groupId": "grp-1787358559234",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "إجابة نموذجية وسرعة بديهة",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T01:17:13.577Z"
+    },
+    {
+      "id": "pt-1787361426705-x0vc",
+      "traineeId": "trainee-1787361330810-d1if",
+      "groupId": "grp-1787358595611",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "إجابة نموذجية وسرعة بديهة",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T01:17:06.705Z"
+    },
+    {
+      "id": "pt-1787360877177",
+      "traineeId": "trainee-1787352042655-o2znr",
+      "branchId": "branch-1",
+      "points": 10,
+      "reason": "حضور المحاضرة عبر جهاز المعمل (جهاز PC-71)",
+      "ruleId": "rule-1",
+      "addedByUserId": "system",
+      "addedByUserName": "النظام الآلي للمعمل",
+      "createdAt": "2026-08-22T01:07:57.177Z"
+    },
+    {
+      "id": "pt-1787359878296",
+      "traineeId": "trainee-1787352042655-bkzr9",
+      "groupId": "grp-1787358559234",
+      "branchId": "branch-1",
+      "points": 10,
+      "reason": "حضور المحاضرة عبر جهاز المعمل (جهاز PC-71)",
+      "ruleId": "rule-1",
+      "addedByUserId": "system",
+      "addedByUserName": "النظام الآلي للمعمل",
+      "createdAt": "2026-08-22T00:51:18.296Z"
+    },
+    {
+      "id": "pt-1787359713319",
+      "traineeId": "trainee-1787352042654-aj70e",
+      "groupId": "",
+      "branchId": "branch-1",
+      "points": 10,
+      "reason": "حضور المحاضرة عبر جهاز المعمل (جهاز PC-71)",
+      "ruleId": "rule-1",
+      "addedByUserId": "system",
+      "addedByUserName": "النظام الآلي للمعمل",
+      "createdAt": "2026-08-22T00:48:33.319Z"
+    },
+    {
+      "id": "pt-1787356997939-907a",
+      "traineeId": "trainee-1787352054266-40z66",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-59aa",
+      "traineeId": "trainee-1787352054266-s4ys4",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-ubxr",
+      "traineeId": "trainee-1787352054266-jijye",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-pk4l",
+      "traineeId": "trainee-1787352054266-1fxlt",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-5mia",
+      "traineeId": "trainee-1787352054266-te1p2",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-fua0",
+      "traineeId": "trainee-1787352054266-ab5pp",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-r3p6",
+      "traineeId": "trainee-1787352054266-whiuc",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-z7py",
+      "traineeId": "trainee-1787352054265-b1r9p",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-jin9",
+      "traineeId": "trainee-1787352054265-mvg2v",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-k78n",
+      "traineeId": "trainee-1787352054265-e68mx",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-r8hk",
+      "traineeId": "trainee-1787352054265-tnqmk",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-6tg2",
+      "traineeId": "trainee-1787352054265-89sik",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-mehg",
+      "traineeId": "trainee-1787352054265-s3igz",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-v46t",
+      "traineeId": "trainee-1787352054265-jd4tp",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-7ffv",
+      "traineeId": "trainee-1787352054265-hx8no",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-a2vo",
+      "traineeId": "trainee-1787352054265-i39ds",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-p4jl",
+      "traineeId": "trainee-1787352054265-h6wwj",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-b4g6",
+      "traineeId": "trainee-1787352054265-x6x9f",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-rfh1",
+      "traineeId": "trainee-1787352054264-rv552",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-4wwh",
+      "traineeId": "trainee-1787352054264-zxwq0",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997939-1jqb",
+      "traineeId": "trainee-1787352054264-kl9ca",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997938-qyyb",
+      "traineeId": "trainee-1787352054264-0vyqu",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.939Z"
+    },
+    {
+      "id": "pt-1787356997938-e6it",
+      "traineeId": "trainee-1787352054264-b4aee",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-vyhk",
+      "traineeId": "trainee-1787352054264-xkezz",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-khrh",
+      "traineeId": "trainee-1787352054263-tuyfw",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-2n68",
+      "traineeId": "trainee-1787352054263-81qro",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-f7v9",
+      "traineeId": "trainee-1787352054263-wuwwn",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-lkua",
+      "traineeId": "trainee-1787352054263-e6srh",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-qbe5",
+      "traineeId": "trainee-1787352054263-d4hmz",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-tz9l",
+      "traineeId": "trainee-1787352054263-2wlgz",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-leow",
+      "traineeId": "trainee-1787352054263-zrex8",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-i5ym",
+      "traineeId": "trainee-1787352054262-fehxv",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-rhmr",
+      "traineeId": "trainee-1787352054262-hvrlu",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-lvks",
+      "traineeId": "trainee-1787352042663-wgwj3",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-z072",
+      "traineeId": "trainee-1787352042663-jye60",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-g4qj",
+      "traineeId": "trainee-1787352042663-lrb0e",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-ik96",
+      "traineeId": "trainee-1787352042662-kh71r",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-cqb3",
+      "traineeId": "trainee-1787352042662-58hi5",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-216e",
+      "traineeId": "trainee-1787352042662-b5noo",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-k6tj",
+      "traineeId": "trainee-1787352042662-avarj",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-mjlw",
+      "traineeId": "trainee-1787352042662-t70xe",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-07j9",
+      "traineeId": "trainee-1787352042662-b9go0",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-q89t",
+      "traineeId": "trainee-1787352042662-z17c5",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-0cjj",
+      "traineeId": "trainee-1787352042662-3tq3x",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-gme9",
+      "traineeId": "trainee-1787352042661-yss51",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-i9yq",
+      "traineeId": "trainee-1787352042661-vllz8",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-0cc2",
+      "traineeId": "trainee-1787352042661-2h51r",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-n4r6",
+      "traineeId": "trainee-1787352042661-4ky49",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-g88v",
+      "traineeId": "trainee-1787352042661-gatx4",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-yr8d",
+      "traineeId": "trainee-1787352042661-kwgj5",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-fd0x",
+      "traineeId": "trainee-1787352042661-bn13o",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-v49t",
+      "traineeId": "trainee-1787352042661-lazq8",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-985m",
+      "traineeId": "trainee-1787352042661-5wiuu",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-9s5r",
+      "traineeId": "trainee-1787352042660-83zkl",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-lciy",
+      "traineeId": "trainee-1787352042660-3jdfj",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-s8uv",
+      "traineeId": "trainee-1787352042660-rc13v",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-se6g",
+      "traineeId": "trainee-1787352042660-3pzc7",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-5rl3",
+      "traineeId": "trainee-1787352042660-oq0mk",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-4zwj",
+      "traineeId": "trainee-1787352042660-fg0l2",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-xc39",
+      "traineeId": "trainee-1787352042660-tm3jn",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-fon5",
+      "traineeId": "trainee-1787352042660-55ejb",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-00pc",
+      "traineeId": "trainee-1787352042660-fvl4h",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-0d04",
+      "traineeId": "trainee-1787352042660-rhqwa",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-s81f",
+      "traineeId": "trainee-1787352042660-9dlhd",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-s2ix",
+      "traineeId": "trainee-1787352042659-ar42s",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-o6wx",
+      "traineeId": "trainee-1787352042659-gqgsy",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-nz5m",
+      "traineeId": "trainee-1787352042659-jh7kz",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-angs",
+      "traineeId": "trainee-1787352042659-e04f9",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-9tib",
+      "traineeId": "trainee-1787352042659-vjfom",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-yyio",
+      "traineeId": "trainee-1787352042659-evsvu",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-47rb",
+      "traineeId": "trainee-1787352042659-30u4t",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-zkpq",
+      "traineeId": "trainee-1787352042659-6w8y1",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-ajmv",
+      "traineeId": "trainee-1787352042659-iulgm",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-ux8q",
+      "traineeId": "trainee-1787352042658-h207g",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-tndb",
+      "traineeId": "trainee-1787352042658-ftf8i",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-9pqe",
+      "traineeId": "trainee-1787352042658-sthr3",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-q0rl",
+      "traineeId": "trainee-1787352042658-ch8fv",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-zt8u",
+      "traineeId": "trainee-1787352042658-ghc76",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-89ri",
+      "traineeId": "trainee-1787352042658-1n9q9",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-weog",
+      "traineeId": "trainee-1787352042657-1a5h3",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-2e73",
+      "traineeId": "trainee-1787352042657-2qd5a",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-4dp6",
+      "traineeId": "trainee-1787352042657-8fcyh",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-hvnv",
+      "traineeId": "trainee-1787352042657-q46jv",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-125j",
+      "traineeId": "trainee-1787352042656-rv47j",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-bv2g",
+      "traineeId": "trainee-1787352042656-jn14r",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-kag7",
+      "traineeId": "trainee-1787352042656-gud54",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-i9tu",
+      "traineeId": "trainee-1787352042656-l3txa",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-fs6o",
+      "traineeId": "trainee-1787352042655-3lihh",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-1s9h",
+      "traineeId": "trainee-1787352042655-o2znr",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-ft81",
+      "traineeId": "trainee-1787352042655-bkzr9",
+      "groupId": "",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-vzcx",
+      "traineeId": "trainee-1787352042654-pluyz",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-ll3o",
+      "traineeId": "trainee-1787352042654-aj70e",
+      "groupId": "",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-1787356997938-4g1k",
+      "traineeId": "trainee-1787347185722-0aw8",
+      "groupId": "",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "سلوك راقٍ ومساعدة الزملاء",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-22T00:03:17.938Z"
+    },
+    {
+      "id": "pt-reinf-1787356402355-8ix9",
+      "traineeId": "trainee-1787347185722-0aw8",
+      "groupId": "",
+      "branchId": "branch-1",
+      "points": 6,
+      "reason": "[تعزيز وتحفيز مباشر]: تقدير وتميز للمتدرب (جهاز PC-71) 🌟 - إجابة متقنة وتطبيق عملي متميز خلال التمرين!",
+      "addedByUserId": "trainer",
+      "addedByUserName": "المدرب",
+      "createdAt": "2026-08-21T23:53:22.355Z"
+    },
+    {
+      "id": "pt-reinf-1787356276902-zudl",
+      "traineeId": "trainee-1787347185722-0aw8",
+      "groupId": "",
+      "branchId": "branch-1",
+      "points": 21,
+      "reason": "[تعزيز وتحفيز مباشر]: إجابة نموذجية وإبداع برمجي! - طريقة تفكير وحل استثنائي يستحق الإشادة!",
+      "addedByUserId": "trainer",
+      "addedByUserName": "المدرب",
+      "createdAt": "2026-08-21T23:51:16.902Z"
+    },
+    {
+      "id": "pt-1787356160111-dw3h",
+      "traineeId": "trainee-1787352042654-pluyz",
+      "branchId": "branch-1",
+      "points": 50,
+      "reason": "تفوق واختبار متميز 🌟",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-21T23:49:20.111Z"
+    },
+    {
+      "id": "pt-1787356156650-h18e",
+      "traineeId": "trainee-1787352042654-aj70e",
+      "groupId": "",
+      "branchId": "branch-1",
+      "points": 50,
+      "reason": "تفوق واختبار متميز 🌟",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-21T23:49:16.650Z"
+    },
+    {
+      "id": "pt-1787355883695-uifc",
+      "traineeId": "trainee-1787347185722-0aw8",
+      "groupId": "",
+      "branchId": "branch-1",
+      "points": 30,
+      "reason": "إجابة نموذجية وسرعة بديهة",
+      "addedByUserId": "user-admin",
+      "addedByUserName": "مدير عام النظام",
+      "createdAt": "2026-08-21T23:44:43.695Z"
+    },
+    {
+      "id": "pt-1787352904987",
+      "traineeId": "trainee-1787347185722-0aw8",
+      "branchId": "branch-1",
+      "points": 10,
+      "reason": "حضور المحاضرة عبر جهاز المعمل (جهاز PC-71)",
+      "ruleId": "rule-1",
+      "addedByUserId": "system",
+      "addedByUserName": "النظام الآلي للمعمل",
+      "createdAt": "2026-08-21T22:55:04.987Z"
+    },
+    {
+      "id": "pt-1787352484632-vnjm",
+      "traineeId": "trainee-1787352042654-aj70e",
+      "groupId": "",
+      "branchId": "branch-1",
+      "points": 15,
+      "reason": "مشاركة ممتازة وتسليم المشروع العملي",
+      "addedByUserId": "admin",
+      "addedByUserName": "مسؤول النقاط",
+      "createdAt": "2026-08-21T22:48:04.632Z"
+    },
+    {
+      "id": "pt-1787352471508-uvf6",
+      "traineeId": "trainee-1787352042654-aj70e",
+      "groupId": "",
+      "branchId": "branch-1",
+      "points": 10,
+      "reason": "مشاركة ممتازة وتسليم المشروع العملي",
+      "addedByUserId": "admin",
+      "addedByUserName": "مسؤول النقاط",
+      "createdAt": "2026-08-21T22:47:51.508Z"
+    },
+    {
+      "id": "pt-1787350954168-igdw",
+      "traineeId": "trainee-1787347185722-0aw8",
+      "branchId": "branch-1",
+      "points": 10,
+      "reason": "مشاركة ممتازة وتسليم المشروع العملي",
+      "addedByUserId": "admin",
+      "addedByUserName": "مسؤول النقاط",
+      "createdAt": "2026-08-21T22:22:34.168Z"
+    },
+    {
+      "id": "pt-1787349991130-8r97",
+      "traineeId": "trainee-1787347185722-0aw8",
+      "branchId": "branch-1",
+      "points": 15,
+      "reason": "مشاركة ممتازة وتسليم المشروع العملي",
+      "addedByUserId": "admin",
+      "addedByUserName": "مسؤول النقاط",
+      "createdAt": "2026-08-21T22:06:31.130Z"
+    },
+    {
+      "id": "pt-1787349976876-o45n",
+      "traineeId": "trainee-1787347185722-0aw8",
+      "branchId": "branch-1",
+      "points": 10,
+      "reason": "مشاركة ممتازة وتسليم المشروع العملي",
+      "addedByUserId": "admin",
+      "addedByUserName": "مسؤول النقاط",
+      "createdAt": "2026-08-21T22:06:16.876Z"
+    },
+    {
+      "id": "pt-1787446474044",
+      "traineeId": "trainee-1787361330810-d1if",
+      "groupId": "grp-1787358595611",
+      "branchId": "branch-1",
+      "points": 55,
+      "reason": "تسليم واجب: واجب تطبيق الدرس العملي والمشروع الرئيسي (تقييم ذكي: 100%)",
+      "ruleId": "rule-3",
+      "addedByUserId": "ai-engine",
+      "addedByUserName": "نظام تصحيح الذكاء الاصطناعي",
+      "createdAt": "2026-08-23T00:54:34.044Z"
+    },
+    {
+      "id": "pt-1787451229685-5xl3",
+      "traineeId": "trainee-1787361410293-aeko",
+      "groupId": "grp-1787431608023",
+      "branchId": "branch-1",
+      "points": 20,
+      "reason": "⭐ مكافأة إتقان (واجب تطبيق الدرس - الكتاب المدرسي): درجة 90/100 (90%)",
+      "addedByUserId": "ai-scanner",
+      "addedByUserName": "مصحح الذكاء الاصطناعي",
+      "createdAt": "2026-08-23T02:13:49.685Z"
+    }
+  ]
+}

@@ -1,0 +1,965 @@
+[
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LbqSa2quIAt3cvKjOTI5rI",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "feeAmount": 200,
+    "scheduleDays": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "grade": "الصف الرابع الابتدائي",
+    "name": "ICT4 - 1",
+    "days": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "startTime": "15:00",
+    "endTime": "16:00",
+    "id": "grp-1787350487970",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347401956",
+    "startDate": "",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "track": "عربي",
+    "roomName": "معمل النجاح",
+    "updatedAt": "2026-08-27T06:51:15.073Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LbqSa2quIAt3cvKjOTI5rI",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "feeAmount": 200,
+    "scheduleDays": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "grade": "الصف الرابع الابتدائي",
+    "name": "ICT4 - 2",
+    "days": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "startTime": "16:00",
+    "endTime": "17:00",
+    "id": "grp-1787350488774",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347401956",
+    "startDate": "2026-09-01",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "roomName": "قاعة 1",
+    "updatedAt": "2026-08-27T06:51:15.967Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LbqSa2quIAt3cvKjOTI5rI",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "feeAmount": 200,
+    "scheduleDays": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "grade": "الصف الرابع الابتدائي",
+    "name": "ICT4 - 3",
+    "days": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "startTime": "18:00",
+    "endTime": "19:00",
+    "id": "grp-1787351870532",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347401956",
+    "startDate": "2026-09-01",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "roomName": "قاعة 1",
+    "updatedAt": "2026-08-27T06:51:16.466Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LhAXWwUy35uJaFODxXZfdH",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "feeAmount": 200,
+    "scheduleDays": [
+      "الأحد",
+      "الأربعاء"
+    ],
+    "grade": "الصف الأول الإعدادي",
+    "name": "ICT - p1 - 1",
+    "days": [
+      "الأحد",
+      "الأربعاء"
+    ],
+    "startTime": "15:00",
+    "endTime": "16:00",
+    "id": "grp-1787358559234",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347569318",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "roomName": "قاعة 1",
+    "startDate": "2026-08-22",
+    "updatedAt": "2026-08-27T06:51:13.842Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LhAXWwUy35uJaFODxXZfdH",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "feeAmount": 200,
+    "grade": "الصف الأول الإعدادي",
+    "name": "ICT - p1 - 2",
+    "startTime": "16:00",
+    "endTime": "17:00",
+    "id": "grp-1787358595611",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347569318",
+    "startDate": "2026-09-01",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "scheduleDays": [
+      "الأربعاء"
+    ],
+    "days": [
+      "الأربعاء"
+    ],
+    "roomName": "قاعة 1",
+    "updatedAt": "2026-08-27T06:51:16.363Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LhAXWwUy35uJaFODxXZfdH",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "feeAmount": 200,
+    "scheduleDays": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "grade": "الصف الأول الإعدادي",
+    "name": "ICT - p1 - 3",
+    "days": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "startTime": "17:00",
+    "endTime": "18:00",
+    "id": "grp-1787358828709",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347569318",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "roomName": "قاعة 1",
+    "startDate": "2026-08-22",
+    "updatedAt": "2026-08-27T06:51:16.899Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/FoJVTjwgWDtLNEE4X38Qo3",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "feeAmount": 200,
+    "scheduleDays": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "grade": "الصف الخامس الابتدائي",
+    "name": "ICT5 - 1",
+    "days": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "startTime": "14:00",
+    "endTime": "15:00",
+    "id": "grp-1787431608023",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347462419",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "roomName": "قاعة 1",
+    "startDate": "2026-08-22",
+    "updatedAt": "2026-08-27T06:51:14.721Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/JjcTmBV8vnnKh9nhVTnQD1",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "feeAmount": 200,
+    "scheduleDays": [
+      "الأحد",
+      "الأربعاء"
+    ],
+    "grade": "الصف السادس الابتدائي",
+    "name": "ICT6 - 1",
+    "days": [
+      "الأحد",
+      "الأربعاء"
+    ],
+    "startTime": "14:00",
+    "endTime": "15:00",
+    "id": "grp-1787431802246",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347508908",
+    "startDate": "2026-09-01",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "roomName": "قاعة 1",
+    "updatedAt": "2026-08-27T06:51:14.164Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/JjcTmBV8vnnKh9nhVTnQD1",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "feeAmount": 200,
+    "scheduleDays": [
+      "الأحد",
+      "الأربعاء"
+    ],
+    "grade": "الصف السادس الابتدائي",
+    "name": "ICT6 - 2",
+    "days": [
+      "الأحد",
+      "الأربعاء"
+    ],
+    "startTime": "17:00",
+    "endTime": "18:00",
+    "id": "grp-1787431825818",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347508908",
+    "startDate": "2026-09-01",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "roomName": "قاعة 1",
+    "updatedAt": "2026-08-27T06:51:14.847Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-2",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LbqSa2quIAt3cvKjOTI5rI",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "feeAmount": 250,
+    "scheduleDays": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "grade": "الصف الرابع الابتدائي",
+    "name": "ICT4 - B1",
+    "days": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "startTime": "18:00",
+    "endTime": "19:00",
+    "id": "grp-1787432103884",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347401956",
+    "startDate": "2026-09-01",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "roomName": "قاعة 1",
+    "updatedAt": "2026-08-27T06:51:16.259Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-2",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/FoJVTjwgWDtLNEE4X38Qo3",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "feeAmount": 250,
+    "scheduleDays": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "grade": "الصف الخامس الابتدائي",
+    "name": "ICT5 - B1",
+    "days": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "startTime": "15:00",
+    "endTime": "16:00",
+    "id": "grp-1787432635686",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347462419",
+    "startDate": "2026-09-01",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "roomName": "قاعة 1",
+    "updatedAt": "2026-08-27T06:51:14.390Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-2",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/JjcTmBV8vnnKh9nhVTnQD1",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "feeAmount": 250,
+    "grade": "الصف السادس الابتدائي",
+    "name": "ICT6 - B1",
+    "startTime": "16:00",
+    "endTime": "17:00",
+    "id": "grp-1787433082510",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347508908",
+    "startDate": "2026-09-01",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "days": [
+      "الثلاثاء"
+    ],
+    "track": "عربي",
+    "roomName": "معمل بدر",
+    "scheduleDays": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "updatedAt": "2026-08-27T06:51:16.794Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-2",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LhAXWwUy35uJaFODxXZfdH",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "feeAmount": 250,
+    "scheduleDays": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "grade": "الصف الأول الإعدادي",
+    "name": "ICT - p1 - B1",
+    "days": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "startTime": "17:00",
+    "endTime": "18:00",
+    "id": "grp-1787433160347",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347569318",
+    "startDate": "2026-09-01",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "roomName": "قاعة 1",
+    "updatedAt": "2026-08-27T06:51:16.066Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-2",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/GTFUoMgvlkQ413pntoZAT9",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "feeAmount": 250,
+    "scheduleDays": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "grade": "الصف الأول الإعدادي",
+    "name": "ICT - S1 - B1",
+    "days": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "startTime": "14:00",
+    "endTime": "15:00",
+    "id": "grp-1787433234491",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347569318",
+    "startDate": "2026-09-01",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "roomName": "قاعة 1",
+    "updatedAt": "2026-08-27T06:51:14.491Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-2",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/GTFUoMgvlkQ413pntoZAT9",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "feeAmount": 250,
+    "scheduleDays": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "grade": "الصف الأول الإعدادي",
+    "name": "ICT - S2 - B1",
+    "days": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "startTime": "19:00",
+    "endTime": "20:00",
+    "id": "grp-1787433327552",
+    "hallName": "قاعة 1",
+    "courseId": "course-1787347569318",
+    "startDate": "2026-08-22",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "roomName": "قاعة 1",
+    "updatedAt": "2026-08-27T06:51:14.950Z",
+    "_origin": "firestore"
+  },
+  {
+    "id": "grp-1787502480417-ltuf",
+    "name": "ICT-p1-L - 1",
+    "branchId": "branch-1",
+    "courseId": "crs-1787502480417-0ggk",
+    "maxStudents": 10,
+    "maxCapacity": 10,
+    "status": "active",
+    "days": [
+      "الجمعة"
+    ],
+    "timeSlot": "04:00 م - 06:00 م",
+    "_origin": "local_db"
+  },
+  {
+    "id": "grp-1787502489945-o2sh",
+    "name": "ICT-p1 - 1",
+    "branchId": "branch-1",
+    "courseId": "crs-1787502489944-bf2a",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "status": "active",
+    "days": [
+      "الجمعة"
+    ],
+    "timeSlot": "04:00 م - 06:00 م",
+    "_origin": "local_db"
+  },
+  {
+    "id": "grp-1787502587826-wvu7",
+    "name": "ICT-p3-L - 1",
+    "branchId": "branch-1",
+    "courseId": "crs-1787502587826-q429",
+    "maxStudents": 10,
+    "maxCapacity": 10,
+    "status": "active",
+    "days": [
+      "الجمعة"
+    ],
+    "timeSlot": "04:00 م - 06:00 م",
+    "_origin": "local_db"
+  },
+  {
+    "branchId": "branch-2",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LhAXWwUy35uJaFODxXZfdH",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "roomName": "معمل بدر",
+    "feeAmount": 250,
+    "scheduleDays": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "grade": "الصف الأول الإعدادي",
+    "name": "ICT - p1 - AB",
+    "days": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "startTime": "17:00",
+    "endTime": "18:00",
+    "id": "grp-1787545121486",
+    "hallName": "معمل بدر",
+    "courseId": "course-1787347569318",
+    "startDate": "2026-08-24",
+    "status": "active",
+    "trainerId": "trainer-1787349870400",
+    "updatedAt": "2026-08-27T06:51:13.951Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-2",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/GTFUoMgvlkQ413pntoZAT9",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "roomName": "معمل بدر",
+    "feeAmount": 250,
+    "scheduleDays": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "grade": "الصف الثاني الثانوي",
+    "name": "ICT - S2 - AB",
+    "days": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "startTime": "19:00",
+    "endTime": "20:00",
+    "id": "grp-1787545407365",
+    "hallName": "معمل بدر",
+    "courseId": "crs-1787428009076",
+    "startDate": "2026-08-24",
+    "status": "active",
+    "trainerId": "trainer-1787349870400",
+    "updatedAt": "2026-08-27T06:51:14.062Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-2",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/JjcTmBV8vnnKh9nhVTnQD1",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "roomName": "معمل بدر",
+    "feeAmount": 250,
+    "scheduleDays": [
+      "الأحد",
+      "الأربعاء"
+    ],
+    "grade": "الصف السادس الابتدائي",
+    "name": "ICT6 - AB",
+    "days": [
+      "الأحد",
+      "الأربعاء"
+    ],
+    "startTime": "16:00",
+    "endTime": "17:00",
+    "id": "grp-1787544833575",
+    "hallName": "معمل بدر",
+    "courseId": "course-1787347508908",
+    "startDate": "2026-08-24",
+    "status": "active",
+    "trainerId": "trainer-1787349870400",
+    "updatedAt": "2026-08-27T06:51:14.277Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/FoJVTjwgWDtLNEE4X38Qo3",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "roomName": "معمل النجاح",
+    "scheduleDays": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "grade": "الصف الخامس الابتدائي",
+    "name": "ICT5 - A",
+    "days": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "startTime": "15:00",
+    "endTime": "16:00",
+    "id": "grp-1787544021028",
+    "hallName": "معمل النجاح",
+    "courseId": "course-1787347462419",
+    "startDate": "2026-08-24",
+    "status": "active",
+    "trainerId": "trainer-1787349870400",
+    "updatedAt": "2026-08-27T06:51:14.601Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-2",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/GTFUoMgvlkQ413pntoZAT9",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "roomName": "معمل بدر",
+    "scheduleDays": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "grade": "الصف الأول الإعدادي",
+    "name": "ICT - S1 - AB",
+    "days": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "startTime": "14:00",
+    "endTime": "15:00",
+    "id": "grp-1787545358918",
+    "hallName": "معمل بدر",
+    "courseId": "crs-1787427970903",
+    "startDate": "2026-08-24",
+    "status": "active",
+    "trainerId": "trainer-1787349870400",
+    "updatedAt": "2026-08-27T06:51:15.186Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LbqSa2quIAt3cvKjOTI5rI",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "roomName": "معمل النجاح",
+    "scheduleDays": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "grade": "الصف الرابع الابتدائي",
+    "name": "ICT4 - A",
+    "days": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "startTime": "14:00",
+    "endTime": "15:00",
+    "id": "grp-1787543971890",
+    "hallName": "معمل النجاح",
+    "courseId": "course-1787347401956",
+    "startDate": "2026-08-24",
+    "status": "active",
+    "trainerId": "trainer-1787349870400",
+    "updatedAt": "2026-08-27T06:51:15.284Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/GTFUoMgvlkQ413pntoZAT9",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "roomName": "معمل النجاح",
+    "feeAmount": 250,
+    "scheduleDays": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "grade": "الصف الثاني الثانوي",
+    "name": "ICT - S2 - A",
+    "days": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "startTime": "19:00",
+    "endTime": "20:00",
+    "id": "grp-1787544696780",
+    "hallName": "معمل النجاح",
+    "courseId": "crs-1787428009076",
+    "startDate": "2026-08-24",
+    "status": "active",
+    "trainerId": "trainer-1787349870400",
+    "updatedAt": "2026-08-27T06:51:15.384Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LWTg0eVqTG0K3zWXpvOCN3",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "roomName": "معمل النجاح",
+    "feeAmount": 200,
+    "scheduleDays": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "grade": "الصف الثاني الإعدادي",
+    "name": "ICT - p2 - A",
+    "days": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "startTime": "18:00",
+    "endTime": "19:00",
+    "id": "grp-1787544494918",
+    "hallName": "معمل بدر",
+    "courseId": "crs-1787427719238",
+    "startDate": "2026-08-24",
+    "status": "active",
+    "trainerId": "trainer-1787349870400",
+    "updatedAt": "2026-08-27T06:51:15.503Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LWTg0eVqTG0K3zWXpvOCN3",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "roomName": "معمل النجاح",
+    "feeAmount": 200,
+    "scheduleDays": [
+      "الأحد",
+      "الأربعاء"
+    ],
+    "grade": "الصف الثاني الإعدادي",
+    "name": "ICT - p2",
+    "days": [
+      "الأحد",
+      "الأربعاء"
+    ],
+    "startTime": "18:00",
+    "endTime": "19:00",
+    "id": "grp-1787547775589",
+    "hallName": "معمل النجاح",
+    "courseId": "crs-1787427719238",
+    "startDate": "2026-09-01",
+    "status": "active",
+    "trainerId": "trainer-1787349806643",
+    "updatedAt": "2026-08-27T06:51:15.629Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/GTFUoMgvlkQ413pntoZAT9",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "roomName": "معمل النجاح",
+    "grade": "الصف الثاني الثانوي",
+    "name": "ICT - S1 - A",
+    "startTime": "14:00",
+    "endTime": "15:00",
+    "id": "grp-1787544591647",
+    "hallName": "معمل النجاح",
+    "courseId": "crs-1787427970903",
+    "startDate": "2026-08-24",
+    "status": "active",
+    "trainerId": "trainer-1787349870400",
+    "scheduleDays": [
+      "الثلاثاء"
+    ],
+    "days": [
+      "الثلاثاء"
+    ],
+    "updatedAt": "2026-08-27T06:51:15.764Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-2",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LbqSa2quIAt3cvKjOTI5rI",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "roomName": "معمل بدر",
+    "feeAmount": 250,
+    "scheduleDays": [
+      "الأحد",
+      "الأربعاء"
+    ],
+    "grade": "الصف الرابع الابتدائي",
+    "name": "ICT4 - AB",
+    "days": [
+      "الأحد",
+      "الأربعاء"
+    ],
+    "startTime": "18:00",
+    "endTime": "19:00",
+    "id": "grp-1787544757660",
+    "hallName": "معمل بدر",
+    "courseId": "course-1787347401956",
+    "startDate": "2026-08-24",
+    "status": "active",
+    "trainerId": "trainer-1787349870400",
+    "updatedAt": "2026-08-27T06:51:15.864Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-2",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LWTg0eVqTG0K3zWXpvOCN3",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "roomName": "معمل بدر",
+    "feeAmount": 248,
+    "scheduleDays": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "grade": "الصف الأول الإعدادي",
+    "name": "ICT - p2 - AB",
+    "days": [
+      "الاثنين",
+      "الخميس"
+    ],
+    "startTime": "18:00",
+    "endTime": "19:00",
+    "id": "grp-1787545218854",
+    "hallName": "معمل بدر",
+    "courseId": "crs-1787427719238",
+    "startDate": "2026-08-24",
+    "status": "active",
+    "trainerId": "trainer-1787349870400",
+    "updatedAt": "2026-08-27T06:51:16.161Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-2",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/FoJVTjwgWDtLNEE4X38Qo3",
+    "maxStudents": 12,
+    "maxCapacity": 12,
+    "roomName": "معمل بدر",
+    "feeAmount": 250,
+    "scheduleDays": [
+      "الأحد",
+      "الأربعاء"
+    ],
+    "grade": "الصف الخامس الابتدائي",
+    "name": "ICT5 - AB",
+    "days": [
+      "الأحد",
+      "الأربعاء"
+    ],
+    "startTime": "15:00",
+    "endTime": "16:00",
+    "id": "grp-1787544799434",
+    "hallName": "معمل بدر",
+    "courseId": "course-1787347462419",
+    "startDate": "2026-08-24",
+    "status": "active",
+    "trainerId": "trainer-1787349870400",
+    "updatedAt": "2026-08-27T06:51:16.576Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/JjcTmBV8vnnKh9nhVTnQD1",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "roomName": "معمل النجاح",
+    "scheduleDays": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "grade": "الصف السادس الابتدائي",
+    "name": "ICT6 - A",
+    "days": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "startTime": "16:00",
+    "endTime": "17:00",
+    "id": "grp-1787544071821",
+    "hallName": "معمل النجاح",
+    "courseId": "course-1787347508908",
+    "startDate": "2026-08-24",
+    "status": "active",
+    "trainerId": "trainer-1787349870400",
+    "updatedAt": "2026-08-27T06:51:16.686Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-1",
+    "notes": "",
+    "endDate": "",
+    "timeSlot": "04:00 م - 06:00 م",
+    "whatsappGroupLink": "https://chat.whatsapp.com/LhAXWwUy35uJaFODxXZfdH",
+    "maxStudents": 11,
+    "maxCapacity": 11,
+    "roomName": "معمل النجاح",
+    "scheduleDays": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "grade": "الصف الأول الإعدادي",
+    "name": "ICT - p1 - A",
+    "days": [
+      "السبت",
+      "الثلاثاء"
+    ],
+    "startTime": "18:00",
+    "endTime": "19:00",
+    "id": "grp-1787544143154",
+    "hallName": "معمل النجاح",
+    "courseId": "course-1787347569318",
+    "startDate": "2026-08-24",
+    "status": "active",
+    "trainerId": "trainer-1787349870400",
+    "updatedAt": "2026-08-27T06:51:17.006Z",
+    "_origin": "firestore"
+  }
+]

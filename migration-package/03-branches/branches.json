@@ -1,0 +1,30 @@
+[
+  {
+    "legacy_branch_id": "branch-1",
+    "legacy_branch_name": "فرع النجاح",
+    "proposed_branch_code": "NGAH",
+    "address": "المقر الرئيسي - قرية النجاح - امام مسجد الشيخ رمضان",
+    "google_maps_url": "https://maps.google.com/?q=Nagah+Center+Main",
+    "phone": "01001500686",
+    "manager_name": "د. محمد رمضان بخيت",
+    "labs_count": 1,
+    "trainers_count": 1,
+    "groups_count": 20,
+    "confidence": "HIGH",
+    "needs_review": false
+  },
+  {
+    "legacy_branch_id": "branch-2",
+    "legacy_branch_name": "فرع بدر",
+    "proposed_branch_code": "BADR",
+    "address": "فرع مركز بدر - امام المراقبة الزراعية",
+    "google_maps_url": "https://maps.google.com/?q=Badr+City+Branch",
+    "phone": "01066264312",
+    "manager_name": "د. عماد حامد ابو النيل",
+    "labs_count": 1,
+    "trainers_count": 1,
+    "groups_count": 13,
+    "confidence": "HIGH",
+    "needs_review": false
+  }
+]

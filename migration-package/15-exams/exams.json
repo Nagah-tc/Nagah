@@ -1,0 +1,38 @@
+[
+  {
+    "id": "exam-1787446743699",
+    "title": "امتحان مادة تكنولوجيا المعلومات والاتصالات - الصف الخامس الابتدائي - الفصل الدراسي الأول",
+    "branchId": "branch-1",
+    "courseId": "course-1787347401956",
+    "examDate": "2026-08-23",
+    "totalMarks": 100,
+    "passingMarks": 50,
+    "durationMinutes": 90,
+    "status": "scheduled",
+    "instructions": "اختبار شامل لمادة تكنولوجيا المعلومات والاتصالات للصف الخامس الابتدائي، يغطي المفاهيم الأساسية لشبكات الإنترنت والإنترانت، مكونات الحاسوب ووحدات القياس، حماية حقوق النشر، التمييز بين الحقائق والآراء، استخدام برامج Microsoft Office، ومفاهيم الأمان الرقمي والتوصيل."
+  },
+  {
+    "id": "hw-scan-1787451229685",
+    "title": "واجب تطبيق الدرس - الكتاب المدرسي",
+    "courseId": "course-1787347401956",
+    "groupId": "grp-1787431608023",
+    "branchId": "branch-1",
+    "examDate": "2026-08-23",
+    "totalMarks": 100,
+    "passingMarks": 60,
+    "durationMinutes": 30,
+    "status": "completed",
+    "instructions": "تصحيح ورقي آلي عبر الماسح الذكي وكود المتدرب"
+  },
+  {
+    "id": "exam-1787463526231",
+    "title": "الاختبار القبلي للدورة",
+    "branchId": "branch-1",
+    "courseId": "course-1787347401956",
+    "examDate": "2026-08-23",
+    "totalMarks": 100,
+    "durationMinutes": 60,
+    "status": "scheduled",
+    "instructions": "يرجى الإجابة عن جميع الأسئلة والالتزام بالوقت المحدد."
+  }
+]

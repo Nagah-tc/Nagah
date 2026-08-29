@@ -1,0 +1,2362 @@
+[
+  {
+    "conflict_id": "conf-lab-0-2",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787350487970",
+      "name": "ICT4 - 1",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787350488774",
+      "name": "ICT4 - 2",
+      "code": "ICT4-N-A-4"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 1) و (ICT4 - 2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-0-4",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787350487970",
+      "name": "ICT4 - 1",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787351870532",
+      "name": "ICT4 - 3",
+      "code": "ICT4-N-A-4"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 1) و (ICT4 - 3) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-0-9",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787350487970",
+      "name": "ICT4 - 1",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787358828709",
+      "name": "ICT - p1 - 3",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 1) و (ICT - p1 - 3) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-0-11",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787350487970",
+      "name": "ICT4 - 1",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787431608023",
+      "name": "ICT5 - 1",
+      "code": "ICT5-N-A-5"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 1) و (ICT5 - 1) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-1-3",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787350487970",
+      "name": "ICT4 - 1",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787350488774",
+      "name": "ICT4 - 2",
+      "code": "ICT4-N-A-4"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 1) و (ICT4 - 2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-1-5",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787350487970",
+      "name": "ICT4 - 1",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787351870532",
+      "name": "ICT4 - 3",
+      "code": "ICT4-N-A-4"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 1) و (ICT4 - 3) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-1-10",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787350487970",
+      "name": "ICT4 - 1",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787358828709",
+      "name": "ICT - p1 - 3",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 1) و (ICT - p1 - 3) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-1-12",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787350487970",
+      "name": "ICT4 - 1",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787431608023",
+      "name": "ICT5 - 1",
+      "code": "ICT5-N-A-5"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 1) و (ICT5 - 1) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-2-4",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787350488774",
+      "name": "ICT4 - 2",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787351870532",
+      "name": "ICT4 - 3",
+      "code": "ICT4-N-A-4"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 2) و (ICT4 - 3) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-2-9",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787350488774",
+      "name": "ICT4 - 2",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787358828709",
+      "name": "ICT - p1 - 3",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 2) و (ICT - p1 - 3) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-2-11",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787350488774",
+      "name": "ICT4 - 2",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787431608023",
+      "name": "ICT5 - 1",
+      "code": "ICT5-N-A-5"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 2) و (ICT5 - 1) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-3-5",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787350488774",
+      "name": "ICT4 - 2",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787351870532",
+      "name": "ICT4 - 3",
+      "code": "ICT4-N-A-4"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 2) و (ICT4 - 3) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-3-10",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787350488774",
+      "name": "ICT4 - 2",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787358828709",
+      "name": "ICT - p1 - 3",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 2) و (ICT - p1 - 3) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-3-12",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787350488774",
+      "name": "ICT4 - 2",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787431608023",
+      "name": "ICT5 - 1",
+      "code": "ICT5-N-A-5"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 2) و (ICT5 - 1) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-4-9",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787351870532",
+      "name": "ICT4 - 3",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787358828709",
+      "name": "ICT - p1 - 3",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 3) و (ICT - p1 - 3) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-4-11",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787351870532",
+      "name": "ICT4 - 3",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787431608023",
+      "name": "ICT5 - 1",
+      "code": "ICT5-N-A-5"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 3) و (ICT5 - 1) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-5-10",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787351870532",
+      "name": "ICT4 - 3",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787358828709",
+      "name": "ICT - p1 - 3",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 3) و (ICT - p1 - 3) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-5-12",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787351870532",
+      "name": "ICT4 - 3",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787431608023",
+      "name": "ICT5 - 1",
+      "code": "ICT5-N-A-5"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - 3) و (ICT5 - 1) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-6-13",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأحد",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787358559234",
+      "name": "ICT - p1 - 1",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787431802246",
+      "name": "ICT6 - 1",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - 1) و (ICT6 - 1) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأحد 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-6-15",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأحد",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787358559234",
+      "name": "ICT - p1 - 1",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787431825818",
+      "name": "ICT6 - 2",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - 1) و (ICT6 - 2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأحد 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-6-47",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأحد",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787358559234",
+      "name": "ICT - p1 - 1",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787547775589",
+      "name": "ICT - p2",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - 1) و (ICT - p2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأحد 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-7-8",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأربعاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787358559234",
+      "name": "ICT - p1 - 1",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787358595611",
+      "name": "ICT - p1 - 2",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - 1) و (ICT - p1 - 2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأربعاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-7-14",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأربعاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787358559234",
+      "name": "ICT - p1 - 1",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787431802246",
+      "name": "ICT6 - 1",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - 1) و (ICT6 - 1) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأربعاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-7-16",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأربعاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787358559234",
+      "name": "ICT - p1 - 1",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787431825818",
+      "name": "ICT6 - 2",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - 1) و (ICT6 - 2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأربعاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-7-48",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأربعاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787358559234",
+      "name": "ICT - p1 - 1",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787547775589",
+      "name": "ICT - p2",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - 1) و (ICT - p2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأربعاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-8-14",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأربعاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787358595611",
+      "name": "ICT - p1 - 2",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787431802246",
+      "name": "ICT6 - 1",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - 2) و (ICT6 - 1) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأربعاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-8-16",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأربعاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787358595611",
+      "name": "ICT - p1 - 2",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787431825818",
+      "name": "ICT6 - 2",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - 2) و (ICT6 - 2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأربعاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-8-48",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأربعاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787358595611",
+      "name": "ICT - p1 - 2",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787547775589",
+      "name": "ICT - p2",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - 2) و (ICT - p2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأربعاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-9-11",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787358828709",
+      "name": "ICT - p1 - 3",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787431608023",
+      "name": "ICT5 - 1",
+      "code": "ICT5-N-A-5"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - 3) و (ICT5 - 1) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-10-12",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787358828709",
+      "name": "ICT - p1 - 3",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787431608023",
+      "name": "ICT5 - 1",
+      "code": "ICT5-N-A-5"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - 3) و (ICT5 - 1) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-13-15",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأحد",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787431802246",
+      "name": "ICT6 - 1",
+      "code": "ICT6-N-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787431825818",
+      "name": "ICT6 - 2",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - 1) و (ICT6 - 2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأحد 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-13-47",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأحد",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787431802246",
+      "name": "ICT6 - 1",
+      "code": "ICT6-N-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787547775589",
+      "name": "ICT - p2",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - 1) و (ICT - p2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأحد 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-14-16",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأربعاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787431802246",
+      "name": "ICT6 - 1",
+      "code": "ICT6-N-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787431825818",
+      "name": "ICT6 - 2",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - 1) و (ICT6 - 2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأربعاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-14-48",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأربعاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787431802246",
+      "name": "ICT6 - 1",
+      "code": "ICT6-N-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787547775589",
+      "name": "ICT - p2",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - 1) و (ICT - p2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأربعاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-15-47",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأحد",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787431825818",
+      "name": "ICT6 - 2",
+      "code": "ICT6-N-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787547775589",
+      "name": "ICT - p2",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - 2) و (ICT - p2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأحد 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-16-48",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأربعاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787431825818",
+      "name": "ICT6 - 2",
+      "code": "ICT6-N-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787547775589",
+      "name": "ICT - p2",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - 2) و (ICT - p2) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الأربعاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-17-19",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432103884",
+      "name": "ICT4 - B1",
+      "code": "ICT4-B-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787432635686",
+      "name": "ICT5 - B1",
+      "code": "ICT5-B-A-5"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - B1) و (ICT5 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-17-22",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432103884",
+      "name": "ICT4 - B1",
+      "code": "ICT4-B-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787433160347",
+      "name": "ICT - p1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - B1) و (ICT - p1 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-17-24",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432103884",
+      "name": "ICT4 - B1",
+      "code": "ICT4-B-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787433234491",
+      "name": "ICT - S1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - B1) و (ICT - S1 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-17-26",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432103884",
+      "name": "ICT4 - B1",
+      "code": "ICT4-B-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787433327552",
+      "name": "ICT - S2 - B1",
+      "code": "ICT-PREP-1-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - B1) و (ICT - S2 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-18-20",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432103884",
+      "name": "ICT4 - B1",
+      "code": "ICT4-B-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787432635686",
+      "name": "ICT5 - B1",
+      "code": "ICT5-B-A-5"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - B1) و (ICT5 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-18-21",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432103884",
+      "name": "ICT4 - B1",
+      "code": "ICT4-B-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787433082510",
+      "name": "ICT6 - B1",
+      "code": "ICT6-B-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - B1) و (ICT6 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-18-23",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432103884",
+      "name": "ICT4 - B1",
+      "code": "ICT4-B-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787433160347",
+      "name": "ICT - p1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - B1) و (ICT - p1 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-18-25",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432103884",
+      "name": "ICT4 - B1",
+      "code": "ICT4-B-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787433234491",
+      "name": "ICT - S1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - B1) و (ICT - S1 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-18-27",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432103884",
+      "name": "ICT4 - B1",
+      "code": "ICT4-B-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787433327552",
+      "name": "ICT - S2 - B1",
+      "code": "ICT-PREP-1-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - B1) و (ICT - S2 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-19-22",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432635686",
+      "name": "ICT5 - B1",
+      "code": "ICT5-B-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787433160347",
+      "name": "ICT - p1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - B1) و (ICT - p1 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-19-24",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432635686",
+      "name": "ICT5 - B1",
+      "code": "ICT5-B-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787433234491",
+      "name": "ICT - S1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - B1) و (ICT - S1 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-19-26",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432635686",
+      "name": "ICT5 - B1",
+      "code": "ICT5-B-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787433327552",
+      "name": "ICT - S2 - B1",
+      "code": "ICT-PREP-1-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - B1) و (ICT - S2 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-20-21",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432635686",
+      "name": "ICT5 - B1",
+      "code": "ICT5-B-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787433082510",
+      "name": "ICT6 - B1",
+      "code": "ICT6-B-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - B1) و (ICT6 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-20-23",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432635686",
+      "name": "ICT5 - B1",
+      "code": "ICT5-B-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787433160347",
+      "name": "ICT - p1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - B1) و (ICT - p1 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-20-25",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432635686",
+      "name": "ICT5 - B1",
+      "code": "ICT5-B-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787433234491",
+      "name": "ICT - S1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - B1) و (ICT - S1 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-20-27",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787432635686",
+      "name": "ICT5 - B1",
+      "code": "ICT5-B-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787433327552",
+      "name": "ICT - S2 - B1",
+      "code": "ICT-PREP-1-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - B1) و (ICT - S2 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-21-23",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787433082510",
+      "name": "ICT6 - B1",
+      "code": "ICT6-B-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787433160347",
+      "name": "ICT - p1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - B1) و (ICT - p1 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-21-25",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787433082510",
+      "name": "ICT6 - B1",
+      "code": "ICT6-B-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787433234491",
+      "name": "ICT - S1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - B1) و (ICT - S1 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-21-27",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787433082510",
+      "name": "ICT6 - B1",
+      "code": "ICT6-B-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787433327552",
+      "name": "ICT - S2 - B1",
+      "code": "ICT-PREP-1-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - B1) و (ICT - S2 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-22-24",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787433160347",
+      "name": "ICT - p1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787433234491",
+      "name": "ICT - S1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - B1) و (ICT - S1 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-22-26",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787433160347",
+      "name": "ICT - p1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787433327552",
+      "name": "ICT - S2 - B1",
+      "code": "ICT-PREP-1-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - B1) و (ICT - S2 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-23-25",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787433160347",
+      "name": "ICT - p1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787433234491",
+      "name": "ICT - S1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - B1) و (ICT - S1 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-23-27",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787433160347",
+      "name": "ICT - p1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787433327552",
+      "name": "ICT - S2 - B1",
+      "code": "ICT-PREP-1-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - B1) و (ICT - S2 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-24-26",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787433234491",
+      "name": "ICT - S1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787433327552",
+      "name": "ICT - S2 - B1",
+      "code": "ICT-PREP-1-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S1 - B1) و (ICT - S2 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-25-27",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787433234491",
+      "name": "ICT - S1 - B1",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787433327552",
+      "name": "ICT - S2 - B1",
+      "code": "ICT-PREP-1-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S1 - B1) و (ICT - S2 - B1) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-28-29",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الجمعة",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787502480417-ltuf",
+      "name": "ICT-p1-L - 1",
+      "code": "ICT-PREP-1-LANG-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787502489945-o2sh",
+      "name": "ICT-p1 - 1",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT-p1-L - 1) و (ICT-p1 - 1) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الجمعة 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-28-30",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الجمعة",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787502480417-ltuf",
+      "name": "ICT-p1-L - 1",
+      "code": "ICT-PREP-1-LANG-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787502587826-wvu7",
+      "name": "ICT-p3-L - 1",
+      "code": "ICT-PREP-3-LANG-N-A-3"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT-p1-L - 1) و (ICT-p3-L - 1) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الجمعة 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-29-30",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الجمعة",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787502489945-o2sh",
+      "name": "ICT-p1 - 1",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787502587826-wvu7",
+      "name": "ICT-p3-L - 1",
+      "code": "ICT-PREP-3-LANG-N-A-3"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT-p1 - 1) و (ICT-p3-L - 1) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الجمعة 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-31-33",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787545121486",
+      "name": "ICT - p1 - AB",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787545407365",
+      "name": "ICT - S2 - AB",
+      "code": "ICT-SEC-2-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - AB) و (ICT - S2 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-31-39",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787545121486",
+      "name": "ICT - p1 - AB",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787545358918",
+      "name": "ICT - S1 - AB",
+      "code": "ICT-SEC-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - AB) و (ICT - S1 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-31-52",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787545121486",
+      "name": "ICT - p1 - AB",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787545218854",
+      "name": "ICT - p2 - AB",
+      "code": "ICT-PREP-2-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - AB) و (ICT - p2 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-32-34",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787545121486",
+      "name": "ICT - p1 - AB",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787545407365",
+      "name": "ICT - S2 - AB",
+      "code": "ICT-SEC-2-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - AB) و (ICT - S2 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-32-40",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787545121486",
+      "name": "ICT - p1 - AB",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787545358918",
+      "name": "ICT - S1 - AB",
+      "code": "ICT-SEC-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - AB) و (ICT - S1 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-32-53",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787545121486",
+      "name": "ICT - p1 - AB",
+      "code": "ICT-PREP-1-B-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787545218854",
+      "name": "ICT - p2 - AB",
+      "code": "ICT-PREP-2-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p1 - AB) و (ICT - p2 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-33-39",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787545407365",
+      "name": "ICT - S2 - AB",
+      "code": "ICT-SEC-2-B-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787545358918",
+      "name": "ICT - S1 - AB",
+      "code": "ICT-SEC-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S2 - AB) و (ICT - S1 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-33-52",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787545407365",
+      "name": "ICT - S2 - AB",
+      "code": "ICT-SEC-2-B-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787545218854",
+      "name": "ICT - p2 - AB",
+      "code": "ICT-PREP-2-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S2 - AB) و (ICT - p2 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-34-40",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787545407365",
+      "name": "ICT - S2 - AB",
+      "code": "ICT-SEC-2-B-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787545358918",
+      "name": "ICT - S1 - AB",
+      "code": "ICT-SEC-1-B-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S2 - AB) و (ICT - S1 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-34-53",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787545407365",
+      "name": "ICT - S2 - AB",
+      "code": "ICT-SEC-2-B-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787545218854",
+      "name": "ICT - p2 - AB",
+      "code": "ICT-PREP-2-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S2 - AB) و (ICT - p2 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-35-50",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأحد",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787544833575",
+      "name": "ICT6 - AB",
+      "code": "ICT6-B-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787544757660",
+      "name": "ICT4 - AB",
+      "code": "ICT4-B-A-4"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - AB) و (ICT4 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الأحد 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-35-54",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأحد",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787544833575",
+      "name": "ICT6 - AB",
+      "code": "ICT6-B-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787544799434",
+      "name": "ICT5 - AB",
+      "code": "ICT5-B-A-5"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - AB) و (ICT5 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الأحد 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-36-51",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأربعاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787544833575",
+      "name": "ICT6 - AB",
+      "code": "ICT6-B-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787544757660",
+      "name": "ICT4 - AB",
+      "code": "ICT4-B-A-4"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - AB) و (ICT4 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الأربعاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-36-55",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأربعاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787544833575",
+      "name": "ICT6 - AB",
+      "code": "ICT6-B-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787544799434",
+      "name": "ICT5 - AB",
+      "code": "ICT5-B-A-5"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - AB) و (ICT5 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الأربعاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-37-41",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544021028",
+      "name": "ICT5 - A",
+      "code": "ICT5-N-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787543971890",
+      "name": "ICT4 - A",
+      "code": "ICT4-N-A-4"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - A) و (ICT4 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-37-43",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544021028",
+      "name": "ICT5 - A",
+      "code": "ICT5-N-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787544696780",
+      "name": "ICT - S2 - A",
+      "code": "ICT-SEC-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - A) و (ICT - S2 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-37-45",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544021028",
+      "name": "ICT5 - A",
+      "code": "ICT5-N-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787544494918",
+      "name": "ICT - p2 - A",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - A) و (ICT - p2 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-37-56",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544021028",
+      "name": "ICT5 - A",
+      "code": "ICT5-N-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787544071821",
+      "name": "ICT6 - A",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - A) و (ICT6 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-37-58",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544021028",
+      "name": "ICT5 - A",
+      "code": "ICT5-N-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787544143154",
+      "name": "ICT - p1 - A",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - A) و (ICT - p1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-38-42",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544021028",
+      "name": "ICT5 - A",
+      "code": "ICT5-N-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787543971890",
+      "name": "ICT4 - A",
+      "code": "ICT4-N-A-4"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - A) و (ICT4 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-38-44",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544021028",
+      "name": "ICT5 - A",
+      "code": "ICT5-N-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787544696780",
+      "name": "ICT - S2 - A",
+      "code": "ICT-SEC-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - A) و (ICT - S2 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-38-46",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544021028",
+      "name": "ICT5 - A",
+      "code": "ICT5-N-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787544494918",
+      "name": "ICT - p2 - A",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - A) و (ICT - p2 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-38-49",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544021028",
+      "name": "ICT5 - A",
+      "code": "ICT5-N-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787544591647",
+      "name": "ICT - S1 - A",
+      "code": "ICT-SEC-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - A) و (ICT - S1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-38-57",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544021028",
+      "name": "ICT5 - A",
+      "code": "ICT5-N-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787544071821",
+      "name": "ICT6 - A",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - A) و (ICT6 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-38-59",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544021028",
+      "name": "ICT5 - A",
+      "code": "ICT5-N-A-5"
+    },
+    "group_b": {
+      "id": "grp-1787544143154",
+      "name": "ICT - p1 - A",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT5 - A) و (ICT - p1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-39-52",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الاثنين",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787545358918",
+      "name": "ICT - S1 - AB",
+      "code": "ICT-SEC-1-B-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787545218854",
+      "name": "ICT - p2 - AB",
+      "code": "ICT-PREP-2-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S1 - AB) و (ICT - p2 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الاثنين 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-40-53",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الخميس",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787545358918",
+      "name": "ICT - S1 - AB",
+      "code": "ICT-SEC-1-B-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787545218854",
+      "name": "ICT - p2 - AB",
+      "code": "ICT-PREP-2-B-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S1 - AB) و (ICT - p2 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الخميس 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-41-43",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787543971890",
+      "name": "ICT4 - A",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787544696780",
+      "name": "ICT - S2 - A",
+      "code": "ICT-SEC-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - A) و (ICT - S2 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-41-45",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787543971890",
+      "name": "ICT4 - A",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787544494918",
+      "name": "ICT - p2 - A",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - A) و (ICT - p2 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-41-56",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787543971890",
+      "name": "ICT4 - A",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787544071821",
+      "name": "ICT6 - A",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - A) و (ICT6 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-41-58",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787543971890",
+      "name": "ICT4 - A",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787544143154",
+      "name": "ICT - p1 - A",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - A) و (ICT - p1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-42-44",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787543971890",
+      "name": "ICT4 - A",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787544696780",
+      "name": "ICT - S2 - A",
+      "code": "ICT-SEC-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - A) و (ICT - S2 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-42-46",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787543971890",
+      "name": "ICT4 - A",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787544494918",
+      "name": "ICT - p2 - A",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - A) و (ICT - p2 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-42-49",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787543971890",
+      "name": "ICT4 - A",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787544591647",
+      "name": "ICT - S1 - A",
+      "code": "ICT-SEC-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - A) و (ICT - S1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-42-57",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787543971890",
+      "name": "ICT4 - A",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787544071821",
+      "name": "ICT6 - A",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - A) و (ICT6 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-42-59",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787543971890",
+      "name": "ICT4 - A",
+      "code": "ICT4-N-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787544143154",
+      "name": "ICT - p1 - A",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - A) و (ICT - p1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-43-45",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544696780",
+      "name": "ICT - S2 - A",
+      "code": "ICT-SEC-2-N-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787544494918",
+      "name": "ICT - p2 - A",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S2 - A) و (ICT - p2 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-43-56",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544696780",
+      "name": "ICT - S2 - A",
+      "code": "ICT-SEC-2-N-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787544071821",
+      "name": "ICT6 - A",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S2 - A) و (ICT6 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-43-58",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544696780",
+      "name": "ICT - S2 - A",
+      "code": "ICT-SEC-2-N-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787544143154",
+      "name": "ICT - p1 - A",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S2 - A) و (ICT - p1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-44-46",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544696780",
+      "name": "ICT - S2 - A",
+      "code": "ICT-SEC-2-N-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787544494918",
+      "name": "ICT - p2 - A",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S2 - A) و (ICT - p2 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-44-49",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544696780",
+      "name": "ICT - S2 - A",
+      "code": "ICT-SEC-2-N-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787544591647",
+      "name": "ICT - S1 - A",
+      "code": "ICT-SEC-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S2 - A) و (ICT - S1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-44-57",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544696780",
+      "name": "ICT - S2 - A",
+      "code": "ICT-SEC-2-N-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787544071821",
+      "name": "ICT6 - A",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S2 - A) و (ICT6 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-44-59",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544696780",
+      "name": "ICT - S2 - A",
+      "code": "ICT-SEC-2-N-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787544143154",
+      "name": "ICT - p1 - A",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S2 - A) و (ICT - p1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-45-56",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544494918",
+      "name": "ICT - p2 - A",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787544071821",
+      "name": "ICT6 - A",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p2 - A) و (ICT6 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-45-58",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544494918",
+      "name": "ICT - p2 - A",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787544143154",
+      "name": "ICT - p1 - A",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p2 - A) و (ICT - p1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-46-49",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544494918",
+      "name": "ICT - p2 - A",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787544591647",
+      "name": "ICT - S1 - A",
+      "code": "ICT-SEC-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p2 - A) و (ICT - S1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-46-57",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544494918",
+      "name": "ICT - p2 - A",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787544071821",
+      "name": "ICT6 - A",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p2 - A) و (ICT6 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-46-59",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544494918",
+      "name": "ICT - p2 - A",
+      "code": "ICT-PREP-2-N-A-2"
+    },
+    "group_b": {
+      "id": "grp-1787544143154",
+      "name": "ICT - p1 - A",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - p2 - A) و (ICT - p1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-49-57",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544591647",
+      "name": "ICT - S1 - A",
+      "code": "ICT-SEC-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787544071821",
+      "name": "ICT6 - A",
+      "code": "ICT6-N-A-6"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S1 - A) و (ICT6 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-49-59",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544591647",
+      "name": "ICT - S1 - A",
+      "code": "ICT-SEC-1-N-A-1"
+    },
+    "group_b": {
+      "id": "grp-1787544143154",
+      "name": "ICT - p1 - A",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT - S1 - A) و (ICT - p1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-50-54",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأحد",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787544757660",
+      "name": "ICT4 - AB",
+      "code": "ICT4-B-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787544799434",
+      "name": "ICT5 - AB",
+      "code": "ICT5-B-A-5"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - AB) و (ICT5 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الأحد 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-51-55",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الأربعاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "group_a": {
+      "id": "grp-1787544757660",
+      "name": "ICT4 - AB",
+      "code": "ICT4-B-A-4"
+    },
+    "group_b": {
+      "id": "grp-1787544799434",
+      "name": "ICT5 - AB",
+      "code": "ICT5-B-A-5"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT4 - AB) و (ICT5 - AB) تشغلان نفس المعمل (معمل فرع بدر) في نفس التوقيت (الأربعاء 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-56-58",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "السبت",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544071821",
+      "name": "ICT6 - A",
+      "code": "ICT6-N-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787544143154",
+      "name": "ICT - p1 - A",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - A) و (ICT - p1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (السبت 04:00 م - 06:00 م)."
+  },
+  {
+    "conflict_id": "conf-lab-57-59",
+    "type": "REAL_LAB_CONFLICT",
+    "severity": "HIGH",
+    "day": "الثلاثاء",
+    "time_slot": "04:00 م - 06:00 م",
+    "lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "group_a": {
+      "id": "grp-1787544071821",
+      "name": "ICT6 - A",
+      "code": "ICT6-N-A-6"
+    },
+    "group_b": {
+      "id": "grp-1787544143154",
+      "name": "ICT - p1 - A",
+      "code": "ICT-PREP-1-N-A-1"
+    },
+    "description": "تعارض معمل: المجموعتان (ICT6 - A) و (ICT - p1 - A) تشغلان نفس المعمل (معمل النجاح الرئيسي) في نفس التوقيت (الثلاثاء 04:00 م - 06:00 م)."
+  }
+]

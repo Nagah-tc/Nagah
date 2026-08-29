@@ -1,0 +1,469 @@
+import React, { useState, useEffect } from 'react';
+import { api } from '../services/api';
+import { HomeworkSubmission } from '../types';
+import { 
+  CheckSquare, Search, Calendar, FileText, CheckCircle2, 
+  X, Eye, BookOpen, User, Image as ImageIcon, MessageSquare, Star, Edit, Save
+} from 'lucide-react';
+import { useCenter } from '../context/CenterContext';
+
+export const HomeworksView: React.FC = () => {
+  const { showToast } = useCenter();
+  const [homeworks, setHomeworks] = useState<HomeworkSubmission[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  
+  const [selectedSubmission, setSelectedSubmission] = useState<HomeworkSubmission | null>(null);
+  const [isEditingReport, setIsEditingReport] = useState(false);
+  const [editForm, setEditForm] = useState({
+    grade: 0,
+    trainerNotes: '',
+    generalFeedback: '',
+    stars: 0
+  });
+
+  useEffect(() => {
+    if (selectedSubmission) {
+      setEditForm({
+        grade: selectedSubmission.grade || 0,
+        trainerNotes: selectedSubmission.trainerNotes || '',
+        generalFeedback: selectedSubmission.generalFeedback || '',
+        stars: selectedSubmission.stars || 0
+      });
+      setIsEditingReport(false);
+    }
+  }, [selectedSubmission]);
+
+  const handleUpdateReport = async () => {
+    if (!selectedSubmission) return;
+    try {
+      const res = await fetch(`/api/homeworks/${selectedSubmission.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          grade: editForm.grade,
+          trainerNotes: editForm.trainerNotes,
+          generalFeedback: editForm.generalFeedback,
+          stars: editForm.stars
+        })
+      });
+      if (!res.ok) throw new Error('Failed to update report');
+      
+      const updated = await res.json();
+      setHomeworks(prev => prev.map(h => h.id === updated.id ? updated : h));
+      setSelectedSubmission(updated);
+      setIsEditingReport(false);
+      showToast('تم تحديث التقرير بنجاح', 'success');
+    } catch (err) {
+      console.error(err);
+      showToast('فشل في تحديث التقرير', 'error');
+    }
+  };
+
+
+  useEffect(() => {
+    fetchHomeworks();
+  }, []);
+
+  const fetchHomeworks = async () => {
+    setIsLoading(true);
+    try {
+      const res = await fetch('/api/homeworks');
+      if (!res.ok) throw new Error('Failed to fetch homeworks');
+      const data = await res.json();
+      setHomeworks(data);
+    } catch (err: any) {
+      console.error(err);
+      showToast('فشل تحميل بيانات الواجبات', 'error');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const filtered = homeworks.filter(h => 
+    h.traineeName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    h.taskTitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (h.courseName && h.courseName.toLowerCase().includes(searchQuery.toLowerCase()))
+  );
+
+  return (
+    <div className="p-4 md:p-6 lg:p-8 animate-fade-in pb-24">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+        <div>
+          <h2 className="text-xl md:text-2xl font-black text-slate-100 flex items-center gap-2">
+            <CheckSquare className="w-5 h-5 md:w-6 md:h-6 text-amber-400" />
+            متابعة الواجبات وتقييمات الذكاء الاصطناعي
+          </h2>
+          <p className="text-xs md:text-sm text-slate-400 mt-1">
+            استعراض واجبات المتدربين المرسلة والاطلاع على تصحيح وتقارير الذكاء الاصطناعي لها
+          </p>
+        </div>
+
+        <div className="relative w-full md:w-72">
+          <Search className="w-4 h-4 text-slate-400 absolute right-3 top-2.5" />
+          <input
+            type="text"
+            placeholder="بحث باسم المتدرب، أو الواجب..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full bg-slate-900 border border-slate-700 rounded-xl pr-9 pl-3 py-2 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-amber-500 transition-colors shadow-inner"
+          />
+        </div>
+      </div>
+
+      {isLoading ? (
+        <div className="text-center py-12 text-slate-400">
+          <div className="w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          جاري تحميل الواجبات...
+        </div>
+      ) : filtered.length === 0 ? (
+        <div className="text-center py-16 bg-slate-900/50 rounded-2xl border border-slate-800">
+          <CheckSquare className="w-12 h-12 text-slate-600 mx-auto mb-4 opacity-50" />
+          <h3 className="text-lg font-bold text-slate-300 mb-2">لا توجد واجبات مرسلة</h3>
+          <p className="text-slate-500 text-sm">لم يتم العثور على أية واجبات تطابق بحثك حالياً.</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filtered.map(hw => (
+            <div key={hw.id} className="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-amber-500/50 transition-colors shadow-sm group">
+              <div className="flex justify-between items-start mb-4">
+                <div className="flex-1 pr-2">
+                  <h3 className="font-bold text-slate-100 text-sm mb-1">{hw.taskTitle}</h3>
+                  <div className="flex items-center gap-1.5 text-xs text-slate-400">
+                    <User className="w-3 h-3" />
+                    <span className="truncate">{hw.traineeName}</span>
+                  </div>
+                </div>
+                <div className="bg-slate-800 text-amber-400 text-xs font-bold px-2 py-1 rounded-lg border border-slate-700 whitespace-nowrap">
+                  {hw.grade} / {hw.maxGrade}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 text-xs text-slate-400 mb-4 border-b border-slate-800 pb-3">
+                <div className="flex items-center gap-1">
+                  <Calendar className="w-3 h-3" />
+                  <span>{new Date(hw.submittedAt).toLocaleDateString('ar-EG')}</span>
+                </div>
+                {hw.courseName && (
+                  <div className="flex items-center gap-1 truncate">
+                    <BookOpen className="w-3 h-3" />
+                    <span className="truncate">{hw.courseName}</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex justify-between items-center">
+                <div className="text-[11px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-1 rounded-md flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3" />
+                  تم التقييم بواسطة AI
+                </div>
+                <button
+                  onClick={() => setSelectedSubmission(hw)}
+                  className="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  عرض التقرير
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Modal View Submission */}
+      {selectedSubmission && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+          <div className="bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl max-w-4xl w-full flex flex-col max-h-[90vh]">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between p-4 border-b border-slate-800 bg-slate-800/50 rounded-t-3xl">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-amber-500/20 text-amber-500 rounded-full flex items-center justify-center">
+                  <FileText className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-100">{selectedSubmission.taskTitle}</h3>
+                  <div className="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
+                    <span>{selectedSubmission.traineeName}</span>
+                    <span>•</span>
+                    <span>{new Date(selectedSubmission.submittedAt).toLocaleString('ar-EG')}</span>
+                  </div>
+                </div>
+              </div>
+              <button 
+                onClick={() => setSelectedSubmission(null)}
+                className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 overflow-y-auto custom-scrollbar flex-1 flex flex-col lg:flex-row gap-6">
+              
+              {/* Right side: Student Submission details */}
+              <div className="lg:w-1/3 flex flex-col gap-4">
+                <div className="bg-slate-800/50 rounded-2xl p-4 border border-slate-700/50">
+                  
+                  {/* Student Info Card */}
+                  <div className="mb-5 bg-slate-900/80 rounded-xl p-4 border border-slate-700 shadow-sm flex flex-col gap-2">
+                    <div className="flex items-center gap-2 text-amber-400 mb-1">
+                      <User className="w-5 h-5" />
+                      <div className="text-base font-bold">{selectedSubmission.traineeName}</div>
+                    </div>
+                    <div className="flex items-center justify-between text-xs text-slate-400 bg-slate-950 p-2 rounded-lg border border-slate-800">
+                      <span>كود المتدرب:</span>
+                      <span className="font-mono text-slate-300">{selectedSubmission.traineeCode}</span>
+                    </div>
+                  </div>
+
+                  <h4 className="text-sm font-bold text-slate-200 mb-3 flex items-center gap-1.5">
+                    <ImageIcon className="w-4 h-4 text-amber-400" />
+                    مرفق الطالب
+                  </h4>
+                  {selectedSubmission.mediaUrl ? (
+                    selectedSubmission.mediaType === 'image' ? (
+                      <div className="rounded-xl overflow-hidden bg-slate-950 border border-slate-700">
+                        <img 
+                          src={selectedSubmission.mediaUrl} 
+                          alt="Homework" 
+                          className="w-full h-auto object-contain max-h-64 cursor-pointer hover:opacity-90 transition-opacity" 
+                          onClick={() => window.open(selectedSubmission.mediaUrl, '_blank')}
+                        />
+                      </div>
+                    ) : (
+                      <div className="bg-slate-950 rounded-xl p-4 text-center border border-slate-700">
+                        <MessageSquare className="w-8 h-8 text-slate-500 mx-auto mb-2" />
+                        <span className="text-xs text-slate-400">نص أو فيديو</span>
+                      </div>
+                    )
+                  ) : (
+                    <div className="text-xs text-slate-500 text-center py-8">
+                      لا يوجد ملف مرفق
+                    </div>
+                  )}
+
+                  {selectedSubmission.studentNotes && (
+                    <div className="mt-4 pt-4 border-t border-slate-700">
+                      <p className="text-xs text-slate-400 mb-1">ملاحظات الطالب:</p>
+                      <p className="text-sm text-slate-200 bg-slate-950 p-3 rounded-xl border border-slate-800 leading-relaxed">
+                        {selectedSubmission.studentNotes}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Left side: AI Report */}
+              <div className="lg:w-2/3 flex flex-col gap-4">
+                <div className="bg-slate-900 border border-slate-700 rounded-2xl p-5 shadow-inner">
+                  
+                  <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <h4 className="text-lg font-bold text-amber-500 flex items-center gap-2">
+                      <CheckCircle2 className="w-5 h-5" />
+                      تقرير تقييم الذكاء الاصطناعي
+                    </h4>
+                    <div className="flex items-center gap-3 bg-slate-950 px-4 py-2 rounded-xl border border-slate-800">
+                      <div className="text-center">
+                        <div className="text-[10px] text-slate-400 uppercase tracking-wider mb-0.5">الدرجة</div>
+                        <div className="font-black text-xl text-emerald-400">
+                          {selectedSubmission.grade}<span className="text-slate-500 text-sm font-normal">/{selectedSubmission.maxGrade}</span>
+                        </div>
+                      </div>
+                      <div className="w-px h-8 bg-slate-800 mx-2"></div>
+                      <div className="text-center">
+                        <div className="text-[10px] text-slate-400 uppercase tracking-wider mb-0.5">التقييم</div>
+                        <div className="font-bold text-sm text-amber-400">{selectedSubmission.rating}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-6">
+                    {/* General Feedback */}
+                    <div>
+                      <h5 className="text-sm font-bold text-slate-300 mb-2">ملاحظات عامة:</h5>
+                      <p className="text-sm text-slate-300 leading-relaxed bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                        {selectedSubmission.generalFeedback}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {/* Strengths */}
+                      <div className="bg-emerald-900/10 border border-emerald-500/20 rounded-xl p-4">
+                        <h5 className="text-sm font-bold text-emerald-400 mb-3 flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4" />
+                          نقاط القوة والإجابات الصحيحة
+                        </h5>
+                        <ul className="space-y-2">
+                          {selectedSubmission.strengths.map((str, idx) => (
+                            <li key={idx} className="text-xs text-emerald-100/80 flex items-start gap-2 leading-relaxed">
+                              <span className="text-emerald-500 mt-1">•</span>
+                              <span>{str}</span>
+                            </li>
+                          ))}
+                          {selectedSubmission.strengths.length === 0 && (
+                            <li className="text-xs text-slate-500">لا يوجد</li>
+                          )}
+                        </ul>
+                      </div>
+
+                      {/* Corrections */}
+                      <div className="bg-rose-900/10 border border-rose-500/20 rounded-xl p-4">
+                        <h5 className="text-sm font-bold text-rose-400 mb-3 flex items-center gap-2">
+                          <X className="w-4 h-4" />
+                          الملاحظات والتصويبات
+                        </h5>
+                        <ul className="space-y-2">
+                          {selectedSubmission.corrections.map((corr, idx) => (
+                            <li key={idx} className="text-xs text-rose-200/80 flex items-start gap-2 leading-relaxed">
+                              <span className="text-rose-500 mt-1">•</span>
+                              <span>{corr}</span>
+                            </li>
+                          ))}
+                          {selectedSubmission.corrections.length === 0 && (
+                            <li className="text-xs text-slate-500">لا توجد أخطاء</li>
+                          )}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Trainer Edit / Notes Section */}
+                <div className="bg-slate-900 border border-slate-700 rounded-2xl p-5 shadow-inner">
+                  <div className="flex items-center justify-between mb-4">
+                    <h4 className="text-lg font-bold text-amber-500 flex items-center gap-2">
+                      <Edit className="w-5 h-5" />
+                      ملاحظات وتقييم المدرب
+                    </h4>
+                    {!isEditingReport ? (
+                      <button 
+                        onClick={() => setIsEditingReport(true)}
+                        className="bg-slate-800 hover:bg-slate-700 text-amber-400 text-sm px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5"
+                      >
+                        <Edit className="w-4 h-4" />
+                        تعديل التقييم
+                      </button>
+                    ) : (
+                      <button 
+                        onClick={handleUpdateReport}
+                        className="bg-amber-500 hover:bg-amber-600 text-slate-900 text-sm px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 font-bold"
+                      >
+                        <Save className="w-4 h-4" />
+                        حفظ التعديلات
+                      </button>
+                    )}
+                  </div>
+
+                  {!isEditingReport ? (
+                    <div className="space-y-4">
+                      {selectedSubmission.trainerNotes && (
+                        <div>
+                          <p className="text-xs text-slate-400 mb-1">ملاحظات المدرب:</p>
+                          <p className="text-sm text-slate-200 bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 leading-relaxed">
+                            {selectedSubmission.trainerNotes}
+                          </p>
+                        </div>
+                      )}
+                      
+                      <div className="flex items-center gap-4">
+                        {selectedSubmission.stars !== undefined && selectedSubmission.stars > 0 && (
+                          <div className="flex flex-col gap-1">
+                            <span className="text-xs text-slate-400">النجوم الممنوحة:</span>
+                            <div className="flex gap-1">
+                              {[1,2,3,4,5].map(star => (
+                                <Star 
+                                  key={star} 
+                                  className={`w-5 h-5 ${star <= (selectedSubmission.stars || 0) ? 'text-amber-400 fill-amber-400' : 'text-slate-700'}`} 
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                        
+                        <div className="flex flex-col gap-1">
+                          <span className="text-xs text-slate-400">الدرجة المعتمدة:</span>
+                          <span className="font-black text-xl text-emerald-400">{selectedSubmission.grade} <span className="text-sm font-normal text-slate-500">/ {selectedSubmission.maxGrade}</span></span>
+                        </div>
+                      </div>
+                      
+                      {!selectedSubmission.trainerNotes && !selectedSubmission.stars && (
+                        <p className="text-xs text-slate-500">لم يتم إضافة ملاحظات من المدرب بعد.</p>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      <div>
+                        <label className="text-xs text-slate-400 mb-1 block">تعديل الملاحظات العامة (للذكاء الاصطناعي):</label>
+                        <textarea 
+                          className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none"
+                          rows={2}
+                          value={editForm.generalFeedback}
+                          onChange={(e) => setEditForm({...editForm, generalFeedback: e.target.value})}
+                          placeholder="تعديل الملاحظات العامة..."
+                        ></textarea>
+                      </div>
+                      
+                      <div>
+                        <label className="text-xs text-slate-400 mb-1 block">ملاحظات المدرب للطالب:</label>
+                        <textarea 
+                          className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none"
+                          rows={3}
+                          value={editForm.trainerNotes}
+                          onChange={(e) => setEditForm({...editForm, trainerNotes: e.target.value})}
+                          placeholder="أضف ملاحظاتك أو تشجيعك للطالب هنا..."
+                        ></textarea>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-xs text-slate-400 mb-1 block">تعديل الدرجة ({selectedSubmission.maxGrade} كحد أقصى):</label>
+                          <input 
+                            type="number"
+                            className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none"
+                            value={editForm.grade}
+                            onChange={(e) => setEditForm({...editForm, grade: Number(e.target.value)})}
+                            min="0"
+                            max={selectedSubmission.maxGrade}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-xs text-slate-400 mb-1 block">منح نجوم التميز (1-5):</label>
+                          <div className="flex items-center gap-2 mt-2">
+                            {[1,2,3,4,5].map(star => (
+                              <Star 
+                                key={star} 
+                                onClick={() => setEditForm({...editForm, stars: star})}
+                                className={`w-8 h-8 cursor-pointer transition-colors ${star <= editForm.stars ? 'text-amber-400 fill-amber-400' : 'text-slate-700 hover:text-amber-400/50'}`} 
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-end gap-2 pt-2 mt-2 border-t border-slate-800">
+                        <button 
+                          onClick={() => setIsEditingReport(false)}
+                          className="px-4 py-2 text-sm text-slate-400 hover:text-white transition-colors"
+                        >
+                          إلغاء
+                        </button>
+                        <button 
+                          onClick={handleUpdateReport}
+                          className="px-6 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 text-sm font-bold rounded-xl transition-colors"
+                        >
+                          حفظ التعديلات
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

@@ -1,0 +1,32 @@
+[
+  {
+    "legacy_student_id": "trainee-test-1787601054446-1",
+    "student_code": "ICT4-991",
+    "full_name": "أحمد محمد بخيت (طالب تجريبي)",
+    "phone": "01011112222",
+    "parent_phone": "01033334444",
+    "gender": "male",
+    "branch_id": "branch-1",
+    "branch_name": "فرع النجاح",
+    "course_id": "",
+    "course_name": "غير محدد",
+    "group_id": "",
+    "group_name": "غير محدد",
+    "trainer_id": "",
+    "trainer_name": "غير محدد",
+    "total_fee": 0,
+    "paid_amount": 500,
+    "remaining_amount": 0,
+    "points": 10,
+    "stars": 0,
+    "status": "active",
+    "care_vault_notes": "",
+    "enrollment_date": "2026-08-24",
+    "origin": "firestore",
+    "confidence": "LOW",
+    "needs_review": true,
+    "review_issues": [
+      "كود الطالب (ICT4-991) لا يطابق الصيغة النظامية ^[A-Z][0-9]{3}$ (طالب تجريبي أو كود غير منسق)"
+    ]
+  }
+]

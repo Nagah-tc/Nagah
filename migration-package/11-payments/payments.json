@@ -1,0 +1,34 @@
+[
+  {
+    "id": "pay-1787764102800",
+    "receiptNumber": "REC-4102800",
+    "date": "2026-08-26",
+    "traineeId": "trainee-1787361330810-d1if",
+    "courseId": "course-1787347569318",
+    "branchId": "branch-1",
+    "amount": 500,
+    "paymentMethod": "cash",
+    "receivedByUserId": "u-admin",
+    "receivedByUserName": "المدير العام (Super Admin)",
+    "notes": "",
+    "createdAt": "2026-08-26T17:08:22.800Z",
+    "status": "approved",
+    "_origin": "firestore"
+  },
+  {
+    "id": "pay-1787799835659",
+    "receiptNumber": "REC-9835659",
+    "date": "2026-08-27",
+    "traineeId": "trainee-1787746135198",
+    "courseId": "course-1787347462419",
+    "branchId": "branch-2",
+    "amount": 500,
+    "paymentMethod": "cash",
+    "receivedByUserId": "u-admin",
+    "receivedByUserName": "المدير العام (Super Admin)",
+    "notes": "",
+    "createdAt": "2026-08-27T03:03:55.659Z",
+    "status": "approved",
+    "_origin": "firestore"
+  }
+]

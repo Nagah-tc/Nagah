@@ -1,0 +1,67 @@
+[
+  {
+    "id": "user-admin",
+    "username": "admin",
+    "fullName": "مدير عام النظام",
+    "role": "super_admin",
+    "phone": "01000000000",
+    "email": "admin@nagah.eg",
+    "status": "active",
+    "createdAt": "2026-08-25T08:24:58.573Z"
+  },
+  {
+    "id": "user-accountant",
+    "username": "accountant",
+    "fullName": "المدير المالي",
+    "role": "accountant",
+    "branchId": "branch-1",
+    "phone": "01055556666",
+    "email": "finance@nagah.eg",
+    "status": "active",
+    "createdAt": "2026-08-25T08:24:58.573Z"
+  },
+  {
+    "id": "user-reception",
+    "username": "reception",
+    "fullName": "مسئول التسجيل",
+    "role": "receptionist",
+    "branchId": "branch-1",
+    "phone": "01077778888",
+    "email": "reception@nagah.eg",
+    "status": "active",
+    "createdAt": "2026-08-25T08:24:58.573Z"
+  },
+  {
+    "id": "user-trainer",
+    "username": "trainer",
+    "fullName": "مدرب معتمد",
+    "role": "trainer",
+    "branchId": "branch-1",
+    "phone": "01099990000",
+    "email": "trainer@nagah.eg",
+    "status": "active",
+    "createdAt": "2026-08-25T08:24:58.573Z"
+  },
+  {
+    "id": "user-branch-1",
+    "username": "manager_ngah",
+    "fullName": "مدير فرع النجاح",
+    "role": "branch_manager",
+    "branchId": "branch-1",
+    "phone": "01011112222",
+    "email": "ngah@nagah.eg",
+    "status": "active",
+    "createdAt": "2026-08-25T08:24:58.573Z"
+  },
+  {
+    "id": "user-branch-2",
+    "username": "manager_badr",
+    "fullName": "مدير فرع بدر",
+    "role": "branch_manager",
+    "branchId": "branch-2",
+    "phone": "01033334444",
+    "email": "badr@nagah.eg",
+    "status": "active",
+    "createdAt": "2026-08-25T08:24:58.573Z"
+  }
+]

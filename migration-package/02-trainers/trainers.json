@@ -1,0 +1,54 @@
+[
+  {
+    "branchId": "branch-1",
+    "contractDate": "2026-08-21",
+    "specialty": "ICT",
+    "totalEarned": 0,
+    "courseIds": [
+      "course-1787347401956"
+    ],
+    "notes": "",
+    "balanceDue": 0,
+    "programIds": [],
+    "totalPaid": 0,
+    "commissionType": "percentage",
+    "nationalId": "",
+    "phone": "01001500686",
+    "name": "د. محمد رمضان بخيت",
+    "id": "trainer-1787349806643",
+    "email": "M_bkeet@yahoo.com",
+    "status": "active",
+    "photoUrl": "",
+    "qualification": "دكتوراه واستشاري - مراجع خبير كبير تدريب دولي معتمد",
+    "commissionRate": 50,
+    "commissionValue": 50,
+    "updatedAt": "2026-08-27T06:51:12.356Z",
+    "_origin": "firestore"
+  },
+  {
+    "branchId": "branch-2",
+    "contractDate": "2026-08-21",
+    "specialty": "تكنولوجيا معلومات",
+    "totalEarned": 0,
+    "courseIds": [
+      "course-1787347401956"
+    ],
+    "notes": "",
+    "balanceDue": 0,
+    "programIds": [],
+    "totalPaid": 0,
+    "commissionType": "percentage",
+    "photoUrl": "",
+    "nationalId": "",
+    "phone": "01066264312",
+    "name": "د. عماد حامد ابو النيل",
+    "id": "trainer-1787349870400",
+    "email": "",
+    "status": "active",
+    "qualification": "دكتوراه واستشاري - مراجع خبير كبير تدريب دولي معتمد",
+    "commissionRate": 50,
+    "commissionValue": 50,
+    "updatedAt": "2026-08-27T06:51:12.224Z",
+    "_origin": "firestore"
+  }
+]

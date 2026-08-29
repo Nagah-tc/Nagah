@@ -1,0 +1,20 @@
+[
+  {
+    "id": "MIG-001",
+    "name": "Initial Schema and Staging Database Setup",
+    "appliedAt": "2026-08-24T03:40:15.127Z",
+    "status": "SUCCESS"
+  },
+  {
+    "id": "MIG-002",
+    "name": "Versioning API Router Support (v1 and v2)",
+    "appliedAt": "2026-08-24T03:40:15.127Z",
+    "status": "SUCCESS"
+  },
+  {
+    "id": "MIG-003",
+    "name": "Secure Database Connection & Integrity Checks",
+    "appliedAt": "2026-08-24T03:40:15.127Z",
+    "status": "SUCCESS"
+  }
+]

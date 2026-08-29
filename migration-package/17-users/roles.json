@@ -1,0 +1,47 @@
+[
+  {
+    "role": "admin",
+    "title": "مدير النظام العام",
+    "permissions": [
+      "all"
+    ]
+  },
+  {
+    "role": "branch_manager",
+    "title": "مدير فرع",
+    "permissions": [
+      "branch_view",
+      "branch_edit",
+      "trainees_manage",
+      "financial_branch"
+    ]
+  },
+  {
+    "role": "trainer",
+    "title": "مدرب معتمد",
+    "permissions": [
+      "classes_view",
+      "attendance_mark",
+      "grading_manage",
+      "studio_live"
+    ]
+  },
+  {
+    "role": "student",
+    "title": "متدرب",
+    "permissions": [
+      "portal_access",
+      "assignments_submit",
+      "exams_take"
+    ]
+  },
+  {
+    "role": "parent",
+    "title": "ولي أمر",
+    "permissions": [
+      "portal_parent",
+      "student_timeline",
+      "financial_view"
+    ]
+  }
+]

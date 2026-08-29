@@ -1,0 +1,24 @@
+[
+  {
+    "legacy_lab_id": "lab-1",
+    "lab_name": "معمل النجاح الرئيسي",
+    "branch_id": "branch-1",
+    "branch_name": "فرع النجاح",
+    "capacity": 20,
+    "devices_count": 20,
+    "status": "active",
+    "ip_range": "192.168.1.100 - 192.168.1.120",
+    "confidence": "HIGH"
+  },
+  {
+    "legacy_lab_id": "lab-2",
+    "lab_name": "معمل فرع بدر",
+    "branch_id": "branch-2",
+    "branch_name": "فرع بدر",
+    "capacity": 15,
+    "devices_count": 15,
+    "status": "active",
+    "ip_range": "192.168.2.100 - 192.168.2.115",
+    "confidence": "HIGH"
+  }
+]

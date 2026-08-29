@@ -1,0 +1,42 @@
+[
+  {
+    "id": "rule-1",
+    "title": "تسجيل الحضور",
+    "pointValue": 10,
+    "ruleType": "attendance",
+    "description": "نقاط الحضور في الموعد المحدد",
+    "isActive": true
+  },
+  {
+    "id": "rule-2",
+    "title": "المشاركة والتفاعل",
+    "pointValue": 20,
+    "ruleType": "participation",
+    "description": "التفاعل الإيجابي أثناء المحاضرة",
+    "isActive": true
+  },
+  {
+    "id": "rule-3",
+    "title": "إنجاز المهمة / الواجب",
+    "pointValue": 30,
+    "ruleType": "task",
+    "description": "تسليم التطبيقات العملية والواجبات",
+    "isActive": true
+  },
+  {
+    "id": "rule-4",
+    "title": "التميز والتفوق",
+    "pointValue": 50,
+    "ruleType": "excellence",
+    "description": "الحصول على المركز الأول أو عمل مميز",
+    "isActive": true
+  },
+  {
+    "id": "rule-5",
+    "title": "مخالفة أو تأخير",
+    "pointValue": -10,
+    "ruleType": "violation",
+    "description": "التأخير أو عدم الالتزام بقواعد القاعة",
+    "isActive": true
+  }
+]

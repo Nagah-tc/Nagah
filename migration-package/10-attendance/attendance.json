@@ -1,0 +1,74 @@
+[
+  {
+    "id": "att-1787466295224-u89e",
+    "date": "2026-08-23",
+    "time": "٠٦:٢٤ ص",
+    "branchId": "branch-1",
+    "groupId": "grp-1787350487970",
+    "courseId": "course-1787347401956",
+    "traineeId": "trainee-1787459300939-62ly",
+    "status": "present",
+    "notes": "تسجيل حضور تلقائي من جهاز المعمل (جهاز PC-83 - IP: ais-dev-7wkppak7c63am6ebvulppu-481160813332.europe-west2.run.app)",
+    "_origin": "local_db"
+  },
+  {
+    "id": "att-1787464456274-6gb2",
+    "date": "2026-08-23",
+    "time": "٠٥:٥٤ ص",
+    "branchId": "branch-1",
+    "groupId": "grp-1787358595611",
+    "courseId": "course-1787347569318",
+    "traineeId": "trainee-1787361330810-d1if",
+    "status": "present",
+    "notes": "تسجيل حضور تلقائي من جهاز المعمل (جهاز PC-83 - IP: ais-dev-7wkppak7c63am6ebvulppu-481160813332.europe-west2.run.app)",
+    "_origin": "local_db"
+  },
+  {
+    "id": "att-1787807137492-m4el",
+    "date": "2026-08-27",
+    "time": "٠٥:٠٥ ص",
+    "branchId": "branch-1",
+    "groupId": "grp-1787358595611",
+    "courseId": "course-1787347569318",
+    "traineeId": "trainee-1787361330810-d1if",
+    "status": "present",
+    "notes": "تسجيل حضور تلقائي من جهاز المعمل (جهاز PC-71 - IP: ais-dev-7wkppak7c63am6ebvulppu-481160813332.europe-west2.run.app)",
+    "_origin": "firestore"
+  },
+  {
+    "id": "att-1787809552365-n8cl",
+    "date": "2026-08-27",
+    "time": "٠٥:٤٥ ص",
+    "branchId": "branch-1",
+    "groupId": "grp-1787351870532",
+    "courseId": "course-1787347401956",
+    "traineeId": "trainee-1787541962983-tp0u",
+    "status": "present",
+    "notes": "تسجيل حضور تلقائي من جهاز المعمل (جهاز PC-90 - IP: ais-pre-7wkppak7c63am6ebvulppu-481160813332.europe-west2.run.app)",
+    "_origin": "firestore"
+  },
+  {
+    "id": "att-1787784759941-be6p",
+    "date": "2026-08-26",
+    "time": "١٠:٥٢ م",
+    "branchId": "branch-1",
+    "groupId": "grp-1787358595611",
+    "courseId": "course-1787347569318",
+    "traineeId": "trainee-1787361330810-d1if",
+    "status": "present",
+    "notes": "تسجيل حضور تلقائي من جهاز المعمل (جهاز PC-82 - IP: ais-pre-7wkppak7c63am6ebvulppu-481160813332.europe-west2.run.app)",
+    "_origin": "firestore"
+  },
+  {
+    "id": "att-1787806926683-acc0",
+    "date": "2026-08-27",
+    "time": "٠٥:٠٢ ص",
+    "branchId": "branch-1",
+    "groupId": "grp-1787350487970",
+    "courseId": "course-1787347401956",
+    "traineeId": "trainee-1787541849209-vuvxz",
+    "status": "present",
+    "notes": "تسجيل حضور تلقائي من جهاز المعمل (جهاز PC-15 - IP: ais-dev-7wkppak7c63am6ebvulppu-481160813332.europe-west2.run.app)",
+    "_origin": "firestore"
+  }
+]

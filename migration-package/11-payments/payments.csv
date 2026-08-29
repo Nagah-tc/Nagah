@@ -1,0 +1,3 @@
+"ID","Trainee ID","Amount","Date","Type","Receipt Number","Notes","Origin"
+"pay-1787764102800","trainee-1787361330810-d1if","500","2026-08-26","cash","REC-4102800","","firestore"
+"pay-1787799835659","trainee-1787746135198","500","2026-08-27","cash","REC-9835659","","firestore"

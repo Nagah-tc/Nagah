@@ -1,0 +1,6 @@
+{
+  "name": "Nagah M-S",
+  "description": "نظام إدارة مركز النجاح للتدريب والاستشارات - Nagah M-S الإصدار V7 المتكامل لإدارة الفروع والمتدربين والمدربين والدورات والحسابات والأجهزة والاختبارات والشهادات والتقارير",
+  "requestFramePermissions": ["display-capture", "camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

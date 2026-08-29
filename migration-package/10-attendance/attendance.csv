@@ -1,0 +1,7 @@
+"ID","Trainee ID","Group ID","Date","Status","Notes","Origin"
+"att-1787466295224-u89e","trainee-1787459300939-62ly","grp-1787350487970","2026-08-23","present","تسجيل حضور تلقائي من جهاز المعمل (جهاز PC-83 - IP: ais-dev-7wkppak7c63am6ebvulppu-481160813332.europe-west2.run.app)","local_db"
+"att-1787464456274-6gb2","trainee-1787361330810-d1if","grp-1787358595611","2026-08-23","present","تسجيل حضور تلقائي من جهاز المعمل (جهاز PC-83 - IP: ais-dev-7wkppak7c63am6ebvulppu-481160813332.europe-west2.run.app)","local_db"
+"att-1787807137492-m4el","trainee-1787361330810-d1if","grp-1787358595611","2026-08-27","present","تسجيل حضور تلقائي من جهاز المعمل (جهاز PC-71 - IP: ais-dev-7wkppak7c63am6ebvulppu-481160813332.europe-west2.run.app)","firestore"
+"att-1787809552365-n8cl","trainee-1787541962983-tp0u","grp-1787351870532","2026-08-27","present","تسجيل حضور تلقائي من جهاز المعمل (جهاز PC-90 - IP: ais-pre-7wkppak7c63am6ebvulppu-481160813332.europe-west2.run.app)","firestore"
+"att-1787784759941-be6p","trainee-1787361330810-d1if","grp-1787358595611","2026-08-26","present","تسجيل حضور تلقائي من جهاز المعمل (جهاز PC-82 - IP: ais-pre-7wkppak7c63am6ebvulppu-481160813332.europe-west2.run.app)","firestore"
+"att-1787806926683-acc0","trainee-1787541849209-vuvxz","grp-1787350487970","2026-08-27","present","تسجيل حضور تلقائي من جهاز المعمل (جهاز PC-15 - IP: ais-dev-7wkppak7c63am6ebvulppu-481160813332.europe-west2.run.app)","firestore"
