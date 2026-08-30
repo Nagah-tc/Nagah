@@ -325,6 +325,8 @@ export interface AIGradeScanResult {
   strengths: string[];
   weaknesses: string[];
   mistakes: QuestionCorrection[];
+  difficultPointsExplained?: string[];
+  badgeAwarded?: { title: string; icon: string; category?: string; points?: number } | null;
   generalFeedback: string;
   confidence: number;
 }
@@ -378,6 +380,8 @@ export async function gradeHomeworkOrExamFromImage(params: {
      * 75-89%: 15 إلى 20 نقطة
      * 60-74%: 10 نقاط
      * أقل من 60%: 5 نقاط تشجيعية
+   - 💡 **شرح النقاط الصعبة (difficultPointsExplained)**: قم بشرح وتوضيح المفاهيم أو الأسئلة الصعبة أو الشائعة التي وردت في هذا الواجب بصورة مبسطة وتعليمية ومباشرة للطالب.
+   - 🏅 **منح الأوسمة (badgeAwarded)**: إذا كان أداء الطالب متميزاً (أعلى من 80%)، حدد له وساماً مثل "وسام التميز الأكاديمي 🌟" أو "وسام الحل الدقيق 🎯" أو "وسام السرعة والمثابرة ⚡" مع أيقونة ونقاط.
    - اذكر نقاط القوة، الأخطاء بالتفصيل مع تصحيحها النموذجي، وتقرير تغذية راجعة ملهم ومشجع باللغة العربية.
 
 يرجى إخراج النتيجة بتنسيق JSON مطابق للمخطط:`;
@@ -415,6 +419,19 @@ export async function gradeHomeworkOrExamFromImage(params: {
               weaknesses: {
                 type: Type.ARRAY,
                 items: { type: Type.STRING }
+              },
+              difficultPointsExplained: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING }
+              },
+              badgeAwarded: {
+                type: Type.OBJECT,
+                properties: {
+                  title: { type: Type.STRING },
+                  icon: { type: Type.STRING },
+                  category: { type: Type.STRING },
+                  points: { type: Type.NUMBER }
+                }
               },
               mistakes: {
                 type: Type.ARRAY,
@@ -474,6 +491,16 @@ export async function gradeHomeworkOrExamFromImage(params: {
     weaknesses: [
       'يرجى مراجعة صياغة السؤال الأخير لضمان الدقة الكاملة'
     ],
+    difficultPointsExplained: [
+      '📌 النقطة الصعبة الأولى: فهم آلية معالجة وتنفيذ الأوامر متسلسلة خطوة بخطوة وتجنب التباين في شروط المنطق.',
+      '📌 النقطة الصعبة الثانية: كيفية تطبيق وتطبيق الثوابت والمعايير التقنية الدقيقة لضمان أعلى أداء وكفاءة.'
+    ],
+    badgeAwarded: {
+      title: '🌟 وسام التميز والتصحيح الفوري',
+      icon: '🌟',
+      category: 'educational',
+      points: 25
+    },
     mistakes: [
       {
         questionNumber: '1',

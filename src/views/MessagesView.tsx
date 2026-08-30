@@ -108,11 +108,19 @@ export const MessagesView: React.FC = () => {
     try {
       const res = await fetch('/api/messages/all-portal');
       if (res.ok) {
-        const data = await res.json();
-        setPortalMessages(Array.isArray(data) ? data : []);
+        const contentType = res.headers.get('content-type');
+        if (contentType && contentType.includes('application/json')) {
+          const data = await res.json();
+          setPortalMessages(Array.isArray(data) ? data : []);
+        } else {
+          setPortalMessages([]);
+        }
+      } else {
+        setPortalMessages([]);
       }
     } catch (err) {
       console.error('Failed to load portal messages', err);
+      setPortalMessages([]);
     } finally {
       setIsLoadingInbox(false);
     }

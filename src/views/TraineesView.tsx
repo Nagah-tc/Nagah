@@ -8,6 +8,18 @@ import { useCenter } from '../context/CenterContext';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import { cloudDb } from '../services/cloudDatabase';
+
+const GRADE_OPTIONS = [
+  'الصف الرابع الابتدائي',
+  'الصف الخامس الابتدائي',
+  'الصف السادس الابتدائي',
+  'الصف الأول الإعدادي',
+  'الصف الثاني الإعدادي',
+  'الصف الثالث الإعدادي',
+  'الصف الأول الثانوي',
+  'الصف الثاني الثانوي',
+  'الصف الثالث الثانوي'
+];
 import {
   getTraineePaymentStatusInfo,
   isPaymentReminderWindow,
@@ -334,20 +346,49 @@ export const TraineesView: React.FC = () => {
         api.getTrainers().catch((e) => { console.warn('getTrainers failed:', e); return null; })
       ]);
 
-      if (traineesRes === null && coursesRes === null && groupsRes === null) {
-        showToast('تعذر الاتصال بالخادم حالياً، يتم عرض البيانات الاحتياطية', 'warning');
-      }
-
-      if (Array.isArray(traineesRes)) {
+      if (Array.isArray(traineesRes) && traineesRes.length > 0) {
         const traineeMap = new Map<string, Trainee>();
         traineesRes.forEach(t => traineeMap.set(t.id, t));
         setTrainees(Array.from(traineeMap.values()));
+        localStorage.setItem('nagah_trainees', JSON.stringify(traineesRes));
+      } else {
+        const cached = localStorage.getItem('nagah_trainees');
+        if (cached) {
+          try { setTrainees(JSON.parse(cached)); } catch {}
+        }
       }
-      if (Array.isArray(coursesRes)) setCourses(coursesRes);
-      if (Array.isArray(groupsRes)) setGroups(groupsRes);
-      if (Array.isArray(trainersRes)) setTrainers(trainersRes);
+
+      if (Array.isArray(coursesRes) && coursesRes.length > 0) {
+        setCourses(coursesRes);
+        localStorage.setItem('nagah_courses', JSON.stringify(coursesRes));
+      } else {
+        const cached = localStorage.getItem('nagah_courses');
+        if (cached) {
+          try { setCourses(JSON.parse(cached)); } catch {}
+        }
+      }
+
+      if (Array.isArray(groupsRes) && groupsRes.length > 0) {
+        setGroups(groupsRes);
+        localStorage.setItem('nagah_groups', JSON.stringify(groupsRes));
+      } else {
+        const cached = localStorage.getItem('nagah_groups');
+        if (cached) {
+          try { setGroups(JSON.parse(cached)); } catch {}
+        }
+      }
+
+      if (Array.isArray(trainersRes) && trainersRes.length > 0) {
+        setTrainers(trainersRes);
+        localStorage.setItem('nagah_trainers', JSON.stringify(trainersRes));
+      } else {
+        const cached = localStorage.getItem('nagah_trainers');
+        if (cached) {
+          try { setTrainers(JSON.parse(cached)); } catch {}
+        }
+      }
     } catch (err: any) {
-      showToast(err.message || 'فشل تحميل بيانات المتدربين', 'error');
+      console.warn('loadData warning:', err);
     } finally {
       setIsLoading(false);
     }
@@ -2613,15 +2654,41 @@ export const TraineesView: React.FC = () => {
                 </div>
               </div>
 
-              {/* Row 4: Branch + Course + Group + Trainer */}
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-3 bg-slate-950/40 p-3 rounded-xl border border-slate-800">
+              {/* Row 4: Grade + Branch + Course + Group + Trainer */}
+              <div className="grid grid-cols-1 md:grid-cols-5 gap-3 bg-slate-950/40 p-3 rounded-xl border border-slate-800">
+                <div>
+                  <label className="block text-slate-300 font-bold mb-1">الصف الدراسي</label>
+                  <select
+                    value={formData.grade ?? ''}
+                    onChange={(e) => {
+                      const selGrade = e.target.value;
+                      let matchedCourse = courses.find(c => c.name.includes(selGrade) || selGrade.includes(c.name) || c.grade === selGrade);
+                      if (selGrade.includes('رابع')) matchedCourse = courses.find(c => c.name.includes('ICT4') || c.code?.includes('ICT4') || c.grade === selGrade);
+                      if (selGrade.includes('خامس')) matchedCourse = courses.find(c => c.name.includes('ICT5') || c.code?.includes('ICT5') || c.grade === selGrade);
+                      if (selGrade.includes('سادس')) matchedCourse = courses.find(c => c.name.includes('ICT6') || c.code?.includes('ICT6') || c.grade === selGrade);
+
+                      setFormData({
+                        ...formData,
+                        grade: selGrade,
+                        courseId: matchedCourse ? matchedCourse.id : formData.courseId,
+                        feeAmount: matchedCourse ? matchedCourse.feeAmount : formData.feeAmount
+                      });
+                    }}
+                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 text-xs"
+                  >
+                    <option value="">-- اختر الصف --</option>
+                    {GRADE_OPTIONS.map(g => (
+                      <option key={g} value={g}>{g}</option>
+                    ))}
+                  </select>
+                </div>
                 <div>
                   <label className="block text-slate-300 font-bold mb-1">الفرع *</label>
                   <select
                     required
                     value={formData.branchId ?? ''}
                     onChange={(e) => setFormData({ ...formData, branchId: e.target.value })}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500"
+                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500 text-xs"
                   >
                     {branches.map((b) => (
                       <option key={b.id} value={b.id}>
@@ -2631,7 +2698,7 @@ export const TraineesView: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-bold mb-1">الدورة / الصف الدراسي *</label>
+                  <label className="block text-slate-300 font-bold mb-1">الدورة التدريبية *</label>
                   <select
                     value={formData.courseId ?? ''}
                     onChange={(e) => {
@@ -2640,7 +2707,9 @@ export const TraineesView: React.FC = () => {
                       setFormData({
                         ...formData,
                         courseId: cid,
-                        feeAmount: selCourse ? selCourse.feeAmount : formData.feeAmount
+                        groupId: '',
+                        feeAmount: selCourse ? selCourse.feeAmount : formData.feeAmount,
+                        grade: selCourse?.grade || formData.grade
                       });
                       if (cid) {
                         fetchCodeForCourse(cid);
@@ -2648,10 +2717,17 @@ export const TraineesView: React.FC = () => {
                     }}
                     className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500 font-bold text-xs"
                   >
-                    <option value="">-- اختر الصف / الدورة --</option>
-                    {courses.map((c) => (
+                    <option value="">-- اختر الدورة --</option>
+                    {courses
+                      .filter(c => !formData.grade || c.grade === formData.grade || c.name.includes(formData.grade) || formData.grade.includes(c.name))
+                      .map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.name} ({c.feeAmount} ج.م)
+                        </option>
+                      ))}
+                    {courses.filter(c => !formData.grade || c.grade === formData.grade || c.name.includes(formData.grade) || formData.grade.includes(c.name)).length === 0 && courses.map((c) => (
                       <option key={c.id} value={c.id}>
-                        {c.name} ({c.feeAmount} ج.م) {c.billingType === 'monthly' ? ' - اشتراك شهري' : ''}
+                        {c.name} ({c.feeAmount} ج.م)
                       </option>
                     ))}
                   </select>
@@ -2663,23 +2739,42 @@ export const TraineesView: React.FC = () => {
                     onChange={(e) => {
                       const gid = e.target.value;
                       const selGroup = groups.find(g => g.id === gid);
-                      const selCourse = courses.find(c => c.id === formData.courseId);
-                      let newFee = formData.feeAmount;
-                      if (selGroup && selGroup.feeAmount !== undefined && selGroup.feeAmount !== null) {
-                        newFee = selGroup.feeAmount;
-                      } else if (selCourse) {
-                        newFee = selCourse.feeAmount;
+                      if (selGroup) {
+                        const selCourse = courses.find(c => c.id === selGroup.courseId);
+                        setFormData({
+                          ...formData,
+                          groupId: gid,
+                          courseId: selGroup.courseId || formData.courseId,
+                          branchId: selGroup.branchId || formData.branchId,
+                          grade: selGroup.grade || selCourse?.grade || formData.grade,
+                          trainerId: selGroup.trainerId || formData.trainerId,
+                          feeAmount: selGroup.feeAmount !== undefined && selGroup.feeAmount !== null ? selGroup.feeAmount : (selCourse ? selCourse.feeAmount : formData.feeAmount)
+                        });
+                      } else {
+                        setFormData({ ...formData, groupId: gid });
                       }
-                      setFormData({ ...formData, groupId: gid, feeAmount: newFee });
                     }}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500"
+                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500 text-xs"
                   >
                     <option value="">-- اختر مجموعة --</option>
-                    {groups.map((g) => (
-                      <option key={g.id} value={g.id}>
-                        {g.name}
-                      </option>
-                    ))}
+                    {groups
+                      .filter((g) => (!formData.courseId || g.courseId === formData.courseId) && (!formData.branchId || g.branchId === formData.branchId) && (!formData.grade || g.grade === formData.grade))
+                      .map((g) => (
+                        <option key={g.id} value={g.id}>
+                          {g.name}
+                        </option>
+                      ))}
+                    {groups.filter((g) => !((!formData.courseId || g.courseId === formData.courseId) && (!formData.branchId || g.branchId === formData.branchId) && (!formData.grade || g.grade === formData.grade))).length > 0 && (
+                      <optgroup label="مجموعات أخرى">
+                        {groups
+                          .filter((g) => !((!formData.courseId || g.courseId === formData.courseId) && (!formData.branchId || g.branchId === formData.branchId) && (!formData.grade || g.grade === formData.grade)))
+                          .map((g) => (
+                            <option key={g.id} value={g.id}>
+                              {g.name}
+                            </option>
+                          ))}
+                      </optgroup>
+                    )}
                   </select>
                 </div>
                 <div>
@@ -2687,7 +2782,7 @@ export const TraineesView: React.FC = () => {
                   <select
                     value={formData.trainerId ?? ''}
                     onChange={(e) => setFormData({ ...formData, trainerId: e.target.value })}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500"
+                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500 text-xs"
                   >
                     <option value="">-- اختر مدرب --</option>
                     {trainers.map((tr) => (

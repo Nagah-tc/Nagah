@@ -71,6 +71,7 @@ export interface DatabaseSchema {
   googleDriveSync?: any;
   studentPosts?: any[];
   socialComments?: any[];
+  portalMessages?: any[];
 }
 
 const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.VERCEL_ENV);

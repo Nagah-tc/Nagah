@@ -63,7 +63,7 @@ import {
   Globe,
   Building
 } from 'lucide-react';
-import { Device, DeviceAuditEntry } from '../types';
+import { Device, DeviceAuditEntry, LabAssistanceSession } from '../types';
 
 export const DevicesView: React.FC = () => {
   const { activeBranchId, branches, showToast, refreshKey } = useCenter();
@@ -128,6 +128,14 @@ export const DevicesView: React.FC = () => {
   const [remoteKeyText, setRemoteKeyText] = useState('');
   const [isRemoteRecording, setIsRemoteRecording] = useState(false);
   const [recordedSteps, setRecordedSteps] = useState<{ time: string; action: string }[]>([]);
+
+  // Active Assistance Session & Realtime Controls
+  const [activeAssistanceSession, setActiveAssistanceSession] = useState<LabAssistanceSession | null>(null);
+  const [isStartingAssistance, setIsStartingAssistance] = useState(false);
+  const [isMonitoringWall, setIsMonitoringWall] = useState(false);
+  const [isAudioBroadcasting, setIsAudioBroadcasting] = useState(false);
+  const [audioTargetMode, setAudioTargetMode] = useState<'all' | 'single'>('all');
+  const [inputTextPayload, setInputTextPayload] = useState('');
 
   // Magnifier Lens for Screen Wall View
   const [wallMagnifierDev, setWallMagnifierDev] = useState<Device | null>(null);
@@ -198,6 +206,93 @@ export const DevicesView: React.FC = () => {
       console.error(e);
     } finally {
       setIsLoadingAudit(false);
+    }
+  };
+
+  // Start Remote Assistance Session
+  const handleStartAssistance = async (dev: Device) => {
+    setIsStartingAssistance(true);
+    try {
+      const res = await api.startRemoteAssistance(dev.deviceId || dev.id);
+      if (res.success) {
+        setActiveAssistanceSession(res.session);
+        setRemoteControlDevice(dev);
+        setMainTab('remote_control');
+        showToast(`تم بدء جلسة التحكم المباشر والمساعدة للجهاز (${dev.name}) بنجاح 🎮`, 'success');
+      }
+    } catch (err: any) {
+      showToast(err.message || 'فشل بدء جلسة التحكم والمساعدة', 'error');
+    } finally {
+      setIsStartingAssistance(false);
+    }
+  };
+
+  // Emergency Stop Remote Assistance Session (Fail-Closed)
+  const handleEmergencyStopAssistance = async () => {
+    try {
+      const devId = remoteControlDevice?.deviceId || remoteControlDevice?.id || '';
+      await api.stopRemoteAssistance(devId, activeAssistanceSession?.sessionId);
+      setActiveAssistanceSession(null);
+      showToast('🚨 تم إيقاف التحكم المباشر والوصول عن بعد فورياً (Fail Closed Policy)', 'warning');
+      loadDevices();
+    } catch (err: any) {
+      setActiveAssistanceSession(null);
+      showToast('تم إلغاء الجلسة من جهة التحكم المحلية', 'info');
+    }
+  };
+
+  // Send Remote Input Command (Mouse/Keyboard)
+  const handleSendRemoteInput = async (action: string, extra: { x?: number; y?: number; button?: string; key?: string; text?: string } = {}) => {
+    if (!remoteControlDevice) return;
+    if (!activeAssistanceSession || activeAssistanceSession.status !== 'active') {
+      showToast('لا توجد جلسة مساعدة نشطة ومصرح بها لهذا الجهاز', 'error');
+      return;
+    }
+
+    try {
+      await api.sendRemoteInput({
+        deviceId: remoteControlDevice.deviceId || remoteControlDevice.id,
+        sessionId: activeAssistanceSession.sessionId,
+        action,
+        ...extra
+      });
+      setRecordedSteps(prev => [{ time: new Date().toLocaleTimeString('ar-EG'), action: `${action}: ${extra.text || extra.key || extra.button || ''}` }, ...prev.slice(0, 15)]);
+    } catch (err: any) {
+      if (err.failClosed || err.message?.includes('Fail Closed') || err.message?.includes('منتهية')) {
+        handleEmergencyStopAssistance();
+      } else {
+        showToast(err.message || 'فشل إرسال إشارة التحكم للجهاز', 'error');
+      }
+    }
+  };
+
+  // Toggle On-Demand Wall Monitoring
+  const handleToggleMonitoringWall = async (isMon: boolean) => {
+    try {
+      const devIds = devices.map(d => d.id);
+      await api.setMonitoringState({ deviceIds: devIds, isMonitoring: isMon, quality: isMon ? 'MEDIUM' : 'OFF' });
+      setIsMonitoringWall(isMon);
+      showToast(isMon ? 'تم تفعيل بث شاشات المعمل الحية (On-Demand Monitoring) 📡' : 'تم إيقاف المراقبة الحية للحفاظ على طاقة الأجهزة ⏹️', isMon ? 'success' : 'info');
+      loadDevices();
+    } catch (e: any) {
+      showToast(e.message || 'فشل تغيير حالة مراقبة الشاشات', 'error');
+    }
+  };
+
+  // Toggle Audio Broadcast
+  const handleToggleAudioBroadcast = async () => {
+    try {
+      if (!isAudioBroadcasting) {
+        await api.startAudioBroadcast({ targetDeviceIds: audioTargetMode === 'all' ? 'all' : (remoteControlDevice ? [remoteControlDevice.id] : 'all') });
+        setIsAudioBroadcasting(true);
+        showToast('🎙️ تم بدء البث الصوتي المباشر لجميع حواسيب المعمل', 'success');
+      } else {
+        await api.stopAudioBroadcast();
+        setIsAudioBroadcasting(false);
+        showToast('تم إنهاء البث الصوتي المعملي', 'info');
+      }
+    } catch (e: any) {
+      showToast(e.message || 'فشل التحكم في البث الصوتي', 'error');
     }
   };
 
@@ -365,51 +460,10 @@ export const DevicesView: React.FC = () => {
 
   // PowerShell Installer Script Generator for Windows
   const generatedPs1Script = `# ==============================================================================
-# Nagah M-S Windows Lab Agent Installer Script (Production Setup)
-# Center: Nagah Training Center • Branch: ${installerBranchId} • Lab: ${installerLabName}
+# Nagah M-S Windows Native Lab Agent Installer (Zero-UI Background Daemon)
 # ==============================================================================
-
-$ServerUrl = "${window.location.origin}"
-$BranchId = "${installerBranchId}"
-$LabName = "${installerLabName}"
-$EnrollmentKey = "NAGAH-CERT-2026-SECURE"
-
-Write-Host "[+] Initializing Nagah Windows Lab Agent Installation..." -ForegroundColor Cyan
-
-# 1. Create System Directory
-$InstallDir = "$env:ProgramFiles\\NagahAgent"
-if (!(Test-Path $InstallDir)) {
-    New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
-}
-
-# 2. Get Machine Specs
-$PCName = $env:COMPUTERNAME
-$MAC = (Get-NetAdapter | Where-Status -eq 'Up' | Select-Object -First 1).MacAddress
-
-# 3. Register Device with Nagah Server
-$Body = @{
-    enrollmentKey = $EnrollmentKey
-    pcName        = $PCName
-    branchId      = $BranchId
-    labName       = $LabName
-    macAddress    = $MAC
-    os            = (Get-CimInstance Win32_OperatingSystem).Caption
-    agentVersion  = "v2.4.1"
-} | ConvertTo-Json
-
-Write-Host "[+] Connecting to Nagah Platform at $ServerUrl..." -ForegroundColor Yellow
-$Response = Invoke-RestMethod -Uri "$ServerUrl/api/devices/enroll" -Method Post -Body $Body -ContentType "application/json"
-
-if ($Response.success) {
-    Write-Host "[✓] Device Registered Successfully! Device ID: $($Response.device.deviceId)" -ForegroundColor Green
-    
-    # Configure Auto-Start Windows Service
-    Set-ItemProperty -Path "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run" -Name "NagahAgent" -Value "$InstallDir\\NagahAgent.exe --startup"
-    Write-Host "[✓] Nagah Windows Agent configured to start automatically on Windows boot." -ForegroundColor Green
-} else {
-    Write-Host "[!] Enrollment failed. Please check network connection." -ForegroundColor Red
-}
-`;
+[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12;
+Invoke-RestMethod -Uri "${window.location.origin}/api/download/lab-agent-ps1" -UseBasicParsing | Invoke-Expression`
 
   return (
     <div className="space-y-6 pb-20 animate-fadeIn">
@@ -936,24 +990,39 @@ if ($Response.success) {
                   🖥️ حائط بث شاشات الطلاب المباشر والعدسة المكبرة (Screen Wall Grid)
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  عرض حاد وعالي الدقة لشاشات أجهزة الطلاب بالمعمل مع أداة العدسة المكبرة (Magnifier 2.5x) لتكبير الأكواد دون التأثير على الطالب.
+                  عرض حاد وعالي الدقة لشاشات أجهزة الطلاب بالمعمل حسب الطلب (On-Demand) لتوفير أداء الشبكة والمعالج.
                 </p>
               </div>
 
-              {/* Magnifier Zoom Control Selector */}
-              <div className="flex items-center gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
-                <span className="text-xs font-bold text-slate-400 mr-2">مستوى التكبير:</span>
-                {[2, 2.5, 3].map(z => (
-                  <button
-                    key={z}
-                    onClick={() => setMagnifierZoom(z)}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold font-mono transition-all ${
-                      magnifierZoom === z ? 'bg-amber-500 text-slate-950 shadow-md font-black' : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    {z}x
-                  </button>
-                ))}
+              <div className="flex items-center gap-3">
+                {/* On-Demand Monitoring Toggle */}
+                <button
+                  onClick={() => handleToggleMonitoringWall(!isMonitoringWall)}
+                  className={`px-4 py-2 rounded-2xl text-xs font-black transition-all flex items-center gap-2 shadow-lg ${
+                    isMonitoringWall
+                      ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 ring-2 ring-emerald-400/50'
+                      : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'
+                  }`}
+                >
+                  <Radio className={`w-4 h-4 ${isMonitoringWall ? 'animate-pulse text-slate-950' : 'text-emerald-400'}`} />
+                  <span>{isMonitoringWall ? 'المراقبة الحية نشطة (On-Demand Active)' : 'تفعيل المراقبة الحية للشاشات'}</span>
+                </button>
+
+                {/* Magnifier Zoom Control Selector */}
+                <div className="flex items-center gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
+                  <span className="text-xs font-bold text-slate-400 mr-2">مستوى التكبير:</span>
+                  {[2, 2.5, 3].map(z => (
+                    <button
+                      key={z}
+                      onClick={() => setMagnifierZoom(z)}
+                      className={`px-3 py-1 rounded-xl text-xs font-bold font-mono transition-all ${
+                        magnifierZoom === z ? 'bg-amber-500 text-slate-950 shadow-md font-black' : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {z}x
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -962,19 +1031,29 @@ if ($Response.success) {
               {filteredDevices.map(dev => (
                 <div
                   key={dev.id}
-                  className="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-lg group relative"
+                  className="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-lg group relative flex flex-col justify-between"
                 >
                   <div className="p-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs">
-                    <span className="font-bold text-slate-100 flex items-center gap-2">
-                      <Monitor className="w-4 h-4 text-cyan-400" />
-                      {dev.name} ({dev.currentTraineeName || 'متاح'})
-                    </span>
-                    <span className="text-[10px] font-mono text-emerald-400 font-bold">1080p Live</span>
+                    <div className="flex items-center gap-2">
+                      <Monitor className={`w-4 h-4 ${dev.isOnline ? 'text-emerald-400' : 'text-slate-600'}`} />
+                      <div>
+                        <span className="font-bold text-slate-100 block">{dev.name}</span>
+                        <span className="text-[10px] text-slate-400">{dev.currentTraineeName || 'متاح (بدون طالب)'}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1">
+                      <span className={`px-2 py-0.5 rounded-full text-[9px] font-mono font-bold ${
+                        dev.connectionMode === 'LAN' ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/30' : 'bg-cyan-950/60 text-cyan-300 border border-cyan-500/30'
+                      }`}>
+                        {dev.lanIp ? `🟢 LAN Direct (${dev.lanIp})` : '☁️ Cloud Relay'}
+                      </span>
+                    </div>
                   </div>
 
                   {/* Screenshot / Screen Render with Magnifier Interaction */}
                   <div
-                    className="relative aspect-video bg-slate-950 flex items-center justify-center overflow-hidden cursor-crosshair"
+                    className="relative aspect-video bg-slate-950 flex items-center justify-center overflow-hidden cursor-crosshair group/screen"
                     onMouseMove={e => {
                       const rect = e.currentTarget.getBoundingClientRect();
                       const x = Math.round(((e.clientX - rect.left) / rect.width) * 100);
@@ -984,14 +1063,42 @@ if ($Response.success) {
                     }}
                     onMouseLeave={() => setWallMagnifierDev(null)}
                   >
-                    <img
-                      src={dev.lastScreenshotUrl || 'data:image/svg+xml;base64,...'}
-                      alt={dev.name}
-                      className="w-full h-full object-cover"
-                    />
+                    {dev.lastScreenshotUrl ? (
+                      <img
+                        src={dev.lastScreenshotUrl}
+                        alt={dev.name}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="text-center p-4 space-y-2">
+                        <Monitor className="w-8 h-8 text-slate-700 mx-auto" />
+                        <p className="text-[11px] text-slate-500">الشاشة في وضع الاستعداد (Idle)</p>
+                      </div>
+                    )}
+
+                    {/* Quick Hover Controls Overlay */}
+                    <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-xs opacity-0 group-hover/screen:opacity-100 transition-all flex items-center justify-center gap-2 p-2">
+                      <button
+                        onClick={() => handleStartAssistance(dev)}
+                        className="px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs rounded-xl shadow flex items-center gap-1"
+                      >
+                        <MousePointer className="w-3.5 h-3.5" />
+                        <span>مساعدة وتفاعل</span>
+                      </button>
+
+                      <button
+                        onClick={() => handleSendCommand(dev.id, dev.status === 'locked' ? 'unlock' : 'lock')}
+                        className={`p-2 rounded-xl text-xs font-bold ${
+                          dev.status === 'locked' ? 'bg-emerald-600 text-white' : 'bg-rose-950/80 text-rose-300 border border-rose-500/40'
+                        }`}
+                        title={dev.status === 'locked' ? 'فتح القفل' : 'قفل الشاشة'}
+                      >
+                        {dev.status === 'locked' ? <Unlock className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
+                      </button>
+                    </div>
 
                     {/* Magnifier Lens Overlay on Hover */}
-                    {wallMagnifierDev?.id === dev.id && (
+                    {wallMagnifierDev?.id === dev.id && dev.lastScreenshotUrl && (
                       <div
                         className="absolute w-40 h-40 rounded-full border-4 border-amber-400 shadow-2xl pointer-events-none overflow-hidden z-30 bg-slate-900"
                         style={{
@@ -1014,6 +1121,246 @@ if ($Response.success) {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* TAB 4.5: INTERACTIVE REMOTE ASSISTANCE & AUDIO CONSOLE (التحكم والتقديم الذكي) */}
+      {/* ========================================================================= */}
+      {mainTab === 'remote_control' && (
+        <div className="space-y-6 animate-fadeIn">
+          <div className="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-2xl space-y-6">
+            {/* Control Header & Emergency Stop Bar */}
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-4 border-b border-slate-800 pb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                  <MousePointer className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="font-black text-slate-100 text-base flex items-center gap-2">
+                    🎮 غرفة التحكم التفاعلي والمساعدة المباشرة (Live Interactive Control Room)
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    جلسات مساعدة مصرح بها بترخيص وتوثيق كامل • سياسة الأمان: FAIL CLOSED عند انقطاع الاتصال.
+                  </p>
+                </div>
+              </div>
+
+              {/* Target Device Selector & Action Buttons */}
+              <div className="flex flex-wrap items-center gap-3">
+                <select
+                  value={remoteControlDevice?.id || ''}
+                  onChange={e => {
+                    const found = devices.find(d => d.id === e.target.value);
+                    if (found) setRemoteControlDevice(found);
+                  }}
+                  className="bg-slate-950 border border-cyan-500/40 px-3 py-2 rounded-xl text-xs text-amber-300 font-bold"
+                >
+                  <option value="">-- اختر جهاز الطالب --</option>
+                  {devices.map(d => (
+                    <option key={d.id} value={d.id}>
+                      {d.name} ({d.currentTraineeName || 'متاح'}) - {d.ipAddress}
+                    </option>
+                  ))}
+                </select>
+
+                {/* Start Assistance Button */}
+                {remoteControlDevice && (!activeAssistanceSession || activeAssistanceSession.status !== 'active') && (
+                  <button
+                    onClick={() => handleStartAssistance(remoteControlDevice)}
+                    disabled={isStartingAssistance}
+                    className="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs rounded-xl shadow-lg flex items-center gap-1.5 transition-all"
+                  >
+                    <Play className="w-4 h-4 fill-current" />
+                    <span>{isStartingAssistance ? 'جاري الاتصال...' : 'بدء جلسة المساعدة المصرح بها'}</span>
+                  </button>
+                )}
+
+                {/* EMERGENCY STOP BUTTON */}
+                {activeAssistanceSession?.status === 'active' && (
+                  <button
+                    onClick={handleEmergencyStopAssistance}
+                    className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-black text-xs rounded-xl shadow-xl flex items-center gap-2 animate-pulse ring-2 ring-rose-400/50"
+                  >
+                    <AlertTriangle className="w-4 h-4" />
+                    <span>🚨 إيقاف التحكم الفوري (STOP ASSISTANCE)</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* AUDIO BROADCAST CONTROLS TOOLBAR */}
+            <div className="bg-slate-950 border border-slate-800 p-4 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className={`p-2.5 rounded-xl ${isAudioBroadcasting ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 animate-pulse' : 'bg-slate-900 text-slate-400'}`}>
+                  <Radio className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-200 text-xs">منصة البث الصوتي لمعلم المعمل (Audio Classroom Broadcast)</h4>
+                  <p className="text-[10px] text-slate-400">بث مباشر لصوت المعلم لسماعات الطلاب بأقل زمن تأخير (Push-to-Talk & Live Stream)</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <select
+                  value={audioTargetMode}
+                  onChange={e => setAudioTargetMode(e.target.value as any)}
+                  className="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl text-xs text-slate-200"
+                >
+                  <option value="all">📢 بث لجميع أجهزة المعمل بالكامل</option>
+                  <option value="single">🎯 بث للجهاز المحدد فقط</option>
+                </select>
+
+                <button
+                  onClick={handleToggleAudioBroadcast}
+                  className={`px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 shadow ${
+                    isAudioBroadcasting ? 'bg-rose-500 text-white hover:bg-rose-400' : 'bg-emerald-600 text-white hover:bg-emerald-500'
+                  }`}
+                >
+                  <Radio className="w-4 h-4" />
+                  <span>{isAudioBroadcasting ? 'إيقاف البث الصوتي' : 'بدء البث الصوتي المباشر'}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* INTERACTIVE DESKTOP CANVAS & TOOLBAR */}
+            {remoteControlDevice ? (
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                {/* Main Interactive Stream Canvas (3 Cols) */}
+                <div className="lg:col-span-3 space-y-4">
+                  {/* Active Session Status Bar */}
+                  <div className="bg-slate-950 p-3 rounded-2xl border border-slate-800 flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-2">
+                      <span className={`w-2.5 h-2.5 rounded-full ${activeAssistanceSession?.status === 'active' ? 'bg-emerald-400 animate-ping' : 'bg-amber-500'}`} />
+                      <span className="font-bold text-slate-200">
+                        {activeAssistanceSession?.status === 'active' ? `جلسة مساعدة نشطة ومصرحة • جهاز: ${remoteControlDevice.name}` : 'الشاشة في وضع العرض فقط (المساعدة غير مفعّلة)'}
+                      </span>
+                    </div>
+
+                    <span className="font-mono text-[11px] text-cyan-300 font-bold">
+                      {remoteControlDevice.lanIp ? `LAN Direct: ${remoteControlDevice.lanIp}` : 'Cloud Relay'}
+                    </span>
+                  </div>
+
+                  {/* Desktop Viewport Canvas */}
+                  <div
+                    className="relative aspect-video bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl cursor-crosshair group/canvas"
+                    onClick={e => {
+                      if (activeAssistanceSession?.status === 'active') {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        const x = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+                        const y = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+                        handleSendRemoteInput('mouse_click', { x, y, button: 'left' });
+                      } else {
+                        showToast('انقر فوق "بدء جلسة المساعدة المصرح بها" لتفعيل إرسال ضغطات الماوس للجهاز', 'info');
+                      }
+                    }}
+                  >
+                    {remoteControlDevice.lastScreenshotUrl ? (
+                      <img
+                        src={remoteControlDevice.lastScreenshotUrl}
+                        alt="Remote Screen"
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center space-y-3 p-8 text-center">
+                        <Monitor className="w-16 h-16 text-slate-700 animate-pulse" />
+                        <p className="text-xs text-slate-400 font-bold">جاري استقبال بث الشاشة المباشر لجهاز الطالب...</p>
+                      </div>
+                    )}
+
+                    {/* Laser Pointer Tool Overlay */}
+                    {remoteTool === 'laser' && (
+                      <div
+                        className="absolute w-6 h-6 rounded-full bg-rose-500/80 shadow-[0_0_20px_#f43f5e] pointer-events-none transform -translate-x-1/2 -translate-y-1/2 transition-all duration-75"
+                        style={{ left: `${magnifierPos.x}%`, top: `${magnifierPos.y}%` }}
+                      />
+                    )}
+                  </div>
+                </div>
+
+                {/* Interactive Tools & Control Panel (1 Col) */}
+                <div className="space-y-4">
+                  <div className="bg-slate-950 border border-slate-800 p-4 rounded-2xl space-y-4">
+                    <h4 className="font-bold text-slate-200 text-xs flex items-center gap-1.5 border-b border-slate-800 pb-2">
+                      <PenTool className="w-4 h-4 text-cyan-400" />
+                      أدوات المساعدة والإدخال عن بعد
+                    </h4>
+
+                    {/* Keyboard Text Injection */}
+                    <div className="space-y-2">
+                      <label className="text-[11px] font-bold text-slate-300 block">إرسال نص أو كود لجهاز الطالب:</label>
+                      <input
+                        type="text"
+                        placeholder="اكتب هنا لإرساله مباشرة لشاشة الطالب..."
+                        value={inputTextPayload}
+                        onChange={e => setInputTextPayload(e.target.value)}
+                        className="w-full bg-slate-900 border border-slate-700 p-2.5 rounded-xl text-xs text-slate-100"
+                      />
+                      <button
+                        onClick={() => {
+                          if (inputTextPayload) {
+                            handleSendRemoteInput('text_type', { text: inputTextPayload });
+                            setInputTextPayload('');
+                            showToast('تم كتابة النص على شاشة الطالب مباشرة ⌨️', 'success');
+                          }
+                        }}
+                        disabled={!activeAssistanceSession || activeAssistanceSession.status !== 'active'}
+                        className="w-full py-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold text-xs rounded-xl transition-all shadow"
+                      >
+                        كتابة النص على جهاز الطالب ⌨️
+                      </button>
+                    </div>
+
+                    {/* Native System Commands Quick Actions */}
+                    <div className="space-y-2 border-t border-slate-800 pt-3">
+                      <label className="text-[11px] font-bold text-slate-300 block">أوامر النظام السريعة:</label>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          onClick={() => handleSendCommand(remoteControlDevice.id, remoteControlDevice.status === 'locked' ? 'unlock' : 'lock')}
+                          className="p-2 bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 flex items-center justify-center gap-1"
+                        >
+                          <Lock className="w-3.5 h-3.5 text-amber-400" />
+                          <span>{remoteControlDevice.status === 'locked' ? 'فتح القفل' : 'قفل الجهاز'}</span>
+                        </button>
+
+                        <button
+                          onClick={() => handleSendCommand(remoteControlDevice.id, 'restart')}
+                          className="p-2 bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold rounded-xl border border-slate-700 flex items-center justify-center gap-1"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" />
+                          <span>إعادة تشغيل</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Audit Log Stream for Current Device */}
+                  <div className="bg-slate-950 border border-slate-800 p-4 rounded-2xl space-y-2">
+                    <h5 className="font-bold text-slate-300 text-xs">سجل خطوات المساعدة المباشرة:</h5>
+                    <div className="space-y-1.5 max-h-40 overflow-y-auto text-[10px] font-mono text-slate-400 dir-ltr text-left">
+                      {recordedSteps.length === 0 ? (
+                        <p className="text-slate-600 italic">لا توجد خطوات مسجلة حتى الآن...</p>
+                      ) : (
+                        recordedSteps.map((s, idx) => (
+                          <div key={idx} className="bg-slate-900 p-1.5 rounded border border-slate-800">
+                            <span className="text-cyan-400 mr-2">[{s.time}]</span>
+                            <span>{s.action}</span>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-12 bg-slate-950 border border-slate-800 rounded-3xl p-8 space-y-3">
+                <Monitor className="w-12 h-12 text-slate-700 mx-auto" />
+                <h4 className="font-bold text-slate-200 text-sm">يرجى اختيار جهاز معملي لبدء التحكم المباشر</h4>
+                <p className="text-xs text-slate-400">حدد جهاز الطالب من القائمة أعلاه لبدء المساعدة والتفاعل المباشر.</p>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -1137,24 +1484,72 @@ if ($Response.success) {
               </div>
             </div>
 
-            <div className="bg-slate-950 border border-slate-800 p-4 rounded-2xl relative space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-cyan-400 font-mono">NagahLabAgentSetup.ps1 (PowerShell Script)</span>
-                <button
-                  onClick={() => {
-                    navigator.clipboard.writeText(generatedPs1Script);
-                    setCopiedScript(true);
-                    showToast('تم نسخ ملف تثبيت Windows Agent للذاكرة 📋', 'success');
-                    setTimeout(() => setCopiedScript(false), 3000);
-                  }}
-                  className="px-3 py-1 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold rounded-lg flex items-center gap-1"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>{copiedScript ? 'تم النسخ!' : 'نسخ السكريبت'}</span>
-                </button>
+            <div className="bg-slate-950 border border-slate-800 p-5 rounded-2xl relative space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs font-bold text-cyan-400 font-mono flex items-center gap-1.5">
+                  <Terminal className="w-4 h-4 text-cyan-400" />
+                  NagahLabAgentSetup.ps1 (PowerShell Script)
+                </span>
+                
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => {
+                      const blob = new Blob([generatedPs1Script], { type: 'text/plain;charset=utf-8' });
+                      // Fetch specific url
+                      const specificPs1Url = `/api/download/lab-agent-ps1?branchId=${installerBranchId}&labName=${installerLabName}`;
+                      fetch(specificPs1Url).then(r => r.blob()).then(blob => {
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'NagahLabAgentSetup.ps1';
+                        a.click();
+                        URL.revokeObjectURL(url);
+                        showToast('تم تحميل ملف السكريبت NagahLabAgentSetup.ps1 بنجاح 📥', 'success');
+                      });
+                    }}
+                    className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 transition-all shadow"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>تحميل السكريبت (.ps1)</span>
+                  </button>
+
+                  <a
+                    href={`/api/download/lab-agent-bat?branchId=${installerBranchId}&labName=${installerLabName}`}
+                    download="Install-Nagah-Lab-Agent.bat"
+                    className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 transition-all shadow"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>تحميل ملف التثبيت المباشر (.bat)</span>
+                  </a>
+
+                  <button
+                    onClick={() => {
+                      navigator.clipboard.writeText(generatedPs1Script);
+                      setCopiedScript(true);
+                      showToast('تم نسخ سكريبت تثبيت Agent بالكامل للذاكرة 📋', 'success');
+                      setTimeout(() => setCopiedScript(false), 3000);
+                    }}
+                    className="px-3 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 transition-all shadow"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>{copiedScript ? 'تم النسخ بنجاح!' : 'نسخ الكود'}</span>
+                  </button>
+                </div>
               </div>
 
-              <pre className="text-[11px] font-mono text-slate-300 bg-slate-900 p-4 rounded-xl max-h-64 overflow-y-auto whitespace-pre-wrap select-text border border-slate-800">
+              <div className="bg-cyan-950/30 border border-cyan-500/30 p-3 rounded-xl text-xs text-cyan-200 space-y-1">
+                <p className="font-bold flex items-center gap-1.5">
+                  💡 طريقة التثبيت على أجهزة معمل الكمبيوتر:
+                </p>
+                <ol className="list-decimal list-inside text-[11px] text-slate-300 space-y-1 pr-1">
+                  <li>افتح موجه أوامر <span className="text-cyan-300 font-mono font-bold">PowerShell كمسؤول (Run as Administrator)</span> على جهاز الطالب.</li>
+                  <li>الصق الكود المنسوخ أعلاه واضغط <span className="text-amber-300 font-mono font-bold">Enter</span> (تم تفعيل بروتوكول TLS 1.2 السحابي لضمان الاتصال المشفر).</li>
+                  <li>أو قم بتنزيل ملف <span className="text-emerald-300 font-mono font-bold">Install-Nagah-Lab-Agent.bat</span> وتشغيله مباشرة.</li>
+                  <li>سيقوم المثبت بالربط مع السيرفر فوراً وإظهار الجهاز في لوحة التحكم وتجهيز وضع ملء الشاشة Kiosk Mode.</li>
+                </ol>
+              </div>
+
+              <pre className="text-[11px] font-mono text-slate-300 bg-slate-900 p-4 rounded-xl max-h-64 overflow-y-auto whitespace-pre-wrap select-text border border-slate-800 dir-ltr text-left">
                 {generatedPs1Script}
               </pre>
             </div>

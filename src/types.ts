@@ -675,7 +675,7 @@ export interface Device {
   currentSessionTitle?: string;
   currentTrainerName?: string;
   loginTime?: string;
-  status: 'active' | 'locked' | 'disabled' | 'offline' | 'busy' | 'available' | 'maintenance' | 'update_required';
+  status: 'active' | 'locked' | 'disabled' | 'offline' | 'busy' | 'available' | 'maintenance' | 'update_required' | 'ONLINE' | 'OFFLINE' | 'BUSY' | 'LOCKED' | 'IN_SESSION' | 'UPDATING' | 'ERROR';
   healthStatus?: 'healthy' | 'warning' | 'critical';
   telemetry?: DeviceTelemetry;
   installedApps?: string[];
@@ -684,6 +684,35 @@ export interface Device {
   lastScreenshotUrl?: string;
   lastScreenshotTime?: string;
   lastArchivedTime?: string;
+  isMonitoring?: boolean;
+  isAssisting?: boolean;
+  streamingQuality?: 'OFF' | 'LOW' | 'MEDIUM' | 'HIGH' | 'INTERACTIVE';
+  lanIp?: string;
+  connectionMode?: 'LAN' | 'Cloud';
+}
+
+export interface LabAssistanceSession {
+  sessionId: string;
+  deviceId: string;
+  teacherUserId: string;
+  teacherName?: string;
+  status: 'active' | 'ended' | 'expired';
+  startedAt: string;
+  expiresAt: string;
+  allowMouse: boolean;
+  allowKeyboard: boolean;
+  lanIp?: string;
+  nonce?: string;
+}
+
+export interface LabAudioSession {
+  sessionId: string;
+  teacherUserId: string;
+  teacherName?: string;
+  targetDeviceIds: string[] | 'all';
+  status: 'active' | 'muted' | 'ended';
+  startedAt: string;
+  audioChunk?: string;
 }
 
 export interface TraineeScreenshot {
@@ -893,6 +922,7 @@ export interface SystemNotification {
   message: string;
   linkView?: string;
   branchId?: string;
+  metadata?: any;
   createdAt: string;
   read: boolean;
 }
@@ -1006,6 +1036,8 @@ export interface HomeworkSubmission {
   speedBadgeAwarded?: boolean;
   submissionChannel: 'home_student_portal';
   status?: 'pending' | 'reviewed' | 'approved' | 'graded';
+  difficultPointsExplained?: string[];
+  badgeAwarded?: { title: string; icon: string; category?: string; points?: number } | null;
   studentId?: string;
   studentName?: string;
   title?: string;

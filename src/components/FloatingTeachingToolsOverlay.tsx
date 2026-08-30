@@ -55,13 +55,39 @@ export const FloatingTeachingToolsOverlay: React.FC<FloatingTeachingToolsOverlay
   // Floating Bar Expansion & Position
   const [isOpen, setIsIsOpen] = useState(false);
   const [isPinned, setIsPinned] = useState(false);
-  const [position, setPosition] = useState<{ x: number; y: number }>({ x: 20, y: 100 });
+  const [position, setPosition] = useState<{ x: number; y: number }>(() => {
+    try {
+      const saved = localStorage.getItem('nagah_teaching_orb_pos');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (typeof parsed.x === 'number' && typeof parsed.y === 'number') {
+          return {
+            x: Math.max(0, Math.min(window.innerWidth - 60, parsed.x)),
+            y: Math.max(0, Math.min(window.innerHeight - 60, parsed.y))
+          };
+        }
+      }
+    } catch (e) {}
+    return { x: 20, y: 100 };
+  });
   const [isDragging, setIsDragging] = useState(false);
   const dragRef = useRef<{ startX: number; startY: number; posX: number; posY: number }>({ startX: 0, startY: 0, posX: 20, posY: 100 });
+  const positionRef = useRef(position);
+  positionRef.current = position;
 
   // Active Tool Mode
   // 'none' | 'pen' | 'highlighter' | 'laser' | 'lens' | 'focus' | 'whiteboard' | 'timer' | 'wheel' | 'quick_question' | 'student_picker' | 'points' | 'kahoot' | 'copilot'
   const [activeTool, setActiveTool] = useState<string>('none');
+
+  // Recent Tools Persistence (Last 3 Used Tools)
+  const [recentTools, setRecentTools] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem('nagah_recent_tools');
+      return saved ? JSON.parse(saved) : ['pen', 'laser', 'timer'];
+    } catch (e) {
+      return ['pen', 'laser', 'timer'];
+    }
+  });
 
   // Drawing Canvas State (Pen / Highlighter)
   const [drawColor, setDrawColor] = useState<string>('#ef4444'); // Red default
@@ -70,8 +96,9 @@ export const FloatingTeachingToolsOverlay: React.FC<FloatingTeachingToolsOverlay
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
 
-  // Laser Pointer State
+  // Laser Pointer State & Smooth Fading Particle Trail
   const [laserPos, setLaserPos] = useState<{ x: number; y: number }>({ x: -100, y: -100 });
+  const [laserTrail, setLaserTrail] = useState<Array<{ id: number; x: number; y: number }>>([]);
 
   // Magnifier Lens State
   const [lensPos, setLensPos] = useState<{ x: number; y: number }>({ x: 200, y: 200 });
@@ -162,19 +189,19 @@ export const FloatingTeachingToolsOverlay: React.FC<FloatingTeachingToolsOverlay
   // Timer Tick Listener
   useEffect(() => {
     let interval: any = null;
-    if (isTimerRunning && timerSeconds > 0) {
+    if (isTimerRunning) {
       interval = setInterval(() => {
         setTimerSeconds(prev => {
-          if (prev === 60) {
-            audioService.playFiveMinuteWarningAlert();
-            showToast('تبقى دقيقة واحدة فقط على نهاية المؤقت! ⏱️', 'warning');
-          }
           if (prev <= 1) {
             clearInterval(interval);
             setIsTimerRunning(false);
             audioService.playSessionEndFanfare();
             showToast('انتهى الوقت المحدد للنشاط! 🎉', 'success');
             return 0;
+          }
+          if (prev === 61) {
+            audioService.playFiveMinuteWarningAlert();
+            showToast('تبقى دقيقة واحدة فقط على نهاية المؤقت! ⏱️', 'warning');
           }
           return prev - 1;
         });
@@ -183,15 +210,18 @@ export const FloatingTeachingToolsOverlay: React.FC<FloatingTeachingToolsOverlay
     return () => {
       if (interval) clearInterval(interval);
     };
-  }, [isTimerRunning, timerSeconds]);
+  }, [isTimerRunning, showToast]);
 
   // Laser Pointer & Lens Mouse Tracker & Lens Mouse Wheel Zoom
   useEffect(() => {
     if (activeTool !== 'laser' && activeTool !== 'lens' && activeTool !== 'focus') return;
 
+    let trailIdCounter = 0;
     const handleMouseMove = (e: MouseEvent) => {
       if (activeTool === 'laser') {
         setLaserPos({ x: e.clientX, y: e.clientY });
+        const newPoint = { id: Date.now() + (trailIdCounter++), x: e.clientX, y: e.clientY };
+        setLaserTrail(prev => [newPoint, ...prev.slice(0, 5)]);
       } else if (activeTool === 'lens') {
         setLensPos({ x: e.clientX, y: e.clientY });
       } else if (activeTool === 'focus') {
@@ -221,6 +251,58 @@ export const FloatingTeachingToolsOverlay: React.FC<FloatingTeachingToolsOverlay
       window.removeEventListener('wheel', handleWheelZoom);
     };
   }, [activeTool]);
+
+  // Global Keyboard Shortcuts Listener for Teaching Tools
+  useEffect(() => {
+    const handleKeyDownShortcuts = (e: KeyboardEvent) => {
+      const targetEl = e.target as HTMLElement;
+      const tag = targetEl?.tagName?.toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || targetEl?.isContentEditable) {
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        if (activeTool !== 'none') {
+          setActiveTool('none');
+          showToast('تم إيقاف الأداة الحالية (Esc) ❌', 'info');
+        } else if (isOpen && !isPinned) {
+          setIsIsOpen(false);
+        }
+        return;
+      }
+
+      if (e.altKey) {
+        const key = e.code;
+        let targetTool: string | null = null;
+        let toolName = '';
+
+        if (key === 'KeyP') { targetTool = 'pen'; toolName = 'القلم 🖊️'; }
+        else if (key === 'KeyH') { targetTool = 'highlighter'; toolName = 'التمييز 🖍️'; }
+        else if (key === 'KeyL') { targetTool = 'laser'; toolName = 'الليزر 🔴'; }
+        else if (key === 'KeyM' || key === 'KeyZ') { targetTool = 'lens'; toolName = 'العدسة المكبرة 🔍'; }
+        else if (key === 'KeyF') { targetTool = 'focus'; toolName = 'وضع التركيز 🎯'; }
+        else if (key === 'KeyW') { targetTool = 'whiteboard'; toolName = 'السبورة التفاعلية ⬛'; }
+        else if (key === 'KeyT') { targetTool = 'timer'; toolName = 'المؤقت الذكي ⏱️'; }
+        else if (key === 'KeyR') { targetTool = 'wheel'; toolName = 'عجلة الحظ 🎡'; }
+
+        if (targetTool) {
+          e.preventDefault();
+          const selected = targetTool;
+          setActiveTool(prev => {
+            const next = prev === selected ? 'none' : selected;
+            if (next !== 'none') {
+              audioService.playChime([700, 900]);
+              showToast(`تفعيل أداة ${toolName} (Alt+${key.replace('Key', '')}) ⚡`, 'success');
+            }
+            return next;
+          });
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDownShortcuts);
+    return () => window.removeEventListener('keydown', handleKeyDownShortcuts);
+  }, [activeTool, isOpen, isPinned, showToast]);
 
   // Live Screen Snapshot capture for Magnifier Lens
   useEffect(() => {
@@ -409,6 +491,9 @@ export const FloatingTeachingToolsOverlay: React.FC<FloatingTeachingToolsOverlay
 
     const handleMouseUpDrag = () => {
       setIsDragging(false);
+      try {
+        localStorage.setItem('nagah_teaching_orb_pos', JSON.stringify(positionRef.current));
+      } catch (e) {}
     };
 
     if (isDragging) {
@@ -421,11 +506,113 @@ export const FloatingTeachingToolsOverlay: React.FC<FloatingTeachingToolsOverlay
     };
   }, [isDragging]);
 
+  // Window Resize Clamping for Orb Position Boundaries
+  useEffect(() => {
+    const handleWindowResize = () => {
+      setPosition(prev => ({
+        x: Math.max(0, Math.min(window.innerWidth - 60, prev.x)),
+        y: Math.max(0, Math.min(window.innerHeight - 60, prev.y))
+      }));
+    };
+    window.addEventListener('resize', handleWindowResize);
+    return () => window.removeEventListener('resize', handleWindowResize);
+  }, []);
+
   const formatTimer = (totalSecs: number) => {
     const m = Math.floor(totalSecs / 60);
     const s = totalSecs % 60;
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   };
+
+  // Unified Central Tool Activation & History Tracking
+  const handleSelectTool = (toolId: string) => {
+    if (toolId === 'clear') {
+      clearCanvasOverlay();
+      audioService.playChime([600, 800]);
+      showToast('تم مسح رسم الشاشة بالكامل 🧹', 'info');
+      return;
+    }
+    if (toolId === 'picker') {
+      handlePickRandomStudent();
+      audioService.playChime([600, 800]);
+      return;
+    }
+
+    const nextTool = activeTool === toolId ? 'none' : toolId;
+    setActiveTool(nextTool);
+
+    if (nextTool !== 'none') {
+      audioService.playChime([700, 900]);
+      setRecentTools(prev => {
+        const updated = [toolId, ...prev.filter(t => t !== toolId)].slice(0, 3);
+        try {
+          localStorage.setItem('nagah_recent_tools', JSON.stringify(updated));
+        } catch (e) {}
+        return updated;
+      });
+    } else {
+      audioService.playChime([400, 300]);
+    }
+
+    if (!isPinned) {
+      setIsIsOpen(false);
+    }
+  };
+
+  // Adaptive Edge-Aware Radial Position Calculator
+  const getAdaptiveToolPosition = (idx: number, total: number, orbX: number, orbY: number) => {
+    const isMobile = window.innerWidth < 640;
+    const radius = isMobile ? 70 : 92;
+    const isNearLeft = orbX < 110;
+    const isNearRight = orbX > window.innerWidth - 110;
+    const isNearTop = orbY < 110;
+    const isNearBottom = orbY > window.innerHeight - 110;
+
+    let startAngle = -90;
+    let sweepAngle = 360;
+
+    if (isNearLeft && isNearTop) {
+      startAngle = 10; sweepAngle = 80;
+    } else if (isNearRight && isNearTop) {
+      startAngle = 100; sweepAngle = 80;
+    } else if (isNearLeft && isNearBottom) {
+      startAngle = -80; sweepAngle = 80;
+    } else if (isNearRight && isNearBottom) {
+      startAngle = -170; sweepAngle = 80;
+    } else if (isNearLeft) {
+      startAngle = -70; sweepAngle = 140;
+    } else if (isNearRight) {
+      startAngle = 110; sweepAngle = 140;
+    } else if (isNearTop) {
+      startAngle = 20; sweepAngle = 140;
+    } else if (isNearBottom) {
+      startAngle = -160; sweepAngle = 140;
+    }
+
+    const step = sweepAngle === 360 ? (360 / total) : (sweepAngle / Math.max(1, total - 1));
+    const currentAngleDeg = startAngle + idx * step;
+    const angleRad = (currentAngleDeg * Math.PI) / 180;
+
+    return {
+      x: Math.round(Math.cos(angleRad) * radius),
+      y: Math.round(Math.sin(angleRad) * radius)
+    };
+  };
+
+  const TOOLS_REGISTRY = [
+    { id: 'pen', label: 'قلم 🖊️', category: 'رسم', shortcut: 'Alt+P', icon: PenTool, textColor: 'text-red-400 group-hover:text-red-300' },
+    { id: 'highlighter', label: 'تمييز 🖍️', category: 'رسم', shortcut: 'Alt+H', icon: Highlighter, textColor: 'text-amber-400 group-hover:text-amber-300' },
+    { id: 'laser', label: 'ليزر 🔴', category: 'تركيز', shortcut: 'Alt+L', icon: Radio, textColor: 'text-red-500 group-hover:text-red-400' },
+    { id: 'lens', label: 'عدسة 🔍', category: 'تركيز', shortcut: 'Alt+Z', icon: Search, textColor: 'text-blue-400 group-hover:text-blue-300' },
+    { id: 'focus', label: 'تركيز 🎯', category: 'تركيز', shortcut: 'Alt+F', icon: Target, textColor: 'text-purple-400 group-hover:text-purple-300' },
+    { id: 'whiteboard', label: 'سبورة ⬛', category: 'سبورة', shortcut: 'Alt+W', icon: Square, textColor: 'text-indigo-400 group-hover:text-indigo-300' },
+    { id: 'timer', label: 'مؤقت ⏱️', category: 'تفاعل', shortcut: 'Alt+T', icon: Clock, textColor: 'text-emerald-400 group-hover:text-emerald-300' },
+    { id: 'wheel', label: 'عجلة 🎡', category: 'تفاعل', shortcut: 'Alt+R', icon: RotateCw, textColor: 'text-yellow-400 group-hover:text-yellow-300' },
+    { id: 'picker', label: 'طالب 👥', category: 'تفاعل', shortcut: '', icon: UserCheck, textColor: 'text-sky-400 group-hover:text-sky-300' },
+    { id: 'points', label: 'نقاط ⭐', category: 'تفاعل', shortcut: '', icon: Star, textColor: 'text-amber-500 group-hover:text-amber-400' },
+    { id: 'copilot', label: 'مساعد 🤖', category: 'مساعد', shortcut: '', icon: Bot, textColor: 'text-purple-400 group-hover:text-purple-300' },
+    { id: 'clear', label: 'مسح 🧹', category: 'أدوات', shortcut: '', icon: Trash2, textColor: 'text-rose-400 group-hover:text-rose-300' }
+  ];
 
   return (
     <>
@@ -445,18 +632,38 @@ export const FloatingTeachingToolsOverlay: React.FC<FloatingTeachingToolsOverlay
       )}
 
       {/* ---------------------------------------------------- */}
-      {/* OVERLAY 2: Laser Pointer Effect */}
+      {/* OVERLAY 2: Laser Pointer Effect with Smooth Particle Trail */}
       {/* ---------------------------------------------------- */}
       {activeTool === 'laser' && (
-        <div
-          className="fixed z-[9995] pointer-events-none transition-none transform -translate-x-1/2 -translate-y-1/2"
-          style={{ left: laserPos.x, top: laserPos.y }}
-        >
-          <div className="w-8 h-8 rounded-full bg-red-500/30 animate-ping absolute -inset-1" />
-          <div className="w-6 h-6 rounded-full bg-red-600 shadow-[0_0_20px_#ef4444] border-2 border-white flex items-center justify-center">
-            <div className="w-2 h-2 rounded-full bg-white" />
+        <>
+          {laserTrail.map((point, index) => {
+            const opacity = (laserTrail.length - index) / laserTrail.length;
+            const size = Math.max(4, 20 * opacity);
+            return (
+              <div
+                key={point.id}
+                className="fixed z-[9994] pointer-events-none transform -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-500 transition-opacity duration-300"
+                style={{
+                  left: point.x,
+                  top: point.y,
+                  width: `${size}px`,
+                  height: `${size}px`,
+                  opacity: opacity * 0.5,
+                  boxShadow: '0 0 10px #ef4444'
+                }}
+              />
+            );
+          })}
+          <div
+            className="fixed z-[9995] pointer-events-none transition-none transform -translate-x-1/2 -translate-y-1/2"
+            style={{ left: laserPos.x, top: laserPos.y }}
+          >
+            <div className="w-8 h-8 rounded-full bg-red-500/30 animate-ping absolute -inset-1" />
+            <div className="w-6 h-6 rounded-full bg-red-600 shadow-[0_0_20px_#ef4444] border-2 border-white flex items-center justify-center">
+              <div className="w-2 h-2 rounded-full bg-white" />
+            </div>
           </div>
-        </div>
+        </>
       )}
 
       {/* ---------------------------------------------------- */}
@@ -620,65 +827,45 @@ export const FloatingTeachingToolsOverlay: React.FC<FloatingTeachingToolsOverlay
           {/* Radial / Adaptive Grid Circular Menu Options */}
           {isOpen && (
             <div className="absolute inset-0 pointer-events-none">
-              {[
-                { id: 'pen', label: 'قلم 🖊️', icon: PenTool, textColor: 'text-red-400 group-hover:text-red-300' },
-                { id: 'highlighter', label: 'تمييز 🖍️', icon: Highlighter, textColor: 'text-amber-400 group-hover:text-amber-300' },
-                { id: 'laser', label: 'ليزر 🔴', icon: Radio, textColor: 'text-red-500 group-hover:text-red-400' },
-                { id: 'lens', label: 'عدسة 🔍', icon: Search, textColor: 'text-blue-400 group-hover:text-blue-300' },
-                { id: 'whiteboard', label: 'سبورة ⬛', icon: Square, textColor: 'text-indigo-400 group-hover:text-indigo-300' },
-                { id: 'focus', label: 'تركيز 🎯', icon: Target, textColor: 'text-purple-400 group-hover:text-purple-300' },
-                { id: 'timer', label: 'مؤقت ⏱️', icon: Clock, textColor: 'text-emerald-400 group-hover:text-emerald-300' },
-                { id: 'wheel', label: 'عجلة 🎡', icon: RotateCw, textColor: 'text-yellow-400 group-hover:text-yellow-300' },
-                { id: 'picker', label: 'طالب 👥', icon: UserCheck, textColor: 'text-sky-400 group-hover:text-sky-300' },
-                { id: 'points', label: 'نقاط ⭐', icon: Star, textColor: 'text-amber-500 group-hover:text-amber-400' },
-                { id: 'copilot', label: 'مساعد 🤖', icon: Bot, textColor: 'text-purple-400 group-hover:text-purple-300' },
-                { id: 'clear', label: 'مسح 🧹', icon: Trash2, textColor: 'text-rose-400 group-hover:text-rose-300' }
-              ].map((tool, idx, arr) => {
-                const angle = (idx * (360 / arr.length) - 90) * (Math.PI / 180);
-                const isMobile = window.innerWidth < 640;
-                const radius = isMobile ? 70 : 88; // radius optimized for mobile
-                const x = Math.round(Math.cos(angle) * radius);
-                const y = Math.round(Math.sin(angle) * radius);
+              {TOOLS_REGISTRY.map((tool, idx, arr) => {
+                const orbX = Math.min(position.x, window.innerWidth - 60);
+                const orbY = Math.min(position.y, window.innerHeight - 80);
+                const pos = getAdaptiveToolPosition(idx, arr.length, orbX, orbY);
                 const ToolIcon = tool.icon;
                 const isSelected = activeTool === tool.id;
+                const isRecent = recentTools.includes(tool.id);
 
                 return (
                   <div
                     key={tool.id}
                     className="absolute pointer-events-auto transform -translate-x-1/2 -translate-y-1/2 transition-all duration-300 group"
                     style={{
-                      left: `calc(50% + ${x}px)`,
-                      top: `calc(50% + ${y}px)`
+                      left: `calc(50% + ${pos.x}px)`,
+                      top: `calc(50% + ${pos.y}px)`
                     }}
                   >
                     <button
-                      onClick={() => {
-                        if (tool.id === 'clear') {
-                          clearCanvasOverlay();
-                        } else if (tool.id === 'picker') {
-                          handlePickRandomStudent();
-                        } else {
-                          setActiveTool(activeTool === tool.id ? 'none' : tool.id);
-                        }
-                        audioService.playChime([600, 800]);
-                        // Auto-close menu on tool selection unless pinned
-                        if (!isPinned) {
-                          setIsIsOpen(false);
-                        }
-                      }}
+                      onClick={() => handleSelectTool(tool.id)}
                       className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shadow-xl backdrop-blur-md transition-all duration-200 transform hover:scale-125 ${
                         isSelected
                           ? 'ring-2 ring-emerald-400 bg-emerald-950/90 scale-110 shadow-[0_0_15px_rgba(16,185,129,0.8)]'
                           : 'bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-500 shadow-lg'
                       }`}
-                      title={tool.label}
+                      title={tool.shortcut ? `${tool.label} (${tool.shortcut})` : tool.label}
                     >
                       <ToolIcon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isSelected ? 'text-emerald-400' : tool.textColor}`} />
                     </button>
 
+                    {/* Recent Tool Indicator Glow */}
+                    {isRecent && !isSelected && (
+                      <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_6px_#fbbf24] pointer-events-none" title="من الأدوات الأخيرة" />
+                    )}
+
                     {/* Tooltip Label on Hover */}
-                    <div className="absolute top-10 left-1/2 -translate-x-1/2 bg-slate-900/95 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-md text-[9px] font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg pointer-events-none z-10 hidden sm:block">
-                      {tool.label}
+                    <div className="absolute top-10 left-1/2 -translate-x-1/2 bg-slate-900/95 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-md text-[9px] font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg pointer-events-none z-10 hidden sm:flex items-center gap-1">
+                      <span className="text-slate-400 text-[8px]">[{tool.category}]</span>
+                      <span>{tool.label}</span>
+                      {tool.shortcut && <span className="text-[8px] text-slate-400 bg-slate-800 px-1 rounded border border-slate-700">{tool.shortcut}</span>}
                     </div>
                   </div>
                 );
@@ -687,6 +874,124 @@ export const FloatingTeachingToolsOverlay: React.FC<FloatingTeachingToolsOverlay
           )}
         </div>
       </div>
+
+      {/* ---------------------------------------------------- */}
+      {/* FLOATING ACTIVE TOOL CONTEXT CONTROL STRIP */}
+      {/* ---------------------------------------------------- */}
+      {activeTool !== 'none' && ['pen', 'highlighter', 'laser', 'lens', 'focus'].includes(activeTool) && (
+        <div className="fixed top-4 inset-x-0 mx-auto z-[9996] w-max max-w-[95vw] bg-slate-900/95 backdrop-blur-2xl border border-slate-700/80 px-4 py-2 rounded-2xl shadow-2xl flex items-center gap-3 text-white text-xs dir-rtl animate-fade-in-down">
+          {/* Active Tool Label Badge */}
+          <div className="flex items-center gap-1.5 px-2.5 py-1 bg-slate-800 rounded-xl border border-slate-700 text-amber-300 font-bold">
+            {activeTool === 'pen' && <PenTool className="w-3.5 h-3.5 text-red-400" />}
+            {activeTool === 'highlighter' && <Highlighter className="w-3.5 h-3.5 text-amber-400" />}
+            {activeTool === 'laser' && <Radio className="w-3.5 h-3.5 text-red-500" />}
+            {activeTool === 'lens' && <Search className="w-3.5 h-3.5 text-blue-400" />}
+            {activeTool === 'focus' && <Target className="w-3.5 h-3.5 text-purple-400" />}
+            <span>
+              {activeTool === 'pen' && 'القلم الذكي'}
+              {activeTool === 'highlighter' && 'قلم التمييز'}
+              {activeTool === 'laser' && 'مؤشر الليزر'}
+              {activeTool === 'lens' && 'العدسة المكبرة'}
+              {activeTool === 'focus' && 'وضع التركيز'}
+            </span>
+          </div>
+
+          {/* Controls for Pen / Highlighter */}
+          {(activeTool === 'pen' || activeTool === 'highlighter') && (
+            <>
+              {/* Color Swatches */}
+              <div className="flex items-center gap-1.5 border-r border-l border-slate-800 px-2">
+                {[
+                  { color: '#ef4444', label: 'أحمر' },
+                  { color: '#f59e0b', label: 'أصفر' },
+                  { color: '#10b981', label: 'أخضر' },
+                  { color: '#3b82f6', label: 'أزرق' },
+                  { color: '#ffffff', label: 'أبيض' }
+                ].map(c => (
+                  <button
+                    key={c.color}
+                    onClick={() => setDrawColor(c.color)}
+                    className={`w-5 h-5 rounded-full border border-white/30 transition-transform ${drawColor === c.color ? 'scale-125 ring-2 ring-amber-400' : 'hover:scale-110'}`}
+                    style={{ backgroundColor: c.color }}
+                    title={c.label}
+                  />
+                ))}
+              </div>
+
+              {/* Stroke Sizes */}
+              <div className="flex items-center gap-1 px-1">
+                {[2, 4, 8, 14].map(size => (
+                  <button
+                    key={size}
+                    onClick={() => setDrawSize(size)}
+                    className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all ${drawSize === size ? 'bg-amber-500 text-slate-950 font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+                  >
+                    {size === 2 ? 'رفيع' : size === 4 ? 'عادي' : size === 8 ? 'عريض' : 'ضخم'}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                onClick={clearCanvasOverlay}
+                className="px-2.5 py-1 bg-rose-950/80 hover:bg-rose-900 border border-rose-700/60 text-rose-300 rounded-xl flex items-center gap-1 text-[11px] font-bold transition-all"
+              >
+                <Trash2 className="w-3 h-3" />
+                <span>مسح الشاشة</span>
+              </button>
+            </>
+          )}
+
+          {/* Controls for Magnifier Lens */}
+          {activeTool === 'lens' && (
+            <div className="flex items-center gap-2">
+              <span className="text-slate-400 text-[11px]">التكبير:</span>
+              {[2.0, 3.0, 4.0, 5.0].map(z => (
+                <button
+                  key={z}
+                  onClick={() => setLensZoom(z)}
+                  className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all ${lensZoom === z ? 'bg-blue-500 text-slate-950 font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+                >
+                  {z}x
+                </button>
+              ))}
+              <span className="text-slate-500 font-mono text-[10px] hidden sm:inline">(عجلة الماوس تضبط القطر)</span>
+            </div>
+          )}
+
+          {/* Controls for Spotlight Focus */}
+          {activeTool === 'focus' && (
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setFocusShape(focusShape === 'circle' ? 'rectangle' : 'circle')}
+                className="px-2.5 py-1 bg-purple-950/80 hover:bg-purple-900 border border-purple-700/60 text-purple-300 rounded-xl text-[11px] font-bold transition-all flex items-center gap-1"
+              >
+                {focusShape === 'circle' ? <Circle className="w-3 h-3" /> : <Square className="w-3 h-3" />}
+                <span>{focusShape === 'circle' ? 'دائري' : 'مستطيل'}</span>
+              </button>
+              <div className="flex items-center gap-1">
+                {[120, 180, 260].map(r => (
+                  <button
+                    key={r}
+                    onClick={() => setFocusRadius(r)}
+                    className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all ${focusRadius === r ? 'bg-purple-500 text-slate-950 font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+                  >
+                    {r === 120 ? 'صغير' : r === 180 ? 'متوسط' : 'كبير'}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Close Active Tool Action */}
+          <button
+            onClick={() => setActiveTool('none')}
+            className="p-1 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors border-r border-slate-800 pr-2 mr-1"
+            title="إغلاق الأداة (Esc)"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {/* ---------------------------------------------------- */}
       {/* POPUP MODAL: SMART TIMER */}

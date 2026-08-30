@@ -99,9 +99,9 @@ export const InteractiveSessionsView: React.FC = () => {
   const loadQuizzes = async () => {
     try {
       const res = await api.getNagahQuizzes();
-      setQuizzes(res || []);
+      setQuizzes(Array.isArray(res) ? res : []);
     } catch (e) {
-      // fallback
+      setQuizzes([]);
     }
   };
 
@@ -553,7 +553,7 @@ export const InteractiveSessionsView: React.FC = () => {
               </button>
 
               {/* Saved Quizzes */}
-              {quizzes.map(quiz => (
+              {(Array.isArray(quizzes) ? quizzes : []).map(quiz => (
                 <div key={quiz.id} className="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-4 hover:border-amber-500/30 transition-all group">
                   <div className="flex justify-between items-start">
                     <div className="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-500 border border-amber-500/20">
@@ -570,7 +570,7 @@ export const InteractiveSessionsView: React.FC = () => {
                         <RefreshCw className="w-4 h-4" />
                       </button>
                       <button
-                        onClick={() => setQuizzes(quizzes.filter(q => q.id !== quiz.id))}
+                        onClick={() => setQuizzes((Array.isArray(quizzes) ? quizzes : []).filter(q => q.id !== quiz.id))}
                         className="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-rose-400 transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
