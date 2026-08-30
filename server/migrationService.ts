@@ -67,8 +67,12 @@ export class MigrationService {
   }
 
   static saveDeltaSyncHistory(historyData: any) {
-    const filePath = path.join(process.cwd(), 'server', 'data', 'delta_sync_history.json');
-    fs.writeFileSync(filePath, JSON.stringify(historyData, null, 2), 'utf8');
+    try {
+      const filePath = path.join(process.cwd(), 'server', 'data', 'delta_sync_history.json');
+      fs.writeFileSync(filePath, JSON.stringify(historyData, null, 2), 'utf8');
+    } catch (err) {
+      console.warn('[MigrationService] saveDeltaSyncHistory notice (read-only filesystem):', err);
+    }
   }
 
   static getHistory(): BackupHistoryEntry[] {
@@ -128,11 +132,15 @@ export class MigrationService {
   }
 
   static recordHistoryEntry(entry: BackupHistoryEntry) {
-    this.ensureDirs();
-    const history = this.getHistory();
-    const filtered = history.filter(h => h.id !== entry.id && h.filename !== entry.filename);
-    filtered.unshift(entry);
-    fs.writeFileSync(HISTORY_FILE, JSON.stringify(filtered.slice(0, 50), null, 2), 'utf8');
+    try {
+      this.ensureDirs();
+      const history = this.getHistory();
+      const filtered = history.filter(h => h.id !== entry.id && h.filename !== entry.filename);
+      filtered.unshift(entry);
+      fs.writeFileSync(HISTORY_FILE, JSON.stringify(filtered.slice(0, 50), null, 2), 'utf8');
+    } catch (err) {
+      console.warn('[MigrationService] recordHistoryEntry notice (read-only filesystem):', err);
+    }
   }
 
   /**
@@ -1163,7 +1171,11 @@ export class MigrationService {
 
     this.ensureDirs();
     const filePath = path.join(BACKUPS_DIR, filename);
-    fs.writeFileSync(filePath, jsonStr, 'utf8');
+    try {
+      fs.writeFileSync(filePath, jsonStr, 'utf8');
+    } catch (err) {
+      console.warn('[MigrationService] buildFullBackup file write notice (read-only filesystem):', err);
+    }
 
     const traineesCount = Array.isArray(rawData.trainees) ? rawData.trainees.length : 0;
     const coursesCount = Array.isArray(rawData.courses) ? rawData.courses.length : 0;

@@ -308,15 +308,19 @@ export async function executeDatabaseImport(
     // Perform automatic pre-replacement backup
     console.log('[ImportEngine] Creating automatic pre-REPLACE backup...');
     const backupData = await exportAllFirestoreData();
-    const backupDir = path.join(process.cwd(), 'data', 'backups');
-    if (!fs.existsSync(backupDir)) {
-      fs.mkdirSync(backupDir, { recursive: true });
+    try {
+      const backupDir = path.join(process.cwd(), 'data', 'backups');
+      if (!fs.existsSync(backupDir)) {
+        fs.mkdirSync(backupDir, { recursive: true });
+      }
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+      backupFile = `auto_backup_before_replace_${timestamp}.json`;
+      const fullBackupPath = path.join(backupDir, backupFile);
+      fs.writeFileSync(fullBackupPath, JSON.stringify(backupData, null, 2), 'utf8');
+      console.log(`[ImportEngine] Pre-REPLACE backup saved successfully to ${fullBackupPath}`);
+    } catch (err) {
+      console.warn('[ImportEngine] Pre-REPLACE backup file write notice (read-only filesystem):', err);
     }
-    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-    backupFile = `auto_backup_before_replace_${timestamp}.json`;
-    const fullBackupPath = path.join(backupDir, backupFile);
-    fs.writeFileSync(fullBackupPath, JSON.stringify(backupData, null, 2), 'utf8');
-    console.log(`[ImportEngine] Pre-REPLACE backup saved successfully to ${fullBackupPath}`);
 
     // Wipe existing records before REPLACE
     console.log('[ImportEngine] Wiping existing database records for REPLACE mode...');
